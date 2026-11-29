@@ -41,7 +41,7 @@ intervals = [[1, 2], [2, 3]]
 
 ```python
 class Solution:
-   def eraseOverlapIntervals(self, intervals: list[list[int]]) -> int:
+   def eraseOverlapIntervals(self, intervals):
       intervals.sort(key=lambda x:x[1])
       removed = 0
       prev_end = float("-inf")
