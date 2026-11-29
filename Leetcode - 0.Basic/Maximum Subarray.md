@@ -1,6 +1,5 @@
 Lintcode 41
-给定一个整数数组，找到一个具有最大和的子数组，返回其最大和。  
-每个子数组的数字在数组中的位置应该是连续的
+给定一个整数数组，找到一个具有最大和的子数组，返回其最大和。  每个子数组的数字在数组中的位置应该是连续的
 
 比較:  Lintcode 1507  Shortest Subarray with Sum at Least K
 [[Compare 最短子數組和]]
@@ -51,12 +50,10 @@ class Solution:
 ```
 pass
 解釋:
-step1: 新變數: prefix_sum(目前前綴和值), min_sum(前綴值和紀錄中的最小值), 
-max_sum(前綴和值紀錄中的(前綴和值-min_sum)的最大值)
+step1: 新變數: prefix_sum(目前前綴和值), min_sum(前綴值和紀錄中的最小值), max_sum(前綴和值紀錄中的(前綴和值-min_sum)的最大值). (idea: nums中最大和的子数组應該就是前綴和值list中最大值-最小值)
 step2: for loop遍歷nums中的每個值, 並更新prefix_sum, min_sum, max_sum
 step3: output max_sum
 
-idea: nums中最大和的子数组應該就是前綴和值list中最大值-最小值
 
 ### 解析 `Maximum Subarray` 問題：
 
