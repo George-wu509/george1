@@ -254,7 +254,7 @@ Combinations: 組合
 | 128<br>**<br>(m)     | 哈希函数 [[Hash Function]]                  | 设计一个简单的哈希函数，将字符串映射到指定大小的哈希表。        | 输入:  <br>key = "hello"<br>HASH_SIZE = 10 <br> <br>输出: 2                                                    | 使用字符串的ASCII值结合哈希表大小进行取模运算。                          |
 | 129<br>**<br>(m)     | 重哈希 [[Rehashing]]                       | 给定一个哈希表和一个新的大小，对其进行重新哈希，使得数据分布更加均匀。 | 输入:  <br>hash_table = <br>[null,21,null,<br>null,14,null] <br> <br>输出: <br>[null,null,null,<br>null,14,21] | 遍历原哈希表，将非空元素根据新大小重新计算哈希值并插入新哈希表。                    |
 | 547<br>**<br>(e)     | 两数组的交集 [[Intersection of Two Arrays]]   | 给定两个数组，返回它们的交集，结果中不包含重复元素。          | 输入:  <br>nums1 = <br>[1,2,2,1]<br>nums2 = [2,2] <br> <br>输出: [2]                                           | 使用哈希表记录第一个数组的元素，遍历第二个数组时检查是否存在于哈希表中。                |
-| 49<br>★              | 字母異位詞分組  [[Group Anagrams]]             | 將字串陣列中由相同字母重組而成的異位詞分組返回             | 輸入：`["eat","tea","tan","ate","nat","bat"]`<br><br>輸出：`[["bat"],["nat","tan"],["ate","eat","tea"]]`         | 哈希表：將每個單字按字母排序（或計數陣列）作為 Key，將相同 Key 的單字歸入同一列表       |
+| 49<br>★              | 字母異位詞分組  [[Group Anagrams]]             | 將字串陣列中由相同字母重組而成的異位詞分組返回             | 輸入：`["eat","tea","tan",<br>"ate","nat","bat"]`<br><br>輸出：`[["bat"],["nat","tan"],<br>["ate","eat","tea"]]` | 哈希表：將每個單字按字母排序（或計數陣列）作為 Key，將相同 Key 的單字歸入同一列表       |
 | 347<br>★             | 前 K 個高頻元素  [[Top K Frequent Elements]]  | 給定整數陣列與 `k`，返回出現頻率前 `k` 高的元素        | 輸入：`nums=[1,1,1,2,2,3], k=2`<br><br>輸出：`[1,2]`                                                             | 桶排序（Bucket Sort）：統計頻率後，以「出現次數」為索引建立桶子，從高頻桶往回取 `k` 個 |
 
 
