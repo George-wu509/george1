@@ -51,6 +51,37 @@ edges = []
 
 解释： 没有任何边连接节点，4 个节点各自独立，因此有 4 个连通分量。
 
+```python
+def countComponents(self, n: int, edges: list[list[int]]) -> int:
+    parent = list(range(n))  
+    rank = [1] * n           
+
+    def find(x: int) -> int:
+        while x != parent[x]:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(x: int, y: int) -> int:
+        root_x, root_y = find(x), find(y)
+        if root_x == root_y:
+            return 0 
+
+        if rank[root_x] >= rank[root_y]:
+            parent[root_y] = root_x
+            rank[root_x] += rank[root_y]
+        else:
+            parent[root_x] = root_y
+            rank[root_y] += rank[root_x]
+        return 11
+
+    components = n
+    for u, v in edges:
+        components -= union(u, v)
+
+    return components
+```
+解釋版
 ```Python
 # 解法一：並查集（Union-Find / Disjoint Set Union，含路徑壓縮與按秩合併）
 def countComponents(self, n: int, edges: list[list[int]]) -> int:
