@@ -5,6 +5,11 @@
 
 比較: [[Compare - DFS(常見題目比較)]]
 
+|                  |     |
+| ---------------- | --- |
+| [[#### 複雜度仔細分析]] |     |
+|                  |     |
+
 ---
 
 ### **DFS 解法**
@@ -250,3 +255,82 @@ def subsets(nums):
 ```
     
 - 時間複雜度：**O(n × 2^n)**
+
+
+
+
+#### 複雜度仔細分析
+```python
+class Solution:
+    def run(self, nums):
+        results = []
+        nums.sort()
+        self.dfs(nums, 0, [], results)
+        return results
+     
+    def dfs(self, nums, start, num, results): 
+        results.append(num[:])
+        
+        for i in range(start, len(nums)):
+            num.append(nums[i])
+            self.dfs(nums, i+1, num, results)
+            del num[-1]
+```
+### 一、 時間複雜度：$O(N \times 2^N)$
+
+這段程式碼由兩個依序執行的階段組成，我們分開計算後再相加：
+
+#### 1. 排序階段：`nums.sort()`
+
+- Python 內建的 `sort()`（Timsort）時間複雜度為 **$O(N \log N)$**。
+    
+
+#### 2. 回溯搜尋階段：`self.dfs(nums, 0, [], results)`
+
+套用回溯法公式：**$\text{遞迴呼叫總次數} \times \text{單次呼叫內的操作時間}$**。
+
+- **呼叫總次數（節點數）：** 陣列長度為 $N$，每個元素有「選」與「不選」2 種狀態，決策樹共有 **$2^N$** 個節點，因此 `dfs` 會被呼叫 $2^N$ 次。
+    
+- **單次呼叫內的操作時間：**
+    
+    - `results.append(num[:])`：切片複製當前暫存陣列 `num`。`num` 的長度介於 $0$ 到 $N$ 之間，最壞情況需複製 $N$ 個元素，耗時 **$O(N)$**。
+        
+    - `num.append(...)` 與 `del num[-1]`：在 Python List 的**尾端**新增與刪除最後一個元素，均攤時間都是 **$O(1)$**（注意：如果是 `del num[0]` 刪除第一個元素才會變成 $O(N)$，刪除尾端 `[-1]` 不需要搬移其他元素）。
+        
+- **搜尋階段總計：** $2^N \times O(N) = \mathbf{O(N \times 2^N)}$。
+    
+
+#### 3. 合併兩階段（取最高次方項）
+
+$$\text{總時間複雜度} = O(N \log N) + O(N \times 2^N)$$
+
+當 $N$ 變大時，指數級的 $2^N$ 遠大於對數級的 $\log N$（例如 $N=20$ 時，$2^{20} \approx 10^6$，而 $\log_2 20 \approx 4.3$）。根據複雜度計算準則「只保留成長最快的最高階項」，$O(N \log N)$ 被吸收忽略，最終時間複雜度依然為：**$O(N \times 2^N)$**。
+
+### 二、 空間複雜度：$O(N)$（若計入輸出則為 $O(N \times 2^N)$）
+
+同樣拆解演算法執行過程中佔用的額外空間（不包含輸入 `nums` 與最終回傳的 `results`）：
+
+1. **排序空間 `nums.sort()`：**
+    
+    - Python 的 Timsort 在最壞情況下需要額外配置最多 $\frac{N}{2}$ 的暫存陣列空間來合併區塊，因此排序佔用 **$O(N)$**。
+        
+2. **暫存陣列 `num`：**
+    
+    - 用來存放當前路徑，最大長度為 $N$（把所有元素都選進來時），佔用 **$O(N)$**。
+        
+3. **遞迴呼叫堆疊（Call Stack）：**
+    
+    - `dfs` 每次往下遞迴都是 `i + 1`，最多從 `0` 遞迴到 `N`，整棵決策樹的最大深度為 $N$ 層。同一時間 Call Stack 最多累積 $N$ 層函式狀態，佔用 **$O(N)$**。
+        
+
+#### 合併所有額外空間：
+
+$$\text{總額外空間複雜度} = O(N) + O(N) + O(N) = O(3N) = \mathbf{O(N)}$$
+
+_(註：如果面試官要求把最終回傳的 `results` 空間也算進去，`results` 儲存了 $2^N$ 個子集、每個平均長度 $\frac{N}{2}$，總空間則為 $O(N \times 2^N)$。)_
+
+### 三、 為什麼這段 Code 要特別加上 `nums.sort()`？
+
+在 **LeetCode 78（元素互不相同）** 中，其實**不需要** `nums.sort()`。
+
+作者之所以寫這行，通常是為了共用模板去解進階題 **LeetCode 90. Subsets II（陣列中可能包含重複數字，例如 `[1, 2, 2]`）**。在 Subsets II 中，必須先透過 `nums.sort()` 讓相同的數字排在一起，才能在 `for` 迴圈裡加上一行 `if i > start and nums[i] == nums[i - 1]: continue` 來跳過重複的子集。
