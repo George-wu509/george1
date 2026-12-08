@@ -34,34 +34,20 @@
 特別注意三個已確認的重要變化：
 
 - **Google：** 2026 年 10 月 20 日，Business Insider 報導 Google 擴大了 AI Fluency 與 Code Comprehension 面試試點。Google 招募副總裁 Brian Ong 確認這項調整仍屬試點，並非所有 SWE 面試都開放 AI。
-    
-    Business Insider
-    
 - **Meta：** 從 2025 年下半年開始測試新的 AI-enabled Coding Interview。CoderPad 於 2025 年 10 月 30 日公開確認與 Meta 的合作。
-    
-    CoderPad+1
-    
 - **NVIDIA：** 官方明確表示，面試中使用未經核准的外部工具，例如 ChatGPT，可能直接導致取消應徵資格。
-    
-    NVIDIA
-    
+
 
 這代表 2026 年的 Software Engineer 面試正在形成兩種並存的模式：
 
 **傳統 Coding Interview**
-
 AI 通常不允許
-
 題目 → 自行選演算法 → Coding → 測試 → Complexity Analysis
-
 評估：DSA、Coding、Problem Solving、Communication
 
 **AI-Assisted Coding Interview**
-
 指定 AI 可使用
-
 需求分析 → AI 協作 → 實作 → Debug → Testing → Code Review
-
 評估：Engineering Judgment、AI Collaboration、Verification、Code Quality
 
 新型面試不是單純考 Prompt Engineering。**候選人仍然需要具備獨立設計、理解程式碼、測試和修復問題的能力。**
@@ -74,44 +60,12 @@ Google 是 2026 年值得特別注意的公司之一。
 
 2026 年 5 月，Business Insider 首次披露新面試試點；10 月 20 日進一步報導試點已擴大到更多團隊，但仍未成為全公司統一流程。Google 同時表示，AI Fluency 已成為所有 Software Engineering 職位的能力要求，對多數非入門級職位還會評估 AI Product Integration。
 
-Business Insider+1
-
 **典型流程（實際輪數依職位調整）：**
-
-**Resume Screening / Recruiter Call**
-
-背景、職位適配、技術經驗
-
-**Technical Screening**
-
-Algorithm / Coding；預設不能使用 AI
-
-**Onsite / Virtual Onsite**
-
-Traditional Coding
-
-DSA、演算法、複雜度
-
-System Design
-
-架構、Scaling、Trade-offs
-
-Leadership / Behavioral
-
-合作、問題解決、經驗
-
-AI Code Comprehension
-
-特定試點，Gemini 輔助
-
-**Hiring Review / Offer**
-
-綜合各面試評估結果
-
+![[Pasted image 20261208011641.png|593]]
 此圖為常見流程示意，AI Code Comprehension 並非每個職位都有，也不代表一定增加一輪。
 
-**新的 Code Comprehension 面試怎麼考？**
 
+**新的 Code Comprehension 面試怎麼考？**
 假設面試官提供一個已經存在的 Python 專案，例如一套 Log Processing System。
 
 |步驟|面試官要求|AI 可以提供的協助|
@@ -126,20 +80,15 @@ AI Code Comprehension
 這是符合 Google 已報導考核方向的**模擬題型**，不是取得的真實考題。
 
 **工具規定：** 試點已確認的核准助手是 Gemini，不等於可以自由使用 Claude Code、Codex CLI 或 Cursor。Google 一般面試規則仍禁止 AI，只有招聘方明確指定的 AI-enabled round 才是例外。
-
-Business Insider+1
-
 Google DeepMind 則有獨立招聘流程，官方明確表示，除了事先獲得許可，Live Interview 和 Interview Tasks 都不能使用 AI。
 
-Google Cloud Storage
+
 
 ### **2.** **Meta****：CoderPad AI-Native Coding Interview**
 
 Meta 的制度與 Google 不同，已經有實際執行的新型面試。
 
 公開招聘資訊及面試紀錄指出，Meta 的部分 SWE Full Loop 已導入 AI-enabled coding。2026 年更新的招聘說明要求適用的候選人使用面試平台內建 AI，且不授權外部 AI 工具。
-
-Prept+2
 
 **Meta 的完整面試架構：**
 
@@ -155,39 +104,12 @@ Prept+2
 
 Meta 一般 Full Loop 官方準備文件描述為約 4–6 場、每場 45 分鐘。早期 AI round 主要用來替換其中一場 Coding，而非單純額外增加一場；不同職等的最新配置仍要由 Recruiter 確認。
 
-CloudFront+1
 
 **Meta 指定的 AI 工具與環境**
 
-**CoderPad 面試環境示意**
-
-AI-enabled round
-
-Files
-
-src/  
-main.py  
-parser.py  
-tests/  
-test_parser.py
-
-Editor
-
-def process(x):  
-...  
-  
-# edit code  
-# run tests
-
-AI Assistant
-
-Claude / GPT / Gemini / Meta models
-
-根據候選人描述重建的概念示意，並非正式 CoderPad 介面截圖。
+CoderPad 面試環境示意 https://coderpad.io/features/
 
 2026 年招聘資訊列出的模型家族包括 Claude、ChatGPT、Gemini 與 Meta 自家的模型。實際版本及能否直接修改檔案會隨平台配置變更：早期候選人描述的是只能在 Chat 回覆、需要手動套用修改；較新的 AI-Native 格式已有不同工具行為的報告。
-
-Nyrion+2
 
 重要區別：
 
@@ -206,47 +128,43 @@ Nyrion+2
 
 根據 2025–2026 年候選人回報，常見的 60 分鐘考題具有三階段結構：
 
-Hello Interview
-
 **Phase 1：Bug Fixing**
-
 先提供一套已有 Bug 的專案，可能要求候選人讀測試、找原因並修正。有些面試官會要求第一部分先不使用 AI。
 
 **Phase 2：Core Implementation**
-
 在既有 Codebase 加入功能。候選人可以運用內建 AI，但必須主導演算法、架構與程式碼檢查。
 
 **Phase 3：Optimization**
-
 面試官提高資料量或新增限制，要求你分析瓶頸，甚至改變演算法和資料結構。
 
 不是完成三個 Phase 才一定會通過。候選人回報顯示，面試官同樣在意你是否真正理解前兩階段、測試是否充分，以及能否說明尚未完成的部分。
 
-### **3.** **Apple****：依團隊而異**
+
+
+
+### **3.** **Apple****：依團隊而異
 
 Apple 與 Meta 最大的差別，是面試標準化程度較低。
 
 2026 年候選人資訊顯示，Apple Software Engineer 常見流程是 Recruiter / Hiring Manager Call、Technical Screen，再進入約 4–6 場或更多的 Final Interviews，內容可包括 Coding、Debugging、System Design 與 Behavioral。
 
-Aced (formerly Exponent)
-
 有些 2026 年候選人確實回報 AI-focused round。例如某硬體部門候選人在 2026 年 8 月分享，招募人員事先表示可以準備自己偏好的 AI 工具，但實際面試更接近討論如何設計 AI Agents 改善測試、處理 Hallucination，以及維持系統可靠性，沒有真正要求當場用 Agent 寫程式。這是**單一候選人經驗，不是 Apple 全公司的政策**。
-
-Aced (formerly Exponent)
 
 對 Apple 的 Software、Imaging、Core OS、ML 等職位，建議預設傳統 Coding 不可使用 AI。若招聘方提到「AI interview」，還需要確認它究竟是 Live AI Coding、AI System Design，還是討論 AI Tool Usage 的技術問答。
 
-### **4.** **NVIDIA****：目前以傳統 Coding 為主**
+
+
+
+### **4.** **NVIDIA****：目前以傳統 Coding 為主
 
 NVIDIA 的官方招聘說明相對明確。
 
 通常先有電話面試，再進行 Virtual 或 In-Person Interview；全職候選人在錄用決策前需要完成一次現場面試。技術面試一般約 30–60 分鐘，Coding Exercise 可能使用 HackerRank、白板或公司提供的筆電。
 
-NVIDIA
-
 **不能假設使用 AI 是合法的。** NVIDIA 官方規定未經批准的外部工具（例如 ChatGPT）不能在面試中使用，違規可被取消資格。這也適用於你想使用的 Claude Code 或 Codex：必須取得明確許可才可以使用。
 
 對 C++、CUDA、TensorRT、Computer Vision 等職位，應優先準備獨立 Coding、記憶體管理、效能最佳化、並行處理和 Domain-Specific Design，而不是把 AI Agent 當成現場解題工具。
+
 
 ## **三、哪些公司真的允許 Claude Code / Codex 直接幫忙寫程式？**
 
@@ -258,44 +176,15 @@ DoorDash 在 2026 年 3 月 19 日官方宣布，正在用 60 分鐘的 AI-Assis
 
 這項新制度最特殊的地方，是候選人使用**自己的電腦、自己的 IDE，以及自己的 AI Coding Agent**，並分享畫面供面試官觀察。
 
-DoorDash
-
-**DoorDash AI Engineering Session**
-
-正式允許
-
-面試長度
-
-# **60 分鐘**
-
-工作環境
-
-## **自己的 IDE**
-
-**官方明確舉例的 AI 工具**
-
-Claude Code
-
-Codex
-
-Cursor
-
 **官方允許的操作**
-
 Chat、Inline Completion、Planning、Agent / Autopilot Mode、透過 Agent 執行 Commands、修改程式與執行測試。DoorDash 說明免費方案的主流 AI Agent 已足夠進行該輪面試。
 
 這代表：
-
 - 你可以用 VS Code + Codex 或 Claude Code 讀取專案、修改程式碼、執行 pytest。
-    
 - 也可以使用 Cursor Agent 模式實作部分功能，而不是只能向聊天視窗提問。
-    
 - 但你必須清楚說明 AI 做了什麼、自己檢查了什麼，以及為何接受或拒絕建議。
-    
 
 DoorDash 也說明，這不是所有面試輪次通用的許可。非 AI-specific interviews 仍依其既有禁用 AI 規則執行。
-
-DoorDash
 
 ### **其他公司比較**
 
@@ -310,7 +199,7 @@ DoorDash
 
 Coinbase 還有一項值得注意的 2026 年變化：官方表示 2026 年 1 月將 AI-assisted Repo-Based Coding 擴展至 Backend，3 月進一步在工程招聘流程中導入 AI Fluency 訊號；評估 AI Usage、Application，以及是否理解 AI 的限制。這是比單純「讓面試者開 ChatGPT」更完整的制度設計。
 
-Coinbase
+
 
 ## **四、實際 AI Coding Interview 會如何進行？完整模擬案例**
 
@@ -336,32 +225,24 @@ order-dispatch/
 
 題目要求：新增一套 Driver Assignment 機制，根據司機距離分派訂單，避免同一張訂單重複派送，並且能夠處理沒有可用司機的情況。
 
-模擬時間分配
-
-0 min
-
-60 min
-
-|   |   |
-|---|---|
-|0–5 分鐘|Clarification / Planning|
-|5–15 分鐘|Read Code / Identify Constraints|
-|15–40 分鐘|Implement with AI Agent|
-|40–55 分鐘|Test / Debug / Optimize|
-|55–60 分鐘|Review / Explain Trade-offs|
+| 模擬時間分配   |                                  |
+| -------- | -------------------------------- |
+| 0–5 分鐘   | Clarification / Planning         |
+| 5–15 分鐘  | Read Code / Identify Constraints |
+| 15–40 分鐘 | Implement with AI Agent          |
+| 40–55 分鐘 | Test / Debug / Optimize          |
+| 55–60 分鐘 | Review / Explain Trade-offs      |
 
 #### **Step 1：先向面試官確認需求**
 
 你應先問清楚：
 
 「Driver 距離使用 Euclidean Distance 還是路線距離？是否要求同時處理多張訂單？一位 Driver 可否同時被指派多張訂單？沒有 Driver 時，應回傳錯誤還是進入等待佇列？」
-
 這些決策會影響整體架構，不能直接交給 AI 自行決定。
 
 #### **Step 2：讓 Agent 理解 Codebase**
 
 使用 Claude Code 或 Codex 給出具體指示：
-
 ```
 Inspect the existing order dispatch codebase.
 
@@ -372,13 +253,11 @@ Inspect the existing order dispatch codebase.
 
 Do not modify any files yet.
 ```
-
 Agent 會讀取相關 Python 檔案並提出實作計畫。你的工作是確認它理解既有介面，而不是立即接受整份計畫。
 
 #### **Step 3：控制 AI 完成 Core Implementation**
 
 確認設計後，再下達範圍明確的實作指示。
-
 ```
 Implement driver assignment with these rules:
 
@@ -393,29 +272,32 @@ Implement driver assignment with these rules:
 Make the smallest necessary changes.
 Run the relevant tests and report the results.
 ```
-
 面試官可能觀察你有沒有把模糊需求轉成可執行的規格，以及是否正確管理 Agent 的修改範圍。
 
 #### **Step 4：檢查 AI 寫出的 Code**
 
 假設 Agent 寫出以下邏輯：
+```python
+def assign_driver(order, drivers):
+    available = [d for d in drivers if d.available]
+    if not available:
+        return None
 
-```
-def assign_driver(order, drivers):    available = [d for d in drivers if d.available]    if not available:        return None    driver = min(        available,        key=lambda d: distance(order, d)    )    driver.available = False    return driver
+    driver = min(
+        available,
+        key=lambda d: distance(order, d)
+    )
+    driver.available = False
+    return driver
 ```
 
 這段程式在單執行緒情境下看似可行，但你應立即指出：如果兩個 Requests 同時讀到 `driver.available == True`，就可能發生 Race Condition，造成同一位 Driver 被重複指派。
 
 Senior Engineer 應進一步討論：
-
 - 原子性：應在鎖定或交易中完成狀態變更。
-    
 - Idempotency：重複送來的訂單不得產生第二次指派。
-    
 - Scale：當訂單、司機數量增加，線性掃描的成本是否可接受。
-    
 - Reliability：分派成功但資料庫寫入失敗時如何恢復。
-    
 
 #### **Step 5：測試與驗證**
 
@@ -425,9 +307,9 @@ Senior Engineer 應進一步討論：
 
 #### **Step 6：向面試官說明成果**
 
-最後你應能清楚解釋目前完成的功能、測試證據、已知限制，以及若進入 Production 下一步會做什麼。
+最後你應能清楚解釋目前完成的功能、測試證據、已知限制，以及若進入 Production 下一步會做什麼。**這正是 AI-Assisted Interview 的核心：AI 能加速實作，但候選人仍須主導需求、正確性、效能和風險。**
 
-**這正是 AI-Assisted Interview 的核心：AI 能加速實作，但候選人仍須主導需求、正確性、效能和風險。**
+
 
 ## **五、面試官現在主要評估哪些能力？**
 
@@ -449,15 +331,10 @@ Senior Engineer 應進一步討論：
 
 值得注意的是，部分公司把 AI 使用效率當成明確考核重點；Meta 的候選人經驗則顯示，使用 AI 的頻率本身未必是主要分數來源，程式正確性、驗證與解釋能力仍然非常重要。
 
-IGotAnOffer+2
 
 ## **六、面試前如何確認工具使用規則？**
 
-不要只問 Recruiter：「Can I use AI?」
-
-因為這個問題太籠統。你要確認的是**哪一輪、哪個工具、哪些權限**。
-
-我建議一次詢問以下六件事：
+不要只問 Recruiter：「Can I use AI?」因為這個問題太籠統。你要確認的是**哪一輪、哪個工具、哪些權限**。我建議一次詢問以下六件事：
 
 |需要確認|英文問題|
 |---|---|
@@ -472,6 +349,8 @@ IGotAnOffer+2
 
 另外，即使工具獲准，也應留意面試題目和 Repository 的保密要求；不要擅自傳送到其他 AI 服務、公開 GitHub，或使用未授權的背景 Agents。
 
+
+
 ## **七、針對 Senior SWE / AI Engineer / Computer Vision Engineer 的準備策略**
 
 以 Senior 等級的職位來看，我建議採用兩條平行的準備路線：不使用 AI 的 Coding 能力，以及使用 AI 完成工程工作的能力。
@@ -479,21 +358,15 @@ IGotAnOffer+2
 **建議練習時間分配**
 
 Traditional Coding
-
 LeetCode、DSA、Time/Space Complexity
-
 40%
 
 AI-Assisted Coding
-
 Claude Code / Codex、Repo Debugging、Testing
-
 35%
 
 System Design
-
 Architecture、ML/AI Production、Reliability
-
 25%
 
 這是針對同時投遞傳統大廠與 AI-native 工程職位的個人化準備建議，不是企業官方考試比例。
@@ -513,24 +386,18 @@ Architecture、ML/AI Production、Reliability
 
 這種題目非常適合練習如何利用 Codex 或 Claude Code 協助修改現有程式，同時展示你對並行處理、影像品質、GPU 效能與 Production Reliability 的理解。這些是 AI Agent 不能替候選人承擔的工程決策。
 
+
+
 ## **八、建議使用的面試練習資源**
 
-[Introduction to AI-Enabled Coding Interviews | Hello Interview](https://images.openai.com/static-rsc-4/8_CDOW5KBcng3jI76IM-iDdvNCzdTkFYDLi4GIxCuM7vTYfSyam1vKfGxAuUtxjQzHrhVC8lf5jbLOZdjkXdJLEM_i6rciWlozUmhsGPXgMZH1IbAD0c-9TXxezpaSuJOPfdPvoNb3rl1ss8EKu0LuLd8g1a0VyjisxFOlnd7Q8?purpose=inline)
 
 [**CoderPad**](https://coderpad.io/?utm_source=chatgpt.com)
-
 熟悉線上 Coding Editor、執行程式與測試流程，尤其適合準備 Meta。AI 功能是否可用取決於練習平台和面試設定。
 
-[Meta's AI-Enabled Coding Interview: How to Prepare | Hello Interview](https://images.openai.com/static-rsc-4/Ne9f09JchGoPsbhbcdMDN1EZit0tU-NjFrzxEEhXVEJJz-iXxlFareDIM1o9yBOaiW39CLCcTMpHCagVf8wjN0Ii-O66_0q_OL39DujhQf1wPi-1Ui2KMTcotG4EHx20YLlXmUVnbQ-8wCflfIgtoy7W3PghbhmHEIpHk2ITNlk?purpose=inline)
-
 [**Hello Interview — Meta AI Coding Guide**](https://www.hellointerview.com/blog/meta-ai-enabled-coding?utm_source=chatgpt.com)
-
 有 Meta AI-enabled 面試環境、分階段實作方式、候選人常見錯誤與練習介紹。部分功能可能需要付費。
 
-[Supercharge VSCode GitHub Copilot using Model Context Protocol (MCP) - Easy Setup Guide - DEV Community](https://images.openai.com/static-rsc-4/8-rtvz4oNh7VnU1LNz9AhZ1VEWzHp_yP0yXFCU3KrtRb-o9wcplYRz-Dks9Ghm5xW77aV_MnicYrp-wsXMUgQlgGITAnsHe7_63WPeTGs8iEYiJfY4ftTAiWghKkryuUiNnrbf33llagFh3ER5WueZoldhzbml18Diyltt6LHIc?purpose=inline)
-
 [**VS Code**](https://code.visualstudio.com/?utm_source=chatgpt.com) **+ Claude Code / Codex**
-
 適合 DoorDash 形式：用真實小型 Repository 練習 AI Agent 讀檔、修改、多檔案測試與 Debugging。
 
 ## **最後結論**
@@ -540,21 +407,17 @@ Architecture、ML/AI Production、Reliability
 如果你的問題是「我是否可以在 Coding Interview 直接開 Claude Code 或 Codex，讓它讀取 Repository 並協助寫程式？」答案可以整理為：
 
 - **DoorDash：明確可以**，但限定適用的 AI-assisted working session。
-    
 - **Canva：允許並鼓勵使用熟悉的 AI 工具**，具體 Agent 權限仍要核實。
-    
 - **Meta：可以使用 AI，但通常必須使用 CoderPad 內建助手。**
-    
 - **Google：部分試點允許 Gemini，其他面試預設禁止。**
-    
 - **Apple：看團隊，沒有查到全公司統一許可。**
-    
 - **NVIDIA：未經批准不能使用外部 AI 工具。**
-    
 
 因此，**最值得準備的是兩種能力都具備：沒有 AI 時能獨立解題，有 AI 時能快速完成可靠且可維護的工程工作。** 對 Senior Engineer 而言，後者逐漸重要，但前者在 2026 年還不能放棄。
 
 如果要最直接理解新制度，我建議優先讀三篇第一手資料：[DoorDash 2026 AI Engineering Interview](https://careersatdoordash.com/blog/doordash-is-rebuilding-its-engineering-interviews-around-ai/?utm_source=chatgpt.com)、[Canva AI-Assisted Interview](https://www.canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews/?trk=article-ssr-frontend-pulse_little-text-block&utm_source=chatgpt.com)、[Coinbase 2026 Engineering Hiring Changes](https://www.coinbase.com/en-nl/blog/interviewing-engineers-in-the-ai-era-lessons-from-a-year-of-rebuilding?utm_source=chatgpt.com)。這三篇對工具、流程及考核理念的說明，比單靠一般面經更有參考價值。
+
+
 
 
 
@@ -570,35 +433,27 @@ Architecture、ML/AI Production、Reliability
 
 ## **一、最值得推薦的平台與 GitHub Repository**
 
-|推薦|名稱|主要特色|Claude / Codex|費用|
-|---|---|---|---|---|
-|1|**Hello Interview — AI Coding**|模擬 Meta 的多階段 AI Coding 面試|平台內練習／本地工具模式|有免費入口，部分付費|
-|2|**AI Coding Interview Practice**|10 題 Python，50 分鐘計時、Debug、Optimization、評分|兩者均可|GitHub 免費|
-|3|**Placed — Meta Practice**|多階段題目、刻意加入 AI 錯誤，練習 AI Code Review|內建模擬助手|網頁練習，依方案|
-|4|**Aurora Forge**|10 題暖身、8 個 Bug、16 題 Coding|可搭配兩者|GitHub 免費|
-|5|**CoderPad Sandbox**|熟悉真正面試用的 AI IDE、Ask / Edit / Plan|內建 Claude，Codex 整合依設定|有免費試用|
-|6|**Open Book**|3 場 60 分鐘完整實作，隱藏檢查和評分規則|自己的工具|免費|
-|7|**interview-drills**|Claude Code 自動建立題目，根據職位調整難度並評分|Claude Code|Repo 免費，模型另計|
-|8|**interview-my-project**|針對自己的專案、AI 開發紀錄模擬 Senior 面試|Claude Code / Codex|Repo 免費，模型另計|
+| 推薦  | 名稱                               | 主要特色                                      | Claude / Codex        | 費用           |
+| --- | -------------------------------- | ----------------------------------------- | --------------------- | ------------ |
+| 1   | **Hello Interview — AI Coding**  | 模擬 Meta 的多階段 AI Coding 面試                 | 平台內練習／本地工具模式          | 有免費入口，部分付費   |
+| 2   | **AI Coding Interview Practice** | 10 題 Python，50 分鐘計時、Debug、Optimization、評分 | 兩者均可                  | GitHub 免費    |
+| 3   | **Placed — Meta Practice**       | 多階段題目、刻意加入 AI 錯誤，練習 AI Code Review        | 內建模擬助手                | 網頁練習，依方案     |
+| 4   | **Aurora Forge**                 | 10 題暖身、8 個 Bug、16 題 Coding                | 可搭配兩者                 | GitHub 免費    |
+| 5   | **CoderPad Sandbox**             | 熟悉真正面試用的 AI IDE、Ask / Edit / Plan         | 內建 Claude，Codex 整合依設定 | 有免費試用        |
+| 6   | **Open Book**                    | 3 場 60 分鐘完整實作，隱藏檢查和評分規則                   | 自己的工具                 | 免費           |
+| 7   | **interview-drills**             | Claude Code 自動建立題目，根據職位調整難度並評分            | Claude Code           | Repo 免費，模型另計 |
+| 8   | **interview-my-project**         | 針對自己的專案、AI 開發紀錄模擬 Senior 面試               | Claude Code / Codex   | Repo 免費，模型另計 |
 
 來源包括各平台網站和 GitHub README。尤其 Hello Interview、AI Coding Interview Practice、Aurora Forge 和 CoderPad 已有直接針對 AI-enabled Interview 的內容。
-
-Hello Interview+7
 
 這裡的「GitHub 免費」指題庫與程式碼免費，不代表 Claude Code、Codex 或其他模型一定無使用費。
 
 **我最推薦你先試兩個：**
 
-[Introduction to AI-Enabled Coding Interviews | Hello Interview](https://images.openai.com/static-rsc-4/8_CDOW5KBcng3jI76IM-iDdvNCzdTkFYDLi4GIxCuM7vTYfSyam1vKfGxAuUtxjQzHrhVC8lf5jbLOZdjkXdJLEM_i6rciWlozUmhsGPXgMZH1IbAD0c-9TXxezpaSuJOPfdPvoNb3rl1ss8EKu0LuLd8g1a0VyjisxFOlnd7Q8?purpose=inline)
-
 1. [Hello Interview — AI Coding](https://www.hellointerview.com/practice/ai-coding?utm_source=chatgpt.com)
-
 最適合先熟悉 Meta 類型的 AI-enabled Coding Interview，包含閱讀既有 Codebase、修 Bug、實作功能和效能優化。
 
-[Testkube MCP Server + GitHub Copilot Guide](https://images.openai.com/static-rsc-4/PJr__12UqyA-CqiaZqy34YbdD39_rOBzCtPZWjdiEmSYiu0YTxF_HYJfhrd07NNNLebfA0tcPeaEyGhzE4bNELL_5KOOd6g6NuXgOrd1_OVg8whucrMhZ1xMPA3WUhb02UwNketaE5_8H_TQoSjRZ_HHftjrfjzJPMoXx2-_-Y8?purpose=inline)
-
 2. [AI Coding Interview Practice — GitHub](https://github.com/azizu06/ai-coding-interview-practice?utm_source=chatgpt.com)
-
 最適合 Windows + VS Code + Claude Code／Codex。本地可運行、具備計時器、測試、解答和評分規則。
 
 ## **二、針對 Meta / Google 的練習平台**
