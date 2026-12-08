@@ -3,7 +3,7 @@
 | ---------------------------------------------- | --- |
 | [[#### 解釋2026北美科技大廠AI coding interview流程]]     |     |
 | [[#### AI tool協助的code interview的github或工具或網站]] |     |
-|                                                |     |
+| [[#### 03_inventory_packer用Codex求解]]           |     |
 |                                                |     |
 
 #### 解釋2026北美科技大廠AI coding interview流程
@@ -788,3 +788,13 @@ HackerRank Knowledge Base+2
 這樣既能準備一般 AI-assisted Coding Round，也能提高 Senior AI / Imaging 系統設計面試的技術深度。
 
 **最終選擇：如果現在只安裝一個工具，我推薦** `azizu06/ai-coding-interview-practice`**；如果想要有完整網頁介面、AI 對話與自動評分，接著試 Placed 和** `jepeda/ai-interview-simulator`**。**
+
+
+
+
+#### 03_inventory_packer用Codex求解
+```
+所以假設我現在就是AI coding interview的受試者, 而AI coding interview的題目就是ai-coding-interview-practice github的03_inventory_packer題目. 我已經clone repo到我筆電的D:\others\[ AI coding ]\ai-coding-interview-practice, 然後03題目就是在D:\others\[ AI coding ]\ai-coding-interview-practice\problems\03_inventory_packer下面有data folder跟src folder. 我的筆電也安裝了coldex, python, git等.
+
+假設我是初學者請幫我非常詳細一步步的用中文教我怎麼利用Codex以及需要的工具完成這一題
+```
