@@ -460,14 +460,8 @@ Architecture、ML/AI Production、Reliability
 
 ### **1. Hello Interview：最接近 Meta 的 Structured Coding Round**
 
-[Introduction to AI-Enabled Coding Interviews | Hello Interview](https://images.openai.com/static-rsc-4/8_CDOW5KBcng3jI76IM-iDdvNCzdTkFYDLi4GIxCuM7vTYfSyam1vKfGxAuUtxjQzHrhVC8lf5jbLOZdjkXdJLEM_i6rciWlozUmhsGPXgMZH1IbAD0c-9TXxezpaSuJOPfdPvoNb3rl1ss8EKu0LuLd8g1a0VyjisxFOlnd7Q8?purpose=inline)
-
-[Meta's AI-Enabled Coding Interview: How to Prepare | Hello Interview](https://images.openai.com/static-rsc-4/Ne9f09JchGoPsbhbcdMDN1EZit0tU-NjFrzxEEhXVEJJz-iXxlFareDIM1o9yBOaiW39CLCcTMpHCagVf8wjN0Ii-O66_0q_OL39DujhQf1wPi-1Ui2KMTcotG4EHx20YLlXmUVnbQ-8wCflfIgtoy7W3PghbhmHEIpHk2ITNlk?purpose=inline)
-
-[Maze Solver with Path Printing | Hello Interview](https://images.openai.com/static-rsc-4/EVbh156nqJeMlkerRL4NWoaK44xxAzvRZuWASqC5nld1Es9VXHg6R9-xs6PEpZA7ovMlC93ONR6RCMjEZm_iXLyIeJrCf8dBXetRKRkvUpa7gz8c-c9TQRmpd35R410IQ9C9D-xYXXtO68S2uHat98vuLYEafew3MHRk6rnQG5k?purpose=inline)
 
 官方網站：[AI Coding Guided Practice](https://www.hellointerview.com/practice/ai-coding?utm_source=chatgpt.com)
-
 Hello Interview 目前提供 13 道 Structured AI Coding 題目，重點在多階段的程式設計任務，而非單一 LeetCode 函式。
 
 其中有幾題很值得練：
@@ -485,13 +479,9 @@ Hello Interview 目前提供 13 道 Structured AI Coding 題目，重點在多�
 
 它不只是檢查最後答案，還訓練你如何先理解既有程式、處理刻意埋入的 Bug、選擇演算法，再對較大的測試資料進行最佳化。
 
-Hello Interview+1
-
 **適合：** 準備 Meta E4–E6、Google 的 Code Comprehension 類面試，以及需要使用指定線上 AI 助手的考核。
 
 Hello Interview 有免費教學與練習入口，完整 Guided Practice 和回饋則涉及 Premium 權限。官方價格頁目前顯示一個月方案優惠價約 US$47，價格可能變動。
-
-Hello Interview
 
 ### **2. Placed：Meta 多階段模擬面試**
 
@@ -502,8 +492,6 @@ Placed 的 Meta Pack 共有 7 個練習 Round，包含 Maze、Graph、Debugging 
 這個平台有一個很有價值的特色：**部分練習會刻意讓 AI Assistant 給出錯誤的建議，檢查你能不能發現。**
 
 例如 Robot Routes 題目會要求先修 Bug，再實作路徑搜尋，接著處理鑰匙和門的規則，最後進行效能最佳化。你必須判斷 AI 生成的程式碼是否真的涵蓋所有狀態。
-
-Placed
 
 其免費方案目前包含：
 
@@ -517,8 +505,6 @@ Placed
 |Pro|約 US$19／月|
 
 部分練習可以無帳號開始。
-
-Placed
 
 ### **3. CoderPad：熟悉真實面試平台**
 
@@ -537,8 +523,6 @@ CoderPad 本身不是專門給求職者的完整 AI 面試題庫，但是值得�
 |Multi-file|支援多檔案專案與 Claude / Codex 整合|
 
 CoderPad 官方提供 Sandbox 與免費試用方式，但 AI Assist 在正式面試中是否開啟，由招聘方控制。
-
-CoderPad Docs+2
 
 我建議至少練習一次 Ask-only 與 Edit-enabled 兩種情境，因為你習慣的 Claude Code Agent Mode，不一定與 Meta 實際提供的功能完全一樣。
 
@@ -566,8 +550,6 @@ Repository：[azizu06/ai-coding-interview-practice](https://github.com/azizu06/a
 
 這個 Repo 有兩種模式。**Practice Mode** 讓你的 Agent 做開發助手；**Interview Mode** 則把 Agent 設定成較嚴格的面試官，在你尚未說明計畫前不會直接交出解答。
 
-GitHub
-
 它的六項評估標準很實用：
 
 |維度|評分重點|
@@ -581,7 +563,6 @@ GitHub
 
 每項以 1–4 分評估，評分來自練習時的對話證據，而非正式企業面試的官方評分。
 
-GitHub
 
 ### **2. Open Book：免費練完整 60 分鐘**
 
@@ -595,11 +576,9 @@ Open Book 提供 3 套可下載的 Python 練習題，使用 Standard Library，
 |Billing Report|修正帳單統計錯誤|
 |Notes Sharing|加入唯讀／可編輯的分享權限|
 
-每套包含 Requirement、測試，以及練習結束後才檢查的額外 Test Cases。
+每套包含 Requirement、測試，以及練習結束後才檢查的額外 Test Cases。你可以用自己的 Claude Code、Codex、Cursor 執行 60 分鐘練習，再根據 `REVIEW.md` 檢查 Agent 的工作過程。
 
-你可以用自己的 Claude Code、Codex、Cursor 執行 60 分鐘練習，再根據 `REVIEW.md` 檢查 Agent 的工作過程。
 
-demos.cognitionsync.com
 
 ### **3. Arclab：把 AI Coding、GitHub PR、CI 和 Code Review 放在一起**
 
@@ -607,21 +586,16 @@ demos.cognitionsync.com
 
 如果想要的不只是寫出程式，而是模擬真實工程開發流程，Arclab 值得試。
 
-**Jira-style Ticket / Requirement**
-
-**VS Code + AI Assistant**
-
-**GitHub PR + Tests + CI**
-
-**AI Code Review + Hidden Tests**
-
-**Skill Scorecard**
+**(step1) Jira-style Ticket / Requirement**
+**(step2) VS Code + AI Assistant**
+**(step3) GitHub PR + Tests + CI**
+**(step4) AI Code Review + Hidden Tests**
+**(step5) Skill Scorecard**
 
 官方列出 10 場、10–70 分鐘的練習，從單一 Bug、Feature、Performance 到 Security Fix。使用的是 Next.js / TypeScript 專案，而非 Python。第一場可以免帳號試用。
 
-Arclab
-
 特別適合想同時準備 **AI Coding Interview + GitHub Collaboration + CI/CD** 的工程師。
+
 
 ### **4. Aurora Forge：針對不同公司常見的 AI Coding 題型**
 
@@ -633,7 +607,6 @@ Aurora Forge 的內容有 10 題 AI 工具使用暖身測驗、8 個 Debugging C
 
 它還有 CLI 模擬面試功能；題目對應的公司標籤是作者整理的面經與報告，不應當成該公司的官方題庫。
 
-GitHub
 
 ## **四、其他值得關注的 GitHub 專案**
 
@@ -647,7 +620,6 @@ GitHub
 
 這些專案都有公開原始碼或資料。部分個人 Repo 很新、使用者與獨立驗證較少，適合當作練習素材，但不能把它們的得分直接視為 Meta 或 Google 的錄取預測。
 
-GitHub+4
 
 ## **五、如何在 Windows + VS Code 開始練習（完整步驟）**
 
@@ -656,9 +628,7 @@ GitHub+4
 ### **Step 1：Clone Repository**
 
 先確認已安裝 Python、Git 和 VS Code。
-
 開啟 CMD：
-
 ```
 python --version
 git --version
@@ -666,7 +636,6 @@ code --version
 ```
 
 建立練習資料夾並 Clone：
-
 ```
 mkdir D:\AI_Interview
 cd /d D:\AI_Interview
