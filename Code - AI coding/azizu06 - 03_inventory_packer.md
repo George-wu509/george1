@@ -302,13 +302,9 @@ CI/CD → Staging → Approval → Production → Monitoring,
 你提出的兩個原因其實都與這題有關：
 
 - 已知兩個 Bug 都在 `inventory.py` 中。
-    
 - `test_inventory.py` 不需要呼叫尚未完成的 `Solver.pack()`。
-    
 
-但不是整個 Repository 沒有測試 `pack()`。這個 Repository 從一開始就已經有 `test_solver.py`，只是因為 Solver 尚未實作，所以相關測試預期會失敗。
-
-這是非常標準的軟體工程開發方式。
+但不是整個 Repository 沒有測試 `pack()`。這個 Repository 從一開始就已經有 `test_solver.py`，只是因為 Solver 尚未實作，所以相關測試預期會失敗。這是非常標準的軟體工程開發方式。
 
 ## **1.2 這一題的程式與測試架構**
 
@@ -324,7 +320,6 @@ Inventory 可以獨立測試；Solver 使用 Inventory 提供的物品資料，�
 |`items_by_weight()`|排序是否正確|
 |`heaviest()`|最大重量及同重量的排序規則|
 |`__len__()`|物品數量|
-
 這些 Function 全部都不需要 `pack()`。
 
 而 `test_solver.py` 則負責測試：
@@ -338,62 +333,41 @@ Inventory 可以獨立測試；Solver 使用 Inventory 提供的物品資料，�
 |`Solver.pack()`|過重物品是否產生 ValueError|
 |`Solver.pack()`|使用箱數是否符合要求|
 |`Solver.pack()`|大量物品的執行速度|
-
 原始 Repository 已經提供兩組測試檔案，並刻意停用部分測試，讓候選人逐步補齊測試情境。
 
-GitHub+2
 
 ## **1.3 可以指定 unittest 只測試某個 Module 嗎？**
 
-可以，而且實際工程中非常常見。
-
-假設你目前位於題目根目錄。
-
+可以，而且實際工程中非常常見。假設你目前位於題目根目錄。
 **指令 A：只測試 Inventory**
-
-```
+```python
 python -m unittest discover -s src -p "test_inventory.py" -v
 ```
 
 即使 `solver.py` 的 `pack()` 完全沒有實作，也可以執行這個指令。
-
 **指令 B：只測試 Solver**
-
-```
+```python
 python -m unittest discover -s src -p "test_solver.py" -v
 ```
-
 **指令 C：測試整個專案**
-
-```
+```python
 python -m unittest discover -s src -v
 ```
-
 **指令 D：只測試某一個 Test Function**
-
 先進入 `src`：
-
 ```
 cd src
 ```
-
 例如：
-
-```
+```python
 python -m unittest test_inventory.TestInventory.test_rejects_zero_weight -v
 ```
 
-測試名稱及 Class Name 必須與你本地檔案一致，而且該 Test 必須已取消註解。
-
-這種方式在大型專案特別重要。假設公司 Repository 有 30,000 個測試，你不會每修改一行程式就立即執行所有測試。通常先執行受影響的 Unit Tests，完成後再執行更完整的 Test Suite。
+測試名稱及 Class Name 必須與你本地檔案一致，而且該 Test 必須已取消註解。這種方式在大型專案特別重要。假設公司 Repository 有 30,000 個測試，你不會每修改一行程式就立即執行所有測試。通常先執行受影響的 Unit Tests，完成後再執行更完整的 Test Suite。
 
 ## **1.4 這題其實已經使用了類似 TDD 的開發方式**
 
-Test-Driven Development（TDD）是先定義測試與預期行為，再完成實作的方法。
-
-核心是 Red → Green → Refactor。
-
-使用你目前的 Inventory Packer 舉例：
+Test-Driven Development（TDD）是先定義測試與預期行為，再完成實作的方法。核心是 Red → Green → Refactor。使用你目前的 Inventory Packer 舉例：
 
 |階段|Red|Green|Refactor|
 |---|---|---|---|
@@ -404,35 +378,11 @@ Test-Driven Development（TDD）是先定義測試與預期行為，再完成實
 
 嚴格來說，Bug Fix 部分也稱為 Regression-test-first Development，而效能測試則是 Performance-driven Optimization；它們與 TDD 的核心精神相同，但不必把所有測試先行的活動都稱為完整 TDD。
 
-### **整體測試結果如何演進？**
-
-選擇開發階段1. 初始狀態
-
-Passed
-
-# **8**
-
-Failed / Error
-
-# **5**
-
-尚未啟用
-
-# **12**
-
-Inventory 既有測試通過，但 Solver 尚未實作。
-
-上個階段下個階段
-
-依前次教學的測試數量製作的流程示意，不是你的筆電實際執行結果。
 
 ## **1.5 Solver 寫完之後，是否還需要新增 Unit Tests？**
 
 **是，但應先確認已有測試涵蓋哪些行為，再補充不足的部分。**
-
-這道題已經提供 Solver Tests，因此你不必從零建立所有測試。
-
-但是如果這是日常公司開發，我會額外增加以下測試：
+這道題已經提供 Solver Tests，因此你不必從零建立所有測試。但是如果這是日常公司開發，我會額外增加以下測試：
 
 |新增測試|目的|
 |---|---|
@@ -463,6 +413,7 @@ baseline = pack_ffd_baseline(items, capacity)optimized = pack_ffd_segment_tree(i
 
 這也是很好的 AI-generated Code Verification 方法。
 
+
 # **Part 2. CLAUDE.md、AGENTS.md 的差別是什麼？**
 
 這兩個檔案是目前 **Context Engineering（上下文工程）** 中非常基本且重要的一環。
@@ -483,115 +434,61 @@ baseline = pack_ffd_baseline(items, capacity)optimized = pack_ffd_segment_tree(i
 |`.claude/settings.json`|不適用|Claude Code 專案設定|不適用|
 |`README.md`|可以讀取|可以讀取|可以讀取|
 
-ChatGPT Learn+3
-
-**因此，你使用 Codex 時，對應 Claude Code 的** `CLAUDE.md` **就是** `AGENTS.md`**。**
-
-不過，`AGENTS.md` 現在已經不只是 Codex 專屬的檔案，而是逐漸成為多種 Coding Agent 共用的 Repository Instructions 格式。
-
-值得注意的是，2026 年新版 Claude Code 已經支援直接載入 `AGENTS.md`。預設是沒有適用的 `CLAUDE.md` 時才使用它，也可以設定成兩者都載入。較舊版本仍可能需要手動匯入。
+因此，你使用 Codex 時，對應 Claude Code 的`CLAUDE.md` **就是** `AGENTS.md。不過，`AGENTS.md` 現在已經不只是 Codex 專屬的檔案，而是逐漸成為多種 Coding Agent 共用的 Repository Instructions 格式。值得注意的是，2026 年新版 Claude Code 已經支援直接載入 `AGENTS.md`。預設是沒有適用的 `CLAUDE.md` 時才使用它，也可以設定成兩者都載入。較舊版本仍可能需要手動匯入。
 
 ## **2.2 CLAUDE.md 對 Codex 是否完全無效？**
 
-不是完全無效，而是**預設不會被當成專案指令自動載入**。
-
-Codex 仍然可以像閱讀普通 Markdown 檔案一樣讀取 `CLAUDE.md`。
-
-例如，你可以在 Codex 輸入：
-
+不是完全無效，而是**預設不會被當成專案指令自動載入**。Codex 仍然可以像閱讀普通 Markdown 檔案一樣讀取 `CLAUDE.md`。例如，你可以在 Codex 輸入：
 ```
 Read CLAUDE.md and follow the project
 instructions before starting your work.
 ```
 
 另一個方法是修改 Codex 的使用者設定檔：
-
 ```
 %USERPROFILE%\.codex\config.toml
 ```
 
 加入：
-
 ```
 project_doc_fallback_filenames = ["CLAUDE.md"]
 ```
 
-如此 Codex 在搜尋專案指令檔案時，也會把 `CLAUDE.md` 當成備用檔案。
+如此 Codex 在搜尋專案指令檔案時，也會把 `CLAUDE.md` 當成備用檔案。但同一目錄如果已經存在有效的 `AGENTS.md`，Codex 不會再因為這個 fallback 設定而自動合併 `CLAUDE.md`。
 
-但同一目錄如果已經存在有效的 `AGENTS.md`，Codex 不會再因為這個 fallback 設定而自動合併 `CLAUDE.md`。
-
-ChatGPT Learn
 
 ## **2.3 Codex 如何載入 AGENTS.md？**
 
 Codex 可以使用階層式 Instructions。
 
 Level 1 — Global Instructions
-
 **C:\Users\Username****\****.codex\AGENTS.md**
-
 所有專案通用的個人開發習慣
 
 Level 2 — Repository Instructions
-
 **ai-coding-interview-practice/AGENTS.md**
-
 整個 Repository 的共同規則
 
 Level 3 — Project Instructions
-
 **workspace/03****_****inventory****_****packer/AGENTS.md**
-
 特定題目或 Module 的補充規則
 
 Level 4 — Current Task
-
 **你這次輸入給 Codex 的 Prompt**
-
 目前要完成的 Requirement
 
-Codex 啟動時會尋找全域設定，再從 Git Repository Root 向目前工作目錄尋找適用的專案指令，較接近目前工作目錄的指令可以補充或覆蓋較上層的專案指令。
+Codex 啟動時會尋找全域設定，再從 Git Repository Root 向目前工作目錄尋找適用的專案指令，較接近目前工作目錄的指令可以補充或覆蓋較上層的專案指令。這是專案指令的載入順序示意，並不代表最下方的 Prompt 可以覆蓋所有系統安全規則。
 
-這是專案指令的載入順序示意，並不代表最下方的 Prompt 可以覆蓋所有系統安全規則。
 
-ChatGPT Learn
 
 ## **2.4 如果公司同時使用 Codex、Claude Code、Copilot，應如何管理？**
 
 我不建議分別撰寫三份幾乎完全一樣的文件。
 
 比較好的方式是建立 **Single Source of Truth（單一可信規格來源）**。
-
-**Codex**
-
-直接載入
-
-**Claude Code**
-
-CLAUDE.md
-
-**Copilot**
-
-Agent Instructions
-
-**AGENTS.md**
-
-共用 Coding Standards、Architecture、Testing、Security
-
-docs/
-
-架構與需求
-
-skills/
-
-工作流程
-
-tests/
-
-驗證規格
+![[Pasted image 20261210025856.png|578]]
 
 例如 `CLAUDE.md` 可以非常簡短：
-
 ```
 @AGENTS.md
 
@@ -601,19 +498,14 @@ tests/
 - Use read-only subagents for code exploration.
 - Do not commit without developer approval.
 ```
+Claude Code 支援這種 `@AGENTS.md` 的匯入方式，方便不同版本及工具共用規範。這樣一來，團隊修改 Coding Standards，只需要主要維護 `AGENTS.md`，而不是同時更新三份文件。
 
-Claude Code 支援這種 `@AGENTS.md` 的匯入方式，方便不同版本及工具共用規範。
-
-Claude Code Docs
-
-這樣一來，團隊修改 Coding Standards，只需要主要維護 `AGENTS.md`，而不是同時更新三份文件。
 
 ## **2.5 用 Inventory Packer 舉例：AGENTS.md 應該如何寫？**
 
 假設這不是面試題目，而是一個公司內部的 Warehouse Packing Project。
 
 你可以建立以下 `AGENTS.md`：
-
 ```
 # Project: Inventory Packer
 
@@ -670,9 +562,7 @@ python -m unittest discover -s src -v
 - CI checks pass.
 ```
 
-這個檔案只需要建立一次。
-
-之後每次執行 Codex，就不需要重新說明不能修改測試、不能安裝額外套件、必須執行 unittest 等規則。
+這個檔案只需要建立一次。之後每次執行 Codex，就不需要重新說明不能修改測試、不能安裝額外套件、必須執行 unittest 等規則。
 
 **注意：你目前 Clone 的面試 Repository 已經有自己的** `AGENTS.md`**，不應直接覆蓋它。** 上面的範例是為之後建立獨立的工程化專案而設計。
 
@@ -681,49 +571,7 @@ python -m unittest discover -s src -v
 # **Part 3. Skills、Harness、MCP、RAG、AI Code Review 是什麼？**
 
 先從整體架構理解這些技術之間的關係。
-
-**Developer / Product Requirements**
-
-GitHub Issue · Acceptance Criteria · Approval
-
-**Context Engineering**
-
-AGENTS.md
-
-工作規則
-
-Skills
-
-可重用流程
-
-RAG
-
-知識檢索
-
-**Agent Harness**
-
-**LLM / Coding Agent**
-
-Reasoning · Planning · Tool Selection
-
-File Tools
-
-Shell
-
-MCP Tools
-
-Agent Loop · Sandbox · Permissions · Session State
-
-**Verification & Engineering Feedback**
-
-Unit / Integration Tests
-
-AI / Human Review
-
-Security Checks
-
-CI/CD & Monitoring
-
+![[Pasted image 20261210030624.png|578]]
 概念架構：這些技術屬於不同層級，可以組合使用，不是互相取代的工具。
 
 ## **3.1 整體比較**
@@ -749,23 +597,14 @@ CI/CD & Monitoring
 Skill 可以理解成專門為 AI Agent 編寫的 **Standard Operating Procedure（SOP）**。
 
 假設你每天都要進行以下工作：
-
 1. 分析 Bug。
-    
 2. 建立失敗測試。
-    
 3. 修正程式。
-    
 4. 執行 Unit Tests。
-    
 5. 檢查 Git Diff。
-    
 6. 產生報告。
-    
 
-如果每天都要輸入一大段 Prompt，就很容易忘記其中一些要求。
-
-Skill 可以將這些重複工作保存起來，之後由 Agent 按需使用。
+如果每天都要輸入一大段 Prompt，就很容易忘記其中一些要求。Skill 可以將這些重複工作保存起來，之後由 Agent 按需使用。
 
 ### **Prompt、AGENTS.md、Skill 的差異**
 
@@ -776,16 +615,12 @@ Skill 可以將這些重複工作保存起來，之後由 Agent 按需使用。
 |Skill|完整 Bug Fix、Testing、Review SOP|任務需要時載入|
 |Script|`python -m unittest discover -s src -v`|實際執行可驗證的操作|
 
-Skill 通常可以包含 Instructions、Scripts、References 和 Templates，而不只是一份 Prompt。
+Skill 通常可以包含 Instructions、Scripts、References 和 Templates，而不只是一份 Prompt。Codex 官方使用 `SKILL.md` 定義 Skill，並支援依任務需要逐步載入內容，避免所有 SOP 同時占用 Context Window。
 
-Codex 官方使用 `SKILL.md` 定義 Skill，並支援依任務需要逐步載入內容，避免所有 SOP 同時占用 Context Window。
-
-ChatGPT Learn+1
 
 ### **用目前的 Inventory Packer 建立 Skill**
 
 假設在一個獨立的工程化 Repository 中，建立：
-
 ```
 inventory-packer/
 ├── AGENTS.md
@@ -806,16 +641,12 @@ Codex 目前使用 `.agents/skills/` 作為 Repository-local Skills 的標準位
 
 Claude Code 常見的專案 Skills 位置則是 `.claude/skills/`。GitHub Copilot 也支援多種 Skills 目錄，實際依使用介面而定。
 
-ChatGPT Learn+1
-
 例如建立：
-
 ```
 .agents/skills/bug-fix/SKILL.md
 ```
 
 內容：
-
 ```
 ---
 name: bug-fix
@@ -827,38 +658,27 @@ description: >
 # Bug Fix Workflow
 
 ## Step 1: Understand
-
 Read the requirement and relevant source files.
-
 Identify the expected and actual behavior.
 
 ## Step 2: Reproduce
-
 Create or enable a regression test.
-
 Run the test and confirm that it fails
 for the expected reason.
 
 ## Step 3: Diagnose
-
 Identify the root cause.
-
 Do not edit unrelated code.
 
 ## Step 4: Fix
-
 Apply the smallest reasonable fix.
-
 Do not weaken existing tests.
 
 ## Step 5: Verify
-
 Run the targeted regression tests.
-
 Run the relevant unit test suite.
 
 ## Step 6: Review
-
 Inspect the code diff.
 
 Report:
@@ -878,19 +698,12 @@ Investigate why Inventory accepts
 zero-weight items.
 ```
 
-在支援 Skill Selection 的 Codex 版本中，也可以透過 `$` 選擇已載入的 Skill。
-
-這樣 Codex 就知道要按照既定的 Bug Fix SOP 工作。
-
-不過 Skill 本身仍然不能保證 Agent 一定遵守規則。必須搭配實際測試、權限及檢查機制。
+在支援 Skill Selection 的 Codex 版本中，也可以透過 `$` 選擇已載入的 Skill。這樣 Codex 就知道要按照既定的 Bug Fix SOP 工作。不過 Skill 本身仍然不能保證 Agent 一定遵守規則。必須搭配實際測試、權限及檢查機制。
 
 ### **是否建議在目前這題使用 Skills？**
 
-如果只是完成一次 `03_inventory_packer`，沒有必要特別花時間建立四個 Skills。
+如果只是完成一次 `03_inventory_packer`，沒有必要特別花時間建立四個 Skills。但你的 Repository 有十道類似的 AI Coding Interview 題目，這些題目都包含理解程式、Bug Fix、Implementation、Optimization 和 Review。因此，如果你希望把它擴充成自己的 **AI Coding Interview Practice Framework**，建立可重複使用的 Skills 就非常有價值。
 
-但你的 Repository 有十道類似的 AI Coding Interview 題目，這些題目都包含理解程式、Bug Fix、Implementation、Optimization 和 Review。
-
-因此，如果你希望把它擴充成自己的 **AI Coding Interview Practice Framework**，建立可重複使用的 Skills 就非常有價值。
 
 ## **3.3 Harness：AI Agent 真正能工作的執行環境**
 
