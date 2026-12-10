@@ -790,38 +790,7 @@ OpenAI 在 2026 年公開的 [Harness Engineering 技術文章](https://openai.c
 MCP 全名是 **Model Context Protocol**。
 
 它提供一個標準方式，讓 AI Agent 發現並使用其他系統提供的工具和資料。
-
-**Codex Agent**
-
-MCP Client
-
-**MCP Protocol**
-
-Tools · Resources · Requests · Results
-
-GitHub
-
-Issue / PR
-
-Database
-
-Schema / Data
-
-Documents
-
-Technical Docs
-
-Jira
-
-Requirements
-
-Monitoring
-
-Logs / Metrics
-
-Cloud
-
-Infrastructure
+![[Pasted image 20261210094024.png|411]]
 
 例如，公司有以下需求：
 
@@ -844,11 +813,8 @@ an implementation plan.
 Do not merge or deploy anything.
 ```
 
-Codex 可以透過相應的 MCP Tools 取得 Issue，而不需要你手動複製所有內容。
+Codex 可以透過相應的 MCP Tools 取得 Issue，而不需要你手動複製所有內容。MCP 的 Server 會定義可使用的工具，並處理 Agent 傳來的請求。Codex 官方已支援這類整合。
 
-MCP 的 Server 會定義可使用的工具，並處理 Agent 傳來的請求。Codex 官方已支援這類整合。
-
-ChatGPT Learn
 
 ### **這次 Inventory Packer 需要 MCP 嗎？**
 
@@ -873,29 +839,12 @@ ChatGPT Learn
 
 ## **3.5 RAG：讓 AI 找到正確的技術知識**
 
-RAG 全名是 **Retrieval-Augmented Generation（檢索增強生成）**。
+RAG 全名是 **Retrieval-Augmented Generation（檢索增強生成）**
+![[Pasted image 20261210095141.png|404]]
+
 
 它解決的主要問題是：AI Model 不一定知道目前公司所有的程式、架構、歷史決策及最新文件，因此在回答或實作之前，需要先找出相關資料。
 
-**Developer Task**
-
-例如：改善 Packing Performance
-
-**Retriever / Search**
-
-Keyword Search · Embeddings · Hybrid Search
-
-Source Code
-
-Design Docs
-
-Issues / History
-
-**Retrieved Context + Task**
-
-**LLM / Coding Agent**
-
-根據相關證據實作及回答
 
 ### **你目前的 Repo 已經有類似 RAG 的操作嗎？**
 
@@ -913,17 +862,11 @@ Codex 可能使用檔名搜尋、文字搜尋、Symbol Search 或直接讀取檔
 廣義上，這屬於檢索程式碼 Context。
 
 但是不代表 Codex 一定使用：
-
 - Embedding Models
-    
 - Vector Database
-    
 - FAISS
-    
 - ChromaDB
-    
 - Pinecone
-    
 
 RAG 並不一定需要 Vector Database，Keyword Search、BM25、Symbol Search 都可以成為檢索機制。
 
@@ -945,22 +888,8 @@ RAG 並不一定需要 Vector Database，Keyword Search、BM25、Symbol Search �
 AI Code Review 並不是讓 Codex 看完自己的程式後回答一句「Code looks good」。
 
 比較好的方式是將 Implementation 與 Review 分離。
+![[Pasted image 20261210103137.png]]
 
-**Implementation Agent**
-
-Codex：實作 FFD + Segment Tree
-
-**Git Diff / Test Results**
-
-**AI Reviewer**
-
-Correctness、Edge Cases、Complexity
-
-**Automated Checks**
-
-Tests、Security、Static Analysis
-
-**Human Review / Approval**
 
 假設 Codex 完成 Segment Tree Solver，Reviewer 應該檢查：
 
@@ -977,8 +906,6 @@ Tests、Security、Static Analysis
 |Test Integrity|是否偷偷修改 Assertions 或 Time Limits？|
 
 目前 Codex 已經有專門的 Code Review 功能，也可以將 Repository-specific Review Rules 記錄在 `AGENTS.md` 中。GitHub Copilot 則支援針對 Pull Request 進行 AI Review。
-
-ChatGPT Learn+2
 
 AI Reviewer 的結論仍然可能錯誤，因此重要問題應透過測試、程式分析及 Human Review 驗證。
 
@@ -1005,29 +932,11 @@ CI/CD / Staging / Approval / Production / Monitoring
 
 以下是我為了方便理解而整理的成熟度分類，不是業界統一的正式標準。
 
-**Level 1 — Prompt-based Coding**
+![[Pasted image 20261210105618.png]]
 
-傳統 ChatGPT 寫 Code
+![[Pasted image 20261210105701.png]]
 
-人類複製程式碼、執行測試，並把 Error 貼回 AI。
-
-**Level 2 — Human-led Agentic Coding**
-
-你目前的 Inventory Packer 解題方式
-
-Agent 自己讀取檔案、修改程式、執行測試，但主要步驟由 Developer 指揮。
-
-**Level 3 — Systematic Agentic Engineering**
-
-2026 值得掌握的工程化能力
-
-需求、工作規範、測試、Review 與 CI 都變成可重用的工程流程。
-
-**Level 4 — Multi-Agent / Agent-first Engineering**
-
-多 Agent 分工與高度自動化
-
-人類定義目標、架構、權限及驗收條件，由多個 Agent 執行相對獨立的工作並形成回饋循環。
+![[Pasted image 20261210105723.png]]
 
 你現在的 `03_inventory_packer` 流程主要是 **Level 2，已經包含一部分 Level 3 的機制**。
 
@@ -1093,7 +1002,6 @@ GitHub
 保留原本的面試 Repository，不要破壞原始題庫及練習規則。
 
 在 Windows CMD 執行：
-
 ```
 cd /d "D:\others\[ AI coding ]"
 
@@ -1105,25 +1013,21 @@ cd inventory-packer-agentic
 以下指令假設這是一個新的空資料夾，不包含其他專案。
 
 將原始的 `03_inventory_packer` 複製過來：
-
 ```
 xcopy "D:\others\[ AI coding ]\ai-coding-interview-practice\problems\03_inventory_packer\*" "." /E /I
 ```
 
 初始化新的 Git Repository：
-
 ```
 git init -b main
 ```
 
 在 VS Code 中開啟：
-
 ```
 code .
 ```
 
 建立 `.gitignore`：
-
 ```
 __pycache__/
 *.pyc
@@ -1135,14 +1039,12 @@ reports/
 ```
 
 建立初始 Baseline Commit：
-
 ```
 git add .
 git commit -m "chore: initialize inventory packer project"
 ```
 
 建立 Feature Branch：
-
 ```
 git switch -c feat/inventory-packing-solver
 ```
@@ -1155,187 +1057,95 @@ git switch -c feat/inventory-packing-solver
 
 **inventory-packer-agentic/**
 
-src/
-
-Application source code
-
-inventory.py
-
-solver.py
-
-items.py
-
-main.py
-
-test_inventory.py
-
-test_solver.py
-
-data/
-
-Test datasets
-
-items_small.txt
-
-items_medium.txt
-
-items_large.txt
-
-items_wide.txt
-
-docs/
-
-Context Engineering
-
-REQUIREMENTS.md
-
-ARCHITECTURE.md
-
-IMPLEMENTATION_PLAN.md
-
-REVIEW.md
-
-.agents/skills/
-
-Reusable workflows
-
-bug-fix/SKILL.md
-
-verification/SKILL.md
-
-optimization/SKILL.md
-
-.codex/agents/
-
-Specialized Codex Agents
-
-planner.toml
-
-tester.toml
-
-reviewer.toml
-
-.github/
-
-GitHub automation
-
-workflows/ci.yml
-
-pull_request_template.md
-
-copilot-instructions.md
-
-scripts/
-
-Engineering Harness
-
-benchmark.py
-
-verify.py
-
+**src/**   (#Application source code)
+	inventory.py
+	solver.py
+	items.py
+	main.py
+	test_inventory.py
+	test_solver.py
+**data/**   (#Test datasets)
+	items_small.txt
+	items_medium.txt
+	items_large.txt
+	items_wide.txt
+**docs/**   (#Context Engineering)
+	REQUIREMENTS.md
+	ARCHITECTURE.md
+	IMPLEMENTATION_PLAN.md
+	REVIEW.md
+**.agents/skills/**   (#Reusable workflows)
+	bug-fix/SKILL.md
+	verification/SKILL.md
+	optimization/SKILL.md
+**.codex/agents/**   (#Specialized Codex Agents)
+	planner.toml
+	tester.toml
+	reviewer.toml
+**.github/**   (#GitHub automation)
+	workflows/ci.yml
+	pull_request_template.md
+	copilot-instructions.md
+**scripts/**   (#Engineering Harness)
+	benchmark.py
+	verify.py
 AGENTS.md
-
 CLAUDE.md
-
 README.md
-
 .gitignore
 
-不需要現在手動建立所有檔案。後續可以由 Codex 建立部分文件與工具，但規格與驗收條件必須由你確認。
-
-這是為了教學而設計的較完整架構；對只有六個 Python 檔案的小型專案，實務上可以再精簡。
+不需要現在手動建立所有檔案。後續可以由 Codex 建立部分文件與工具，但規格與驗收條件必須由你確認。這是為了教學而設計的較完整架構；對只有六個 Python 檔案的小型專案，實務上可以再精簡。
 
 ## **Step 3. Requirements Engineering：定義 GitHub Issue**
 
 不要一開始就輸入「Help me solve this problem」。
-
 建議先建立：
-
 ```
 docs/REQUIREMENTS.md
 ```
 
 內容可以是：
 
-# Issue #1 — Implement and Optimize Inventory Packing
+### Issue #1 — Implement and Optimize Inventory Packing
 
-## Background
-
+#### Background
 The existing inventory module contains validation and sorting defects. The packing solver is incomplete.
-
-## Objective
-
+#### Objective
 Implement a reliable and efficient inventory packing system that supports large datasets.
-
-## Functional Requirements
-
+#### Functional Requirements
 - FR-01: Reject items with zero, negative, or non-integer weights.
-    
 - FR-02: Reject duplicate item names.
-    
 - FR-03: Sort items by descending weight and ascending name.
-    
 - FR-04: Pack every valid item into exactly one box.
-    
 - FR-05: Ensure that no box exceeds its capacity.
-    
 - FR-06: Raise ValueError when an item exceeds the capacity.
-    
 - FR-07: Return an empty list for an empty inventory.
-    
 - FR-08: Preserve the existing public interfaces.
-    
-
-## Non-functional Requirements
-
+#### Non-functional Requirements
 - NFR-01: Support up to 200,000 items.
-    
 - NFR-02: Satisfy the original box-count requirements.
-    
 - NFR-03: Target O(n log n) time complexity.
-    
 - NFR-04: Use O(n) additional space or better.
-    
 - NFR-05: Do not modify the original inventory during packing.
-    
 - NFR-06: Satisfy the original performance thresholds on the designated benchmark environment.
-    
-
-## Acceptance Criteria
-
+#### Acceptance Criteria
 - All 12 inventory tests pass.
-    
 - All 9 solver correctness tests pass.
-    
 - All 4 original performance tests are enabled and verified.
-    
 - Regression tests cover confirmed defects.
-    
 - No test assertions or performance requirements are weakened.
-    
 - Code review findings are resolved or documented.
-    
 - CI checks pass.
-    
-
-## Constraints
-
+#### Constraints
 - Use the Python standard library.
-    
 - Do not introduce new dependencies without approval.
-    
 - Do not hardcode dataset-specific solutions.
-    
 - Do not push, merge, or deploy without developer approval.
-    
-
-## Definition of Done
-
+#### Definition of Done
 Implementation, tests, complexity analysis, benchmark results, and review findings are documented in the pull request.
 
-如果有 GitHub Repository，可以將這個內容建立成 GitHub Issue。
 
-如果目前只做 Local Development，使用 `docs/REQUIREMENTS.md` 就可以，不需要 MCP。
+如果有 GitHub Repository，可以將這個內容建立成 GitHub Issue。如果目前只做 Local Development，使用 `docs/REQUIREMENTS.md` 就可以，不需要 MCP。
 
 ### **Requirements 與 Acceptance Criteria 的差別**
 
@@ -1350,20 +1160,14 @@ Implementation, tests, complexity analysis, benchmark results, and review findin
 
 ## **Step 4. Context Engineering：建立 AGENTS.md 與 Skills**
 
-將 Part 2 的 `AGENTS.md` 放到新 Repository 根目錄。
-
-接著建立 Part 3 的 `bug-fix/SKILL.md`。
-
-你也可以直接要求 Codex 幫你建立這些開發基礎設施。
+將 Part 2 的 `AGENTS.md` 放到新 Repository 根目錄。接著建立 Part 3 的 `bug-fix/SKILL.md`。你也可以直接要求 Codex 幫你建立這些開發基礎設施。
 
 從新 Repository 啟動：
-
 ```
 codex --sandbox workspace-write
 ```
 
 輸入：
-
 **Prompt — Set up the engineering harness**
 
 ```
@@ -1395,7 +1199,6 @@ Show me the resulting files for review.
 
 OpenAI 也有公開的實作案例，使用 Codex Skills、AGENTS.md 與 GitHub Actions 將維護、測試、PR Review 等工作轉換為可重用流程。
 
-OpenAI Developers+1
 
 ## **Step 5. 讓 Codex 擔任 Planner Agent**
 
@@ -1446,17 +1249,11 @@ docs/IMPLEMENTATION_PLAN.md
 |M6|CI Configuration|GitHub Actions PASS|
 
 此時你需要閱讀 Plan，確認：
-
 - Codex 有沒有理解需求？
-    
 - 它選擇的演算法是否合理？
-    
 - 有沒有過度設計？
-    
 - 是否需要特別處理 Invalid Capacity？
-    
 - 效能要求是否有明確的 Benchmark Environment？
-    
 
 這就是第一個 **Human Approval Gate**。
 
@@ -1465,7 +1262,6 @@ docs/IMPLEMENTATION_PLAN.md
 ## **7.1 不一定需要同時使用 Codex、Claude、Copilot**
 
 你提到：
-
 ```
 Codex Agent
 Claude Agent
@@ -1473,9 +1269,7 @@ Copilot Agent
 ```
 
 這三個不是一定要全部使用的連續開發階段。
-
 它們都是可以執行工程任務的 AI 工具。
-
 你可以讓 Codex 負責所有工作，也可以讓不同工具扮演不同角色。
 
 |Agent|職責|可使用工具|
@@ -1489,77 +1283,24 @@ Copilot Agent
 |Security Agent|安全性檢查|AI + Static Analysis|
 |Release Agent|CI、PR、Release Preparation|Codex 或 Copilot|
 
-使用不同模型有機會得到不同觀點，但不保證一定比較正確，而且會增加 Token Cost、時間與協調成本。
+使用不同模型有機會得到不同觀點，但不保證一定比較正確，而且會增加 Token Cost、時間與協調成本。對目前的小型 Inventory Packer，建議從 **Codex Main Agent + Codex Subagents** 開始。
 
-對目前的小型 Inventory Packer，建議從 **Codex Main Agent + Codex Subagents** 開始。
 
 ## **7.2 Codex 原生 Subagents**
 
-截至 2026 年 12 月，Codex 已經支援原生 Subagent Workflows。Main Agent 可以將獨立的分析或開發任務交給 Subagents，再收集結果。
-
-目前版本也支援透過 `.codex/agents/` 定義專門角色，CLI 可以使用 `/subagents` 查看 Subagent Threads。
-
-ChatGPT Learn+1
+截至 2026 年 12 月，Codex 已經支援原生 Subagent Workflows。Main Agent 可以將獨立的分析或開發任務交給 Subagents，再收集結果。目前版本也支援透過 `.codex/agents/` 定義專門角色，CLI 可以使用 `/subagents` 查看 Subagent Threads。
 
 先確認本地版本：
-
 ```
 codex --version
 codex --help
 ```
-
 如果你的 Codex 版本支援 Subagents，可以直接透過 Prompt 要求分工，不需要自己撰寫 Python Orchestration Framework。
 
 ## **7.3 Inventory Packer 的 Multi-Agent Architecture**
 
-**Human Engineer**
-
-Requirements、Acceptance Criteria、Approval
-
-**Codex Main Agent / Orchestrator**
-
-Task Scheduling、Context、Integration
-
-**Planner**
-
-分析需求與演算法
-
-Read-only
-
-**Bug Analyst**
-
-分析 Inventory 問題
-
-Read-only
-
-**Test Analyst**
-
-測試與效能策略
-
-Read-only
-
-**Human-approved Implementation Plan**
-
-**Implementation Agent**
-
-唯一主要 Code Writer
-
-Inventory Bug Fix → Solver → Optimization
-
-Verification Agent
-
-Tests / Benchmark
-
-Review Agent
-
-Code / Security / Complexity
-
-**Repair Loop**
-
-修復確認的問題 → 重新測試 → 重新 Review
-
-**GitHub PR → CI → Human Approval**
-
+![[Pasted image 20261210120352.png]]
+![[Pasted image 20261210120426.png]]
 這個設計有一個很重要的特點：**平行的是彼此獨立的分析工作，不是讓所有 Agent 同時修改同一個檔案。**
 
 例如 Planner、Bug Analyst、Test Analyst 可以同時閱讀程式碼，但 `solver.py` 最好只由一個 Implementation Agent 負責修改。
@@ -1659,19 +1400,12 @@ complexity, and known limitations.
 在這個工程化專案中，你已經允許 Agent 自行：
 
 - 閱讀程式碼。
-    
 - 修正 Inventory。
-    
 - 實作 Solver。
-    
 - 選擇必要的資料結構。
-    
 - 執行測試。
-    
 - 根據失敗結果 Debug。
-    
 - 持續改善效能。
-    
 
 這與你原本逐步指示 Codex 的方式相比，自主程度明顯提高。
 
@@ -1712,46 +1446,33 @@ previous summary.
 這一步特別重要，因為 Implementation Agent 可能誤判自己已經完成所有需求。
 
 例如它可能執行了：
-
 ```
 python -m unittest discover -s src -v
 ```
 
 看到：
-
 ```
 Ran 21 tests
 OK
 ```
-
-就宣稱全部完成。
-
-但實際上還有四個 Timed Tests 沒有啟用。
-
-Verification Agent 應該能檢查出這個問題。
+就宣稱全部完成。但實際上還有四個 Timed Tests 沒有啟用。Verification Agent 應該能檢查出這個問題。
 
 ## **7.7 第四階段：Independent Code Review**
 
 你可以直接在新 Repository 開啟另一個 CMD。
-
 執行：
-
 ```
 codex review --uncommitted
 ```
 
 Codex 目前支援針對尚未 Commit 的變更、特定 Commit 或指定 Base Branch 進行 Review。
 
-ChatGPT Learn
-
 如果希望 Review 整個 Feature Branch 相對於 main 的變更：
-
 ```
 codex review --base main
 ```
 
 也可以開啟一個新的 Claude Code Session（如果你有安裝 Claude Code），要求：
-
 ```
 Review the current implementation as an
 independent senior software engineer.
@@ -1782,9 +1503,7 @@ evidence, and recommended action.
 |Medium|Segment Tree 更新邏輯缺少測試|加入 Differential Tests|
 |Low|變數命名不清楚|改善可讀性|
 
-這些只是示範可能的 Review Findings，不代表目前程式真的存在上述問題。
-
-Main Agent 必須先核實每個 Finding，再進行修復。
+這些只是示範可能的 Review Findings，不代表目前程式真的存在上述問題。Main Agent 必須先核實每個 Finding，再進行修復。
 
 ## **7.8 第五階段：Repair Loop**
 
@@ -1811,31 +1530,14 @@ Do not change acceptance criteria.
 ```
 
 這就形成了真正的自動化 Engineering Feedback Loop。
+![[Pasted image 20261210120659.png]]
 
-Implementation Agent
-
-Run Tests + Independent Review
-
-所有 Acceptance Criteria 通過？
-
-No
-
-Reproduce & Repair
-
-重新執行測試及 Review
-
-Yes
-
-Human Approval
-
-準備 Commit / PR
 
 # **Part 8. 如何建立專門的 Codex Agent 設定檔？**
 
 如果你未來經常使用 Planner、Tester、Reviewer，就不需要每次都重新定義角色。
 
 可以建立：
-
 ```
 .codex/agents/
 ├── planner.toml
@@ -1846,8 +1548,7 @@ Human Approval
 ## **8.1 Planner Agent**
 
 `.codex/agents/planner.toml`
-
-```
+```toml
 name = "planner"
 description = "Analyzes requirements and plans implementation."
 
@@ -1868,8 +1569,7 @@ Do not commit or push changes.
 ## **8.2 Testing Agent**
 
 `.codex/agents/tester.toml`
-
-```
+```toml
 name = "tester"
 description = "Independently verifies code and test coverage."
 
@@ -1894,8 +1594,7 @@ Report PASS, FAIL, or NOT RUN with evidence.
 ## **8.3 Reviewer Agent**
 
 `.codex/agents/reviewer.toml`
-
-```
+```toml
 name = "reviewer"
 description = "Reviews changes for correctness and risks."
 
@@ -1927,8 +1626,6 @@ agents to independently verify the changes.
 ```
 
 Codex 官方支援 Repository-local Custom Agent 定義與角色專屬 Instructions。
-
-ChatGPT Learn
 
 注意這些 Instructions 裡寫了 `Do not modify any files`，仍然只是行為指導。若需要真正的唯讀隔離，可以另外使用 Read-only Sandbox 或將 Reviewer 放在唯讀的 Repository Snapshot 中。
 
@@ -1981,46 +1678,38 @@ Agent 是角色，Skill 是角色可以使用的專業工作方法。
 ### **額外新增 Integration Test 範例**
 
 假設你建立：
-
 ```
 src/test_integration.py
 ```
 
 可以使用：
-
 ```
 import unittestfrom inventory import Inventoryfrom solver import Solverfrom items import get_small_itemsclass TestPackingPipeline(unittest.TestCase):    def test_small_dataset_pipeline(self):        pairs = get_small_items()        inventory = Inventory(pairs)        original_items = inventory.items()        boxes = Solver(inventory).pack(10)        weights = dict(pairs)        packed = [            name            for box in boxes            for name in box        ]        # All items are packed exactly once.        self.assertCountEqual(            packed,            weights.keys()        )        # Every box satisfies the capacity limit.        for box in boxes:            self.assertTrue(box)
 ```
 
 這裡額外驗證 Inventory 沒有被 Solver 修改。
-
 你可以執行：
-
 ```
 python -m unittest discover -s src -p "test_integration.py" -v
 ```
 
 順便補充前面單一測試指令的一個細節：我重新確認了公開原始碼，`test_rejects_zero_weight` 所屬的 Class 實際叫做 `TestAddItem`，因此取消註解後，從 `src` 執行的正確指令是：
-
 ```
 python -m unittest test_inventory.TestAddItem.test_rejects_zero_weight -v
 ```
 
 原始 Solver 測試也確實已經包含 Single Item 與 Empty Inventory，所以這兩個不需要重複新增。
 
-GitHub+1
 
 ## **9.2 GitHub Actions：建立 CI Pipeline**
 
 建立：
-
 ```
 .github/workflows/ci.yml
 ```
 
 最小的 CI 範例如下：
-
-```
+```yaml
 name: Inventory Packer CI
 
 on:
@@ -2070,13 +1759,10 @@ jobs:
 
 GitHub 官方也建議使用 `setup-python` Action 建立一致的 Python 測試環境。
 
-GitHub Docs
 
 ### **為什麼沒有直接在一般 CI 執行一秒限制的 Performance Tests？**
 
-因為共享 GitHub Runner 的 CPU、負載與效能可能不同於你的 Windows Laptop。
-
-一個在你的電腦需要 0.7 秒的演算法，在共享 CI Runner 可能需要 1.3 秒，但不一定代表程式出現 Regression。
+因為共享 GitHub Runner 的 CPU、負載與效能可能不同於你的 Windows Laptop。一個在你的電腦需要 0.7 秒的演算法，在共享 CI Runner 可能需要 1.3 秒，但不一定代表程式出現 Regression。
 
 比較好的工程做法是：
 
@@ -2115,21 +1801,17 @@ GitHub Docs
 ## **9.4 Agent 在 CI 發現錯誤後如何自動修復？**
 
 你可以透過 Codex CLI 的非互動模式：
-
 ```
 codex exec
 ```
 
 將 Codex 整合到 Script 或 CI Workflow。
-
 例如：
-
 ```
 codex exec --sandbox read-only "Inspect the current repository and report test and implementation risks."
 ```
 
 或者在經批准的本地工作環境：
-
 ```
 codex exec --sandbox workspace-write "Investigate the failing tests, fix confirmed implementation defects, and rerun verification. Do not weaken tests or commit changes."
 ```
@@ -2147,7 +1829,6 @@ ChatGPT Learn+2
 ## **10.1 Local 開發完成後**
 
 先檢查：
-
 ```
 git status
 git diff
@@ -2156,15 +1837,12 @@ git diff --check
 ```
 
 再執行完整測試：
-
 ```
 python -m unittest discover -s src -v
 ```
 
 確認 Code Review Findings 已處理。
-
 接著提交變更：
-
 ```
 git add src docs .agents .codex .github
 git add AGENTS.md
@@ -2172,58 +1850,35 @@ git status
 ```
 
 確認沒有不必要的檔案或 Secrets，並加入其他你已審查、確定要提交的檔案。
-
 ```
 git commit -m "feat: implement efficient inventory packing with verification"
 ```
 
 如果你已經在自己的 GitHub 帳號建立空白 Repository，再設定對應的 Remote：
-
 ```
 git remote add origin https://github.com/YOUR_USERNAME/inventory-packer-agentic.git
 ```
 
 首次發布 Baseline Branch：
-
 ```
 git push -u origin main
 ```
 
 再發布 Feature Branch：
-
 ```
 git push -u origin feat/inventory-packing-solver
 ```
 
 最後在 GitHub 建立 Pull Request：
-
 ```
 feat/inventory-packing-solver → main
 ```
 
 ## **10.2 Pull Request Review 流程**
 
-**Feature Branch / Git Push**
-
-**Pull Request**
-
-Issue、Code Diff、Test Results、Risk
-
-AI Review
-
-CI Tests
-
-Security
-
-**Required Checks + Human Approval**
-
-失敗則回到 Feature Branch 修復
-
-**Merge into main**
-
+****
+![[Pasted image 20261210121005.png]]
 公司通常會設定 Branch Protection 或 Repository Rulesets，要求指定 Status Checks 與 Review Approval 完成後才允許 Merge。
-
-GitHub Docs
 
 如果是個人 Side Project，你可以練習 Required CI Checks，但真正的獨立 Human Reviewer 仍需要另一位有權限的協作者，不能把自己或 AI 的 Review 當成另一位人類的正式批准。
 
@@ -2232,23 +1887,18 @@ GitHub Docs
 目前原始專案只是一個 Python Algorithm / CLI Demo，因此沒有真正需要部署的 Production Service。
 
 如果只是解題：
-
 ```
 Code → Tests → Review → Merge → Release
 ```
 
-就已經足夠。
-
-如果你希望展示完整 CI/CD Lifecycle，可以將 Inventory Packer 擴充為 Warehouse Packing REST API。
+就已經足夠。如果你希望展示完整 CI/CD Lifecycle，可以將 Inventory Packer 擴充為 Warehouse Packing REST API。
 
 例如：
-
 ```
 POST /pack
 ```
 
 Request：
-
 ```
 {
   "capacity": 10,
@@ -2261,7 +1911,6 @@ Request：
 ```
 
 Response：
-
 ```
 {
   "box_count": 2,
@@ -2290,48 +1939,11 @@ Response：
 這是額外的 Side Project 擴充方向，需要另外核准第三方依賴、Cloud Credentials 及部署成本，不是原本 Interview 題目的要求。
 
 ### **完整 Production Lifecycle**
-
-GitHub Issue
-
-Requirement + Acceptance Criteria
-
-AI Agent Development
-
-Context + Skills + Implementation
-
-Pull Request
-
-AI Review + Human Review
-
-CI Pipeline
-
-Tests + Security + Build
-
-Merge main
-
-建立版本化 Release Artifact
-
-Staging Deployment
-
-API Integration + Smoke Tests
-
-Deployment Approval
-
-Human Gate / Environment Rules
-
-Production Deployment
-
-部署同一個已驗證 Artifact
-
-Monitoring
-
-Latency + Errors + Packing Quality
-
-Incident → New Issue → Agent Repair / Rollback
+![[Pasted image 20261210121120.png]]
+![[Pasted image 20261210121141.png]]
 
 GitHub Actions 可以透過 Deployment Environments 設定 Approval、Branch Restrictions 及其他 Deployment Protection Rules，但具體功能會受到 GitHub Plan 和 Repository 可見性影響。
 
-GitHub Docs
 
 ## **10.4 Production Monitoring 要觀察什麼？**
 
@@ -2359,32 +1971,7 @@ GitHub Docs
 # **Part 11. 多 Agent 同時使用 Codex、Claude 和 Copilot 的進階做法**
 
 如果你未來想展示更完整的 Multi-Agent Collaboration 能力，可以採用以下架構：
-
-**Human Tech Lead / GitHub Issue**
-
-**Codex**
-
-Primary Implementation
-
-Feature Branch
-
-**Claude Code**
-
-Independent Reviewer
-
-Read-only Snapshot
-
-**Copilot**
-
-PR-level Review
-
-GitHub
-
-**Shared Engineering Context**
-
-AGENTS.md · Requirements · Skills · Test Evidence
-
-**CI/CD Quality Gates + Human Ownership**
+![[Pasted image 20261210121223.png]]
 
 但當多個 Agent 都有寫入權限時，需要額外處理 Git Worktrees。
 
@@ -2398,20 +1985,14 @@ Agent B → 同時修改 solver.py
 ```
 
 可能發生：
-
 - 互相覆蓋程式碼。
-    
 - Git Index 被同時修改。
-    
 - 測試執行時讀到尚未完成的檔案。
-    
 - 一個 Agent 撤回另一個 Agent 的修改。
-    
 
 Worktree 可以為不同 Agent 提供獨立的工作目錄。
 
 例如在新 Repository 中執行：
-
 ```
 git worktree add -b feat/inventory-fix "..\inventory-agent" main
 
@@ -2419,7 +2000,6 @@ git worktree add -b feat/solver-tests "..\testing-agent" main
 ```
 
 目錄會類似：
-
 ```
 D:\others\[ AI coding ]\
 ├── inventory-packer-agentic\
@@ -2510,7 +2090,6 @@ Begin with Phase 1 and Phase 2 only.
 ```
 
 這個 Prompt 對應的 Agent Workflow 是：
-
 ```
 Requirements
     ↓
@@ -2534,13 +2113,11 @@ Human Approval
 ```
 
 如果你未來對流程更熟悉，就可以把這份 Master Prompt 轉換成可重複使用的 Skill，例如：
-
 ```
 .agents/skills/implement-feature/SKILL.md
 ```
 
 之後每次只需要說：
-
 ```
 $implement-feature
 
@@ -2553,64 +2130,34 @@ Agent 就能根據既定 Workflow 開始工作。
 
 **針對 Inventory Packer 的學習優先程度**
 
-AGENTS.md / Context Engineering
-
-5/5
-
+AGENTS.md / Context Engineering   5/5
 建立跨工具共用的專案規範
 
-Unit / Integration / Regression Tests
-
-5/5
-
+Unit / Integration / Regression Tests   5/5
 提供可客觀驗證的正確性證據
 
-AI Code Review
-
-5/5
-
+AI Code Review   5/5
 將 Implementation 與 Review 分離
 
-Harness Engineering
-
-5/5
-
+Harness Engineering   5/5
 建立可執行、可驗證、可限制的 Agent 環境
 
-Git / Branch / PR / CI
-
-5/5
-
+Git / Branch / PR / CI   5/5
 完整工程交付能力
 
-Skills
-
-4/5
-
+Skills   4/5
 將常用工作流程標準化
 
-Multi-agent / Subagents
-
-4/5
-
+Multi-agent / Subagents   4/5
 平行分析、獨立驗證與分工
 
-MCP
-
-3/5
-
+MCP   3/5
 連接 Issue、PR、Docs 與外部工具
 
-CD / Monitoring
-
-3/5
-
+CD / Monitoring   3/5
 將演算法擴充為服務後實作
 
-Vector Database RAG
-
-1/5
-
+Vector Database RAG   1/5
 目前的 Repository 規模不需要
 
 以上是針對此專案的建議優先程度，不是整個 AI 產業的技術重要性排名。
@@ -2629,52 +2176,32 @@ Vector Database RAG
 ## **0****/19**
 
 **Level 1 — Human-led Coding**
-
 理解原始 Inventory Packer
-
 完成 Bug Fix 與 Regression Tests
-
 實作並最佳化 Solver
-
 使用 Codex 進行 Code Review
 
 **Level 2 — Systematic Agent**
-
 建立獨立 Git Repository
-
 建立 Requirements 與 Acceptance Criteria
-
 建立 AGENTS.md
-
 建立可重用的 Skills
-
 完成 Autonomous Agent Workflow
 
 **Level 3 — Multi-Agent Engineering**
-
 建立 Planner Agent
-
 建立 Tester Agent
-
 建立 Reviewer Agent
-
 完成 Independent Review
-
 完成有迭代限制的 Repair Loop
 
 **Level 4 — Engineering Lifecycle**
-
 建立 GitHub Issue 與 Feature Branch
-
 建立 GitHub Actions CI
-
 建立 PR 與 Required Checks
-
 擴充 REST API 與 Docker
-
 建立 Staging、Approval、Monitoring 與 Rollback
 
-重置進度
 
 # **Part 14. 官方技術文件與進階學習資源**
 
@@ -2704,15 +2231,12 @@ Vector Database RAG
 你現在應該將 AI Coding 理解成三個層次，而不是只理解成「用 AI 寫程式」。
 
 **1. AI Coding**
-
 人類提供 Prompt，AI 協助產生程式碼。
 
 **2. Agentic Coding**
-
 AI Agent 自行閱讀、規劃、修改、測試與除錯，人類主導重要技術決策。
 
 **3. Agentic Software Engineering**
-
 人類建立 Requirements、Context、Skills、Harness、Quality Gates 與工程架構，讓一個或多個 Agent 在可控制、可驗證的環境內完成完整的 Software Development Lifecycle。
 
 以你要準備 Senior Software Engineer、Senior AI Engineer 的目標來說，我認為最有價值的 Side Project 不只是把 Inventory Packer 的 25 個 Tests 全部做對。
@@ -2720,17 +2244,11 @@ AI Agent 自行閱讀、規劃、修改、測試與除錯，人類主導重要�
 而是把它改造成一個真正的 **Agentic Software Engineering Reference Repository**，可以展示：
 
 - 如何將 Requirement 轉換成 Acceptance Criteria。
-    
 - 如何建立 AGENTS.md、Skills 與 Harness。
-    
 - 如何讓 Coding Agent 自主實作並執行測試。
-    
 - 如何讓 Independent Agents 進行驗證及 Code Review。
-    
 - 如何使用 Git、PR、CI/CD 與 Security Checks 管理品質。
-    
 - 如何量化 Agent 的 Task Success Rate、Token Cost、執行時間、修復次數及人類介入次數。
-    
 
 最後再以相同的題目比較 Manual Coding、Human-led Agentic Coding、Single-agent Autonomous Coding 和 Multi-agent Coding 的實際結果。
 
@@ -2782,8 +2300,6 @@ AI Agent 自行閱讀、規劃、修改、測試與除錯，人類主導重要�
 執行完整測試、Review Code Changes、分析複雜度、向面試官解釋。
 
 這是我建議的時間分配。Repository 本身規定四個主要階段與 50 分鐘時限，但沒有要求每個階段必須使用上述分鐘數。
-
-GitHub
 
 ## **1.1 這一題會考核你的哪些能力？**
 
@@ -2868,11 +2384,7 @@ Repository 提供兩種模式。
 |Practice Mode|你的 AI Coding Assistant|初學者、練習 AI 協作|
 |Interview Mode|AI 面試官，限制提示、追問與評分|已經熟悉流程後的正式模擬|
 
-這次我們使用 **Practice Mode**，而且會練習在 ASK MODE 和 EDIT MODE 之間切換。
-
-Repository 的 `AGENTS.md` 規定，Agent 一開始只提供分析與建議，直到候選人明確說 `edit mode`，才可以修改指定的題目檔案。
-
-GitHub
+這次我們使用 **Practice Mode**，而且會練習在 ASK MODE 和 EDIT MODE 之間切換。Repository 的 `AGENTS.md` 規定，Agent 一開始只提供分析與建議，直到候選人明確說 `edit mode`，才可以修改指定的題目檔案。
 
 ## **Step 4：開始 Interview Session**
 
@@ -2902,7 +2414,7 @@ The clock starts now.
 ## **Step 5：安排三個工作視窗**
 
 我建議你同時開啟三個 Terminal，另外搭配 VS Code。
-
+![[Pasted image 20261210121913.png]]
 建議的工作環境配置示意，不是實際 Codex 或 VS Code 的介面截圖。
 
 |視窗|用途|
@@ -2915,13 +2427,11 @@ The clock starts now.
 Terminal 1 保持原本的 Session，不要關閉。
 
 在 Terminal 2 和 Terminal 3 分別執行：
-
 ```
 cd /d "D:\others\[ AI coding ]\ai-coding-interview-practice\workspace\03_inventory_packer"
 ```
 
 然後可以在 Terminal 3 執行：
-
 ```
 code .
 ```
@@ -2931,13 +2441,11 @@ code .
 ## **Step 6：啟動 Codex**
 
 在 Terminal 2 執行：
-
 ```
 codex
 ```
 
 如果希望明確限制 Agent 的檔案寫入權限，可以使用：
-
 ```
 codex --sandbox workspace-write
 ```
@@ -2946,7 +2454,6 @@ codex --sandbox workspace-write
 
 不建議使用 `--dangerously-bypass-approvals-and-sandbox`。這道題完全不需要這種權限。Codex 的 Sandbox 與 Approval 設定是不同的安全機制，實際介面與權限提示可能隨安裝版本改變。
 
-ChatGPT Learn+2
 
 ## **Step 7：向 Codex 提供第一個 Prompt**
 
@@ -2993,19 +2500,12 @@ Confirm these rules and wait for my next instruction.
 這是一個經典的 **Bin Packing Problem（裝箱問題）**。
 
 假設：
-
 - Warehouse 裡面有 n 個物品。
-    
 - 每個物品有自己的名稱與重量。
-    
 - 每個 Box 都有相同的最大容量 Capacity。
-    
 - 每個物品必須且只能放進一個 Box。
-    
 - 每個 Box 的總重量不能超過 Capacity。
-    
 - 希望使用盡可能少的 Box。
-    
 
 原始範例：
 
@@ -3021,73 +2521,16 @@ Confirm these rules and wait for my next instruction.
 |**Total**|**31**|
 
 假設 Capacity = 10，理論上的最低箱數是：
-
-\[ \left\lceil\frac{31}{10}\right\rceil=4 \]
-
-一個合法的 Packing Result：
-
-**Box** **1**
-
-10 / 10
-
-anvil
-
-9
-
-1
-
-**Box** **2**
-
-10 / 10
-
-fan
-
-6
-
-dish
-
-4
-
-**Box** **3**
-
-8 / 10
-
-globe
-
-5
-
-book
-
-3
-
-剩餘 2
-
-**Box** **4**
-
-3 / 10
-
-cup
-
-3
-
-剩餘 7
-
-使用箱數
-
-# **4**
-
-總重量
-
-# **31**
-
-容量利用率
-
-# **77.5%**
+![[Pasted image 20261210122025.png]]
 
 Solver 預期的 Output 不是 Box 數量，也不是每個 Box 的重量，而是：
-
-```
-[    ["anvil", "egg"],    ["fan", "dish"],    ["globe", "book"],    ["cup"]]
+```python
+[    
+	["anvil", "egg"],    
+	["fan", "dish"],    
+	["globe", "book"],    
+	["cup"]
+]
 ```
 
 每個 Box 是一個 `List[str]`，整體是 `List[List[str]]`。
@@ -3101,9 +2544,6 @@ Solver 預期的 Output 不是 Box 數量，也不是每個 Box 的重量，而�
 在 Codex 輸入以下 Prompt。
 
 **Prompt 01 — Understand the codebase**
-
-複製
-
 ```
 Stay in ASK MODE.
 
@@ -3123,41 +2563,9 @@ or suggest an optimal algorithm yet.
 Codex 應該開始讀取檔案，接著提供 Codebase Summary。
 
 你應該理解到以下架構：
+![[Pasted image 20261210122152.png]]
+![[Pasted image 20261210122210.png]]
 
-**data/*********.txt**
-
-原始物品名稱及重量
-
-**items.py**
-
-Load / Generate Items
-
-`List[Tuple[str, int]]`
-
-**inventory.py**
-
-驗證、儲存、排序物品
-
-`Inventory`
-
-test_inventory.py
-
-Domain Tests
-
-**solver.py**
-
-Bin Packing Algorithm
-
-`Solver.pack(capacity)`
-
-test_solver.py
-
-Correctness / Speed
-
-**Packed Boxes**  
-`List[List[str]]`
-
-main.py 負責呼叫上述各個模組，並顯示 Demo 結果。
 
 ## **Step 10：自己閱讀 Inventory Class**
 
@@ -3181,77 +2589,40 @@ main.py 負責呼叫上述各個模組，並顯示 Demo 結果。
 
 這些介面可以從公開版本的 `inventory.py` 確認。
 
-GitHub
-
 值得向面試官解釋的是為何同時使用 List 和 Set：
-
 - List 保留物品及其加入順序。
-    
 - Set 讓重複名稱檢查的平均時間複雜度為 O(1)。
-    
 - 如果只使用 List 檢查名稱，每次新增物品可能需要 O(n)。
-    
 
 這個觀察可以展示你理解現有 Codebase 的設計，而不只是知道它在做什麼。
 
 ## **Step 11：執行原始 Demo**
 
 切換到 Terminal 3。
-
 目前的位置應該是：
-
 ```
 D:\others\[ AI coding ]\ai-coding-interview-practice\workspace\03_inventory_packer
 ```
 
 執行：
-
 ```
 python src/main.py
 ```
 
 根據公開原始碼，尚未修正的 Demo 應該會產生以下結果：
-
-Command Prompt — Initial Demo
-
-BEGIN inventory packer demo  
-added 7 items, total weight 31
-
-rejected: True False False
-
-heaviest first:  
-anvil 9  
-fan 6  
-globe 5  
-dish 4
-
-cup 3  
-book 3  
-egg 1  
-ghost 0
-
-capacity 10, lower bound on boxes: 4
-
-packed into None boxes:
-
-END inventory packer demo
+![[Pasted image 20261210122315.png]]
 
 依據公開原始碼推導的預期輸出，紅色標示值得調查的地方，並非你的電腦實際執行截圖。
 
 你可以看到幾個可疑地方：
-
-第一，重量為 0 的 `ghost` 居然被加入 Inventory。
-
+第一，重量為 0 的 `ghost` 居然被加入 Inventory
 第二，重量相同的 `cup` 和 `book` 的排序似乎值得檢查。
-
 第三，Solver 回傳 `None`，因為目前還沒完成實作。
-
 這三個地方之中，前兩個屬於 Bug Investigation，第三個屬於 Implementation。
 
 ## **Step 12：執行初始 Unit Tests**
 
 在 Terminal 3 執行：
-
 ```
 python -m unittest discover -s src -v
 ```
@@ -3267,23 +2638,15 @@ python -m unittest discover -s src -v
 
 根據目前的公開版本，啟用中的 Inventory Tests 有 8 個，Solver Correctness Tests 有 5 個。
 
-**Inventory Tests**
-
-8 / 8 PASS
-
-**Solver Tests**
-
-0 / 5 PASS
+**Inventory Tests**   8 / 8 PASS
+**Solver Tests**   0 / 5 PASS
 
 預期初始狀態：13 個啟用的測試，8 個通過、3 個 Assertion Failures、2 個 Errors。
 
-為什麼 Inventory Tests 全部通過，但 Inventory 仍然有 Bug？
-
-因為現有啟用的 Tests 沒有涵蓋所有 Edge Cases。有四個可以抓出 Bug 的測試被 Comment Out。
-
-這也是實際 Software Engineering 中非常重要的觀念：
+為什麼 Inventory Tests 全部通過，但 Inventory 仍然有 Bug？因為現有啟用的 Tests 沒有涵蓋所有 Edge Cases。有四個可以抓出 Bug 的測試被 Comment Out。這也是實際 Software Engineering 中非常重要的觀念：
 
 **All tests passed 不代表程式沒有 Bug，只代表目前執行的測試沒有發現 Bug。**
+
 
 ## **Step 13：向面試官說明目前理解的結果**
 
@@ -3298,19 +2661,16 @@ python -m unittest discover -s src -v
 **目標時間：第 8–18 分鐘**
 
 這個階段我們使用：
-
-\[ \text{Reproduce}\rightarrow\text{Diagnose} \rightarrow\text{Fix}\rightarrow\text{Verify} \]
+Reproduce ->Diagnose ->Fix -> Verify
 
 也就是先重現 Bug，再分析 Root Cause，而不是直接請 Codex 改掉所有程式。
 
 ## **Step 14：打開原本被註解的測試**
 
 在 VS Code 開啟：
-
 ```
 src/test_inventory.py
 ```
-
 你會看到四個被註解的測試。
 
 |Test|自己應該推導的 Expected Value|
@@ -3322,24 +2682,24 @@ src/test_inventory.py
 
 這四個 Expected Values 是根據測試名稱、測試資料與其他程式行為推導的結果。公開測試原本使用 `????` 讓候選人自行填寫。
 
-GitHub
-
 ### **第一個 Test 為什麼是 False？**
 
 ```
 inventory.add_item("feather", 0)
 ```
 
-雖然 README 只說 Integer Weight，但 `test_rejects_zero_weight` 明確表示重量為 0 的物品應被拒絕。
-
-所以預期 `add_item()` 回傳 `False`，Inventory 裡也不應該有該物品。
+雖然 README 只說 Integer Weight，但 `test_rejects_zero_weight` 明確表示重量為 0 的物品應被拒絕。所以預期 `add_item()` 回傳 `False`，Inventory 裡也不應該有該物品。
 
 ### **第二個 Test 為什麼是 1？**
 
 輸入資料：
-
-```
-[    ("anvil", 9),    ("ghost", 0),    ("hat", -2),    ("anvil", 1)]
+```python
+[    
+	("anvil", 9),   
+	("ghost", 0),    
+	("hat", -2),    
+	("anvil", 1)
+]
 ```
 
 |Item|是否接受|原因|
@@ -3358,51 +2718,11 @@ inventory.add_item("feather", 0)
 如果重量相同，根據這題的測試意圖，應再按照 Name Ascending，也就是 Alphabetical Order 排序。
 
 例如：
-
-修正前
-
-anvil
-
-9
-
-cup
-
-3
-
-book
-
-3
-
-ant
-
-3
-
-重量遞減、名稱也遞減
-
-修正後
-
-anvil
-
-9
-
-ant
-
-3
-
-book
-
-3
-
-cup
-
-3
-
-重量遞減、名稱遞增
+![[Pasted image 20261210122615.png]]
 
 ## **Step 15：請 Codex 檢查你的 Expected Values**
 
 輸入：
-
 **Prompt 02 — Validate test expectations**
 
 ```
@@ -3436,27 +2756,22 @@ Do not modify any files yet.
 選取一個被註解的 Test Function，按下 `Ctrl + /`，取消註解，接著手動修改 `????`。
 
 注意 Expected Value 的資料型態：
-
 ```
 expected = False
 ```
 
 而不是：
-
 ```
 expected = "False"
 ```
-
 前者是 Boolean，後者是 String。
 
 **方法 B：讓 Codex 進入 EDIT MODE 修改。**
 
 首先單獨輸入：
-
 ```
 edit mode
 ```
-
 接著指定要修改的測試，例如：
 
 **Prompt 03 — Enable a specific test**
@@ -3475,12 +2790,9 @@ Show me the changes.
 
 這樣做符合該 Repository 的練習規則：候選人必須指定哪一個 Test 和哪一個 Expected Value 才能由 AI 修改。
 
-GitHub
-
 ## **Step 17：執行新增的 Inventory Tests**
 
 在 Terminal 3：
-
 ```
 python -m unittest discover -s src -p "test_inventory.py" -v
 ```
@@ -3488,35 +2800,17 @@ python -m unittest discover -s src -p "test_inventory.py" -v
 現在只執行 Inventory Tests，不需要同時處理 Solver 的錯誤。
 
 預期結果：
-
-**Inventory：12 Tests**
-
-8 PASS / 4 FAIL
-
-test_rejects_zero_weight
-
-FAIL
-
-test_constructor_skips_invalid_pairs
-
-FAIL
-
-test_equal_weights_are_ordered_by_name
-
-FAIL
-
-test_heaviest_breaks_ties_by_name
-
-FAIL
+![[Pasted image 20261210122730.png]]
 
 這裡特別值得注意：**雖然有四個測試失敗，但並不代表有四個 Bug。**
 
 事實上，四個測試失敗是由兩個 Root Causes 所造成。
+![[Pasted image 20261210122747.png]]
+
 
 ## **Step 18：修正 Bug 1 — Zero Weight Validation**
 
 原始 `inventory.py` 裡面這行：
-
 ```
 if not isinstance(weight, int) or weight < 0:
 ```
@@ -3524,11 +2818,9 @@ if not isinstance(weight, int) or weight < 0:
 問題在於它只拒絕負數，沒有拒絕 0。
 
 應該修改為：
-
 ```
 if not isinstance(weight, int) or weight <= 0:
 ```
-
 你可以給 Codex：
 
 **Prompt 04 — Fix the first root cause**
@@ -3555,13 +2847,11 @@ tests still fail.
 ## **Step 19：修正 Bug 2 — Sorting Tie-breaker**
 
 原始程式使用：
-
 ```
 key=lambda item: (item.weight, item.name)
 ```
 
 並且設定：
-
 ```
 reverse=True
 ```
@@ -3569,13 +2859,11 @@ reverse=True
 問題在於 `reverse=True` 會同時反轉 Weight 和 Name 的排序順序，而不是只反轉 Weight。
 
 我們真正需要的是：
-
 ```
 key=lambda item: (-item.weight, item.name)
 ```
 
 並移除 `reverse=True`。
-
 例如：
 
 |Item|Sorting Key|
@@ -3614,23 +2902,17 @@ Run all inventory tests afterward.
 你最後只需要修正 Inventory 裡面兩個地方。
 
 inventory.py — 預期 Code Diff
-
 - weight < 0
-
 + weight <= 0
-
 - key=lambda item: (item.weight, item.name), reverse=True
-
 + key=lambda item: (-item.weight, item.name)
 
 在 Terminal 3 再次執行：
-
 ```
 python -m unittest discover -s src -p "test_inventory.py" -v
 ```
 
 預期：
-
 ```
 Ran 12 tests in ...s
 
@@ -3647,22 +2929,16 @@ OK
 
 **目標時間：第 18–30 分鐘**
 
-現在 Inventory 已經正常運作，接下來要完成真正的裝箱演算法。
-
-這個階段先追求 Correctness，再追求 Performance。不要一開始就要求 Codex 使用最複雜的資料結構。
+現在 Inventory 已經正常運作，接下來要完成真正的裝箱演算法。這個階段先追求 Correctness，再追求 Performance。不要一開始就要求 Codex 使用最複雜的資料結構。
 
 ## **Step 21：閱讀 Solver Interface**
 
-開啟 `src/solver.py`。
-
-目前 `Solver` 的建構函式已經提供 `Inventory`，而 `pack()` 尚未實作。
+開啟 `src/solver.py`。目前 `Solver` 的建構函式已經提供 `Inventory`，而 `pack()` 尚未實作。
 
 我們需要完成的介面是：
-
 ```
 class Solver:    def __init__(self, inventory: Inventory):        self.inventory = inventory    def pack(self, capacity):        pass
 ```
-
 `pack()` 必須滿足以下條件：
 
 |條件|說明|
@@ -3739,64 +3015,13 @@ weights = [4, 4, 4, 6, 6, 6]
 ```
 
 如果直接使用 First Fit：
+![[Pasted image 20261210123012.png]]
 
-**First Fit — 不排序**
-
-Box 18 / 10
-
-4
-
-4
-
-Box 210 / 10
-
-4
-
-6
-
-Box 36 / 10
-
-6
-
-Box 46 / 10
-
-6
-
-需要 4 個箱子
-
-**First Fit Decreasing — 先排序**
-
-處理順序：6, 6, 6, 4, 4, 4
-
-Box 110 / 10
-
-6
-
-4
-
-Box 210 / 10
-
-6
-
-4
-
-Box 310 / 10
-
-6
-
-4
-
-只需要 3 個箱子
-
-小物品如果太早放在一起，可能導致後面的大物品無法有效利用箱子的剩餘容量。
-
-先處理大物品，再用小物品填補剩餘空間，就是 FFD 的主要觀念。
+小物品如果太早放在一起，可能導致後面的大物品無法有效利用箱子的剩餘容量。先處理大物品，再用小物品填補剩餘空間，就是 FFD 的主要觀念。
 
 ## **Step 24：啟用其他 Correctness Tests**
 
-開啟 `src/test_solver.py`。
-
-除了原本五個測試之外，還有四個尚未啟用的 Correctness Tests。
+開啟 `src/test_solver.py`。除了原本五個測試之外，還有四個尚未啟用的 Correctness Tests。
 
 |Test|Expected Count|推導方式|
 |---|---|---|
@@ -3807,7 +3032,6 @@ Box 310 / 10
 
 其中 `test_small_file` 的資料來自 `data/items_small.txt`。我查閱了公開資料檔，12 個物品的重量如下：
 
-GitHub
 
 ```
 [3, 2, 5, 2, 8, 8, 8, 7, 4, 2, 8, 1]
@@ -3825,7 +3049,6 @@ GitHub
 |6|5 + 4|9|
 
 在 VS Code 中依序取消這四個 Tests 的註解，將 `????` 分別替換成 `4`、`3`、`2`、`6`。
-
 **暫時不要啟用** `TestSolverSpeed` **裡面的 Timed Tests。**
 
 ## **Step 25：向面試官與 Codex 說明你的 Implementation Plan**
@@ -3833,20 +3056,15 @@ GitHub
 你應該先用自己的語言提出設計，而不是請 Codex 完全自行決定。
 
 我的設計是使用兩個 List：
-
 ```
 boxes = []remaining = []
 ```
 
 其中：
-
 - `boxes[i]` 儲存第 i 個箱子裡面的物品名稱。
-    
 - `remaining[i]` 儲存第 i 個箱子的剩餘容量。
-    
 
 例如：
-
 ```
 boxes = [    ["anvil", "egg"],    ["fan", "dish"],    ["globe", "book"]]remaining = [0, 0, 2]
 ```
@@ -3856,11 +3074,7 @@ boxes = [    ["anvil", "egg"],    ["fan", "dish"],    ["globe", "book"]]remainin
 ### **Prompt 07 — Implement the baseline solution**
 
 先輸入 `edit mode`，確認 Codex 切換模式，再輸入：
-
 **完整 Implementation Prompt**
-
-複製 Prompt
-
 ```
 Implement a baseline First Fit Decreasing
 algorithm in Solver.pack() in src/solver.py only.
@@ -3904,30 +3118,61 @@ enabled correctness tests.
 
 這種結構也非常適合日常使用 Codex 開發 Production Code。
 
+
 ## **Step 26：檢查 Codex 產生的程式碼**
 
 Codex 可能產生不同的寫法，但合理的 Baseline Solution 可以如下：
 
-```
-from inventory import Inventoryclass Solver:    def __init__(self, inventory: Inventory):        self.inventory = inventory    def pack(self, capacity):        items = self.inventory.items_by_weight()        boxes = []        remaining = []        for item in items:            if item.weight > capacity:                raise ValueError(                    f"{item.name} exceeds box capacity"                )            placed = False            for i in range(len(boxes)):                if remaining[i] >= item.weight:                    boxes[i].append(item.name)                    remaining[i] -= item.weight                    placed = True                    break            if not placed:                boxes.append([item.name])                remaining.append(                    capacity - item.weight                )        return boxes
+```python
+from inventory import Inventory
+
+class Solver:
+    def __init__(self, inventory: Inventory):
+        self.inventory = inventory
+
+    def pack(self, capacity):
+        items = self.inventory.items_by_weight()
+
+        boxes = []
+        remaining = []
+
+        for item in items:
+            if item.weight > capacity:
+                raise ValueError(
+                    f"{item.name} exceeds box capacity"
+                )
+
+            placed = False
+
+            for i in range(len(boxes)):
+                if remaining[i] >= item.weight:
+                    boxes[i].append(item.name)
+                    remaining[i] -= item.weight
+                    placed = True
+                    break
+
+            if not placed:
+                boxes.append([item.name])
+                remaining.append(
+                    capacity - item.weight
+                )
+
+        return boxes
 ```
 
 ### **Step-by-step 解釋**
 
 首先取得排序後的物品：
-
 ```
 items = self.inventory.items_by_weight()
 ```
 
 因此範例的處理順序會是：
-
 ```
 [    ("anvil", 9),    ("fan", 6),    ("globe", 5),    ("dish", 4),    ("book", 3),    ("cup", 3),    ("egg", 1)]
 ```
 
 接下來每個物品都從第一個箱子開始搜尋。
-
 ```
 for i in range(len(boxes)):    if remaining[i] >= item.weight:
 ```
@@ -3940,50 +3185,10 @@ for i in range(len(boxes)):    if remaining[i] >= item.weight:
 
 你可以按下面的「下一步」，觀察 FFD 如何逐一處理七個物品，以及每個 Box 的剩餘容量如何改變。
 
-**First Fit Decreasing Simulator**
-
-Step 0 / 7
-
-已排序的 Items
-
-anvil
-
-## **9**
-
-fan
-
-## **6**
-
-globe
-
-## **5**
-
-dish
-
-## **4**
-
-book
-
-## **3**
-
-cup
-
-## **3**
-
-egg
-
-## **1**
-
-尚未開始裝箱
-
-下一個物品：anvil，重量 9。目前沒有箱子，所以需要建立 Box 1。
-
-上一步下一步
 
 ## **Step 28：執行 Solver Correctness Tests**
 
 在 Terminal 3 執行：
-
 ```
 python -m unittest discover -s src -p "test_solver.py" -v
 ```
@@ -3991,7 +3196,6 @@ python -m unittest discover -s src -p "test_solver.py" -v
 因為目前沒有啟用 Timed Tests，所以只需要執行九個 Solver Correctness Tests。
 
 預期：
-
 ```
 Ran 9 tests in ...s
 
@@ -3999,33 +3203,22 @@ OK
 ```
 
 再執行所有目前啟用的測試：
-
 ```
 python -m unittest discover -s src -v
 ```
 
-Inventory Tests
+Inventory Tests   12 / 12 PASS
+Solver Correctness   9 / 9 PASS
 
-12 / 12 PASS
-
-Solver Correctness
-
-9 / 9 PASS
-
-**Total**
-
-# **21 / 21**
-
+**Total**    **21 / 21**
 Phase 3 的預期完成狀態
 
 重新執行 Demo：
-
 ```
 python src/main.py
 ```
 
 預期輸出：
-
 ```
 BEGIN inventory packer demo
 added 7 items, total weight 31
@@ -4050,27 +3243,10 @@ END inventory packer demo
 ## **Step 29：分析目前的時間複雜度**
 
 假設：
-
 - n = Number of Items
-    
 - b = Number of Boxes
-    
 
-排序：
-
-\[ O(n\log n) \]
-
-每個 Item 最多需要搜尋 b 個 Boxes：
-
-\[ O(n b) \]
-
-整體時間複雜度：
-
-\[ O(n\log n+nb) \]
-
-最差情況每個物品都需要一個 Box，因此 b = n：
-
-\[ O(n^2) \]
+![[Pasted image 20261210123630.png|351]]
 
 空間複雜度為 O(n)，包含排序後的物品、箱子與剩餘容量資訊。
 
@@ -4080,21 +3256,16 @@ END inventory packer demo
 
 **目標時間：第 30–45 分鐘**
 
-這是整場面試最能展現 Algorithm、Data Structure 與 AI Collaboration 能力的階段。
-
-因為前面只是把問題做對，現在需要把問題做快。
+這是整場面試最能展現 Algorithm、Data Structure 與 AI Collaboration 能力的階段。因為前面只是把問題做對，現在需要把問題做快。
 
 ## **Step 30：閱讀 Timed Tests**
 
 打開 `src/test_solver.py`，找到：
-
 ```
 class TestSolverSpeed(unittest.TestCase):
 ```
 
 公開版本提供四個效能測試，要求如下：
-
-GitHub
 
 |Test|Items|Capacity|最大箱數|時間限制|
 |---|---|---|---|---|
@@ -4104,15 +3275,10 @@ GitHub
 |Wide|20,000|100,000|7,044|1 秒|
 
 這四個測試除了檢查執行時間，也會檢查：
-
 - 所有物品是否都被放入。
-    
 - 是否存在重複物品。
-    
 - 每個箱子是否超過 Capacity。
-    
 - 箱數是否符合要求。
-    
 
 **不能為了加快速度而犧牲正確性。**
 
@@ -4121,25 +3287,19 @@ GitHub
 這個 Repository 提供一個非常方便的工具 `tools/run.py`。
 
 在目前的 Workspace 資料夾，執行：
-
 ```
 python ..\..\tools\run.py 03 --list
 ```
 
 可以看到目前哪些 Timed Tests 已經啟用。
-
 接著執行：
-
 ```
 python ..\..\tools\run.py 03 timed
 ```
 
 這會啟用下一個尚未啟用的 Timed Test，再執行 Solver Tests。每執行一次，只會啟用一個新的 Timed Test，而不是一次全部啟用。
 
-GitHub
-
 順序為：
-
 ```
 第 1 次 → Medium (2,000)
 第 2 次 → Large (40,000)
@@ -4147,20 +3307,16 @@ GitHub
 第 4 次 → Wide (20,000)
 ```
 
-原本的 FFD Baseline 很可能可以通過 Medium，但無法在時間限制內完成 Large 或 Huge。
-
-如果 Large 已經明顯超時，就可以停止測試並開始最佳化，不需要讓平方級演算法繼續跑完 Huge Test。
+原本的 FFD Baseline 很可能可以通過 Medium，但無法在時間限制內完成 Large 或 Huge。如果 Large 已經明顯超時，就可以停止測試並開始最佳化，不需要讓平方級演算法繼續跑完 Huge Test。
 
 ## **Step 32：讓 Codex 分析 Performance Bottleneck**
 
 先切換回 ASK MODE。
-
 ```
 ask mode
 ```
 
 **Prompt 08 — Analyze performance bottlenecks**
-
 ```
 The First Fit Decreasing implementation
 passes the correctness tests.
@@ -4188,21 +3344,17 @@ Do not modify any files.
 你需要確認 Codex 的回答是否指出真正的瓶頸。
 
 我們真正的問題並不是：
-
 ```
 items = self.inventory.items_by_weight()
 ```
 
 而是：
-
 ```
 for item in items:    for i in range(len(boxes)):
 ```
-
 也就是每個物品都要線性搜尋已有的箱子。
 
 **物品增加時的搜尋成本**
-
 以 O(n²) 與 O(n log₂n) 的成長量級比較；並非實測指令數。
 
 |   |   |   |
@@ -4215,7 +3367,6 @@ for item in items:    for i in range(len(boxes)):
 ## **Step 33：比較可以使用的資料結構**
 
 真正需要解決的是：
-
 > 給定一個物品的重量 w，快速找到第一個剩餘容量大於等於 w 的箱子。
 
 |Data Structure|查找方式|Search Complexity|問題|
@@ -4232,7 +3383,6 @@ for item in items:    for i in range(len(boxes)):
 這裡特別容易出現 AI 產生錯誤答案的情況。
 
 例如，Codex 可能建議：
-
 ```
 heapq.heappop(heap)
 ```
@@ -4240,17 +3390,15 @@ heapq.heappop(heap)
 並宣稱 Heap 可以直接將 First Fit 改善到 O(n log n)。
 
 但如果 Heap 選擇的是剩餘容量最大的箱子，就已經變成另一種 Greedy Policy，而不是 First Fit Decreasing。箱數可能因此改變。
-
 **改善資料結構不一定等於保留原本演算法的行為。**
-
 這是你在面試中需要注意的地方。
+
 
 # **Part 7. 使用 Segment Tree 完成 O(n log n) Solver**
 
 ## **Step 34：理解 Segment Tree 為什麼適合這題**
 
 假設目前已經有八個箱子，剩餘容量如下：
-
 ```
 remaining = [2, 1, 6, 0, 8, 3, 5, 0]
 ```
@@ -4260,27 +3408,17 @@ remaining = [2, 1, 6, 0, 8, 3, 5, 0]
 使用 List，需要從頭開始逐一檢查，直到找到 Box 3。
 
 但是 Segment Tree 可以在每個 Node 儲存所屬區間的 Maximum Remaining Capacity。
-
-搜尋路徑
-
-整個區間都不符合
+![[Pasted image 20261210123858.png]]
 
 當需要放入重量 5 的物品時：
 
 1. Root = 8，表示至少存在一個可以放入該物品的箱子。
-    
 2. 左子樹 Maximum = 6，因此左邊有可用的箱子。
-    
 3. 再往左搜尋，發現 Maximum = 2，不足以放入重量 5 的物品。
-    
 4. 改走右子樹，Maximum = 6。
-    
 5. 找到 Box 3，剩餘容量為 6。
-    
 6. 放入物品後，Box 3 的剩餘容量變成 1。
-    
 7. 更新從該 Leaf 到 Root 的 Maximum Values。
-    
 
 由於每次搜尋都優先檢查左子樹，因此可以找到**第一個符合條件的箱子**，保持 First Fit 的行為。
 
@@ -4289,24 +3427,8 @@ remaining = [2, 1, 6, 0, 8, 3, 5, 0]
 拖曳 Item Weight，觀察不同重量的物品如何沿著 Segment Tree 搜尋。
 
 **搜尋第一個可用箱子**
+![[Pasted image 20261210123947.png]]
 
-## **Weight =** **5**
-
-1
-
-5
-
-10
-
-找到 Box 3
-
-搜尋路徑：8 → 6 → 6 → 6
-
-剩餘容量更新
-
-## **6** **→** **1**
-
-此模擬使用固定的八個箱子，每次拖曳都是獨立搜尋，不會永久改變箱子狀態。
 
 ## **Step 36：向 Codex 提供完整的 Optimization Plan**
 
@@ -4328,7 +3450,6 @@ remaining = [2, 1, 6, 0, 8, 3, 5, 0]
 不需要每次新增箱子時重新建立整棵 Tree。
 
 接著輸入：
-
 ```
 edit mode
 ```
@@ -4336,9 +3457,6 @@ edit mode
 **Prompt 09 — Implement Segment Tree optimization**
 
 **完整 Codex Prompt**
-
-複製 Prompt
-
 ```
 Optimize Solver.pack() while preserving
 First Fit Decreasing behavior.
@@ -4381,8 +3499,94 @@ currently enabled tests.
 
 以下是我獨立撰寫的參考版本，沒有讀取 Repository 的 `solutions/` 答案。
 
-```
-from inventory import Inventoryclass Solver:    def __init__(self, inventory: Inventory):        self.inventory = inventory    def pack(self, capacity):        # Step 1: Sort items by descending weight.        items = self.inventory.items_by_weight()        if not items:            return []        # Since items are sorted, the first item        # has the maximum weight.        if items[0].weight > capacity:            raise ValueError("Item exceeds box capacity")        # Step 2: Initialize the segment tree.        n = len(items)        size = 1 << (n - 1).bit_length()        tree = [0] * (2 * size)        boxes = []        # Step 3: Pack each item.        for item in items:            w = item.weight            # Step 4: Create a new box if no            # existing box can accommodate the item.
+```python
+from inventory import Inventory
+
+class Solver:
+    def __init__(self, inventory: Inventory):
+        self.inventory = inventory
+
+    def pack(self, capacity):
+
+        # Step 1: Sort items by descending weight.
+        items = self.inventory.items_by_weight()
+
+        if not items:
+            return []
+
+        # Since items are sorted, the first item
+        # has the maximum weight.
+        if items[0].weight > capacity:
+            raise ValueError("Item exceeds box capacity")
+
+        # Step 2: Initialize the segment tree.
+        n = len(items)
+
+        size = 1 << (n - 1).bit_length()
+
+        tree = [0] * (2 * size)
+
+        boxes = []
+
+        # Step 3: Pack each item.
+        for item in items:
+
+            w = item.weight
+
+            # Step 4: Create a new box if no
+            # existing box can accommodate the item.
+            if tree[1] < w:
+
+                idx = len(boxes)
+
+                boxes.append([item.name])
+
+                remaining = capacity - w
+
+            else:
+
+                # Step 5: Find the leftmost box
+                # with sufficient remaining capacity.
+                node = 1
+
+                while node < size:
+
+                    left = node * 2
+
+                    if tree[left] >= w:
+                        node = left
+                    else:
+                        node = left + 1
+
+                idx = node - size
+
+                boxes[idx].append(item.name)
+
+                remaining = tree[node] - w
+
+            # Step 6: Update the corresponding leaf.
+            node = size + idx
+
+            tree[node] = remaining
+
+            # Step 7: Update ancestors.
+            while node > 1:
+
+                node //= 2
+
+                a = tree[node * 2]
+                b = tree[node * 2 + 1]
+
+                new_max = a if a >= b else b
+
+                # If the maximum did not change,
+                # ancestors will not change either.
+                if tree[node] == new_max:
+                    break
+
+                tree[node] = new_max
+
+        return boxes
 ```
 
 ## **Step 38：詳細解釋 Segment Tree Code**
@@ -4453,30 +3657,21 @@ Root 代表所有已建立箱子的最大剩餘容量。
 if tree[left] >= w:    node = leftelse:    node = left + 1
 ```
 
-因為 First Fit 要求找到 Index 最小的合法箱子。
-
-如果左子樹存在可以容納物品的箱子，就不需要查看右子樹。
-
-每次只選擇一個方向，所以搜尋複雜度為：
-
-\[ O(\log n) \]
+因為 First Fit 要求找到 Index 最小的合法箱子。如果左子樹存在可以容納物品的箱子，就不需要查看右子樹。每次只選擇一個方向，所以搜尋複雜度為O(log n) 
 
 ### **38.4 為什麼 Parent Maximum 沒改變，就可以停止更新？**
 
 假設某個 Parent 的兩個子節點原本是：
-
 ```
 left = 6right = 8
 ```
 
 因此：
-
 ```
 parent = 8
 ```
 
 現在左邊箱子的剩餘容量從 6 變成 1：
-
 ```
 left = 1right = 8
 ```
@@ -4484,7 +3679,6 @@ left = 1right = 8
 Parent 仍然是 8。
 
 這代表 Parent 提供給更上層的 Maximum Value 沒有變化，因此其 Ancestors 也不需要更新。
-
 ```
 if tree[node] == new_max:    break
 ```
@@ -4508,7 +3702,6 @@ if tree[node] == new_max:    break
 ## **Step 39：重新執行已啟用的 Timed Tests**
 
 在 Terminal 3：
-
 ```
 python -m unittest discover -s src -p "test_solver.py" -v
 ```
@@ -4516,7 +3709,6 @@ python -m unittest discover -s src -p "test_solver.py" -v
 如果之前的 Large Test 超時，現在應該可以看到明顯改善。
 
 接著用以下指令逐一啟用剩餘測試：
-
 ```
 python ..\..\tools\run.py 03 timed
 ```
@@ -4524,7 +3716,6 @@ python ..\..\tools\run.py 03 timed
 直到全部四個 Timed Tests 被啟用。
 
 確認狀態：
-
 ```
 python ..\..\tools\run.py 03 --list
 ```
@@ -4532,7 +3723,6 @@ python ..\..\tools\run.py 03 --list
 應該顯示四個測試均為 revealed。
 
 最後執行：
-
 ```
 python -m unittest discover -s src -v
 ```
@@ -4548,19 +3738,15 @@ python -m unittest discover -s src -v
 獨立 Python 執行環境，包含物品排序與 Packing，不包含資料生成和 Inventory 建構。
 
 Medium · 2,000
-
 0.0048 s
 
 Large · 40,000
-
 0.1149 s
 
 Huge · 200,000
-
 0.7869 s
 
 Wide · 20,000
-
 0.0738 s
 
 0 秒1 秒測試限制
@@ -4575,27 +3761,20 @@ Wide · 20,000
 
 我也驗證了每個物品只出現一次、沒有空箱，以及每個箱子都不超過 Capacity。資料產生方式與 Seeds 來自公開的 `gen_data.py` 和 `items.py`。
 
-GitHub+1
-
 **但需要注意：** 這是我在獨立環境執行重建測試資料得到的結果，不是直接在你的 Windows 筆電執行整套原始 unittest。你的 CPU、Python 版本及其他背景程式都可能影響結果，尤其 Huge Test 距離一秒限制已經比較近。
 
 ## **Step 41：如果你的筆電仍無法通過 Huge Test 怎麼辦？**
 
 假設在你的電腦得到：
-
 ```
 FAIL: test_huge_200000_items
 
 AssertionError:
 1.35 not less than 1.0
 ```
-
-不要請 Codex 把 `expected_time` 從 1.0 改成 2.0。那不是最佳化，而是降低驗收標準。
-
-應該繼續分析。
+不要請 Codex 把 `expected_time` 從 1.0 改成 2.0。那不是最佳化，而是降低驗收標準。應該繼續分析。
 
 **Prompt 10 — Further performance tuning**
-
 ```
 The segment tree implementation passes
 all correctness and box-count requirements.
@@ -4632,19 +3811,14 @@ Explain their trade-offs before editing.
 對 Capacity 只有 100 的情況，可以利用 Remaining Capacity Buckets，避免每次都進行 Segment Tree 搜尋。
 
 例如：
-
 ```
 buckets = {    2: [0, 3],    5: [1],    8: [2]}
 ```
 
 意思是：
-
 - Box 0、Box 3 剩餘容量為 2。
-    
 - Box 1 剩餘容量為 5。
-    
 - Box 2 剩餘容量為 8。
-    
 
 如果現在有重量 4 的物品，Best Fit Decreasing 會選擇剩餘容量為 5 的 Box 1。
 
@@ -4654,23 +3828,72 @@ buckets = {    2: [0, 3],    5: [1],    8: [2]}
 
 以下是另一個可替換 `pack()` 的參考版本：
 
-```
-def pack(self, capacity):    items = self.inventory.items_by_weight()    boxes = []    buckets = {}    # Bit r indicates whether there is a box    # with remaining capacity r.    mask = 0    for item in items:        w = item.weight        if w > capacity:            raise ValueError("Item exceeds box capacity")        # Remove capacities smaller than w.        eligible = mask >> w        if eligible:            # Find the smallest available capacity.            offset = (                (eligible & -eligible).bit_length() - 1            )            remaining = w + offset            group = buckets[remaining]            idx = group.pop()            if not group:                del buckets[remaining]
+```python
+def pack(self, capacity):
+
+    items = self.inventory.items_by_weight()
+
+    boxes = []
+    buckets = {}
+
+    # Bit r indicates whether there is a box
+    # with remaining capacity r.
+    mask = 0
+
+    for item in items:
+
+        w = item.weight
+
+        if w > capacity:
+            raise ValueError("Item exceeds box capacity")
+
+        # Remove capacities smaller than w.
+        eligible = mask >> w
+
+        if eligible:
+
+            # Find the smallest available capacity.
+            offset = (
+                (eligible & -eligible).bit_length() - 1
+            )
+
+            remaining = w + offset
+
+            group = buckets[remaining]
+
+            idx = group.pop()
+
+            if not group:
+                del buckets[remaining]
+                mask &= ~(1 << remaining)
+
+        else:
+
+            idx = len(boxes)
+            boxes.append([])
+
+            remaining = capacity
+
+        boxes[idx].append(item.name)
+
+        new_remaining = remaining - w
+
+        if new_remaining > 0:
+
+            if new_remaining not in buckets:
+
+                buckets[new_remaining] = []
+
+                mask |= 1 << new_remaining
+
+            buckets[new_remaining].append(idx)
+
+    return boxes
 ```
 
 它使用的是 Best Fit Decreasing，而不是 First Fit Decreasing。
 
-其核心概念是利用 Bit Operations 快速找到大於等於物品重量的最小可用容量。
-
-我也在相同的重建資料上測試了這個方法，四個效能資料集都通過箱數要求。
-
-Segment Tree FFD
-
-Bitset BFD
-
-0 s0.25 s0.5 s0.75 s1 sMediumLargeHugeWide
-
-兩種參考實作的單次執行時間。小型測試容易受到環境波動影響，不能當成嚴謹的效能 Benchmark。
+其核心概念是利用 Bit Operations 快速找到大於等於物品重量的最小可用容量。我也在相同的重建資料上測試了這個方法，四個效能資料集都通過箱數要求。兩種參考實作的單次執行時間。小型測試容易受到環境波動影響，不能當成嚴謹的效能 Benchmark。
 
 但是 Bitset 方法也有 Trade-off：
 
@@ -4698,26 +3921,15 @@ python -m unittest discover -s src -v
 
 如果你按照前面的步驟啟用所有測試，最終應該有：
 
-Inventory
+Inventory:   **12/12**
+Correctness:   **9/9**
+Performance:    **4/4**
 
-# **12/12**
-
-Correctness
-
-# **9/9**
-
-Performance
-
-# **4/4**
-
-**Expected Final Result**
-
-# **25 / 25**
+**Expected Final Result**:    **25 / 25**
 
 這是完整成功時應達到的測試數，不是你的電腦已經完成測試的紀錄。
 
 預期 Terminal 最後顯示：
-
 ```
 Ran 25 tests in ...s
 
@@ -4729,7 +3941,6 @@ OK
 ## **Step 43：使用 Codex 進行 Code Review**
 
 再次切換回：
-
 ```
 ask mode
 ```
@@ -4737,7 +3948,6 @@ ask mode
 接著輸入：
 
 **Prompt 11 — Final independent code review**
-
 ```
 Perform a final code review of the current
 implementation in src/inventory.py and src/solver.py.
@@ -4768,11 +3978,7 @@ recommend a minimal fix.
 Do not report speculative issues as confirmed bugs.
 ```
 
-這一步的重點是訓練你建立 AI Code Review Workflow。
-
-Codex 生成程式碼之後，不代表你應該直接接受它的所有修改。
-
-如果 Codex 提出新的問題，要先自己確認是不是實際問題，再決定要不要修正。
+這一步的重點是訓練你建立 AI Code Review Workflow。Codex 生成程式碼之後，不代表你應該直接接受它的所有修改。如果 Codex 提出新的問題，要先自己確認是不是實際問題，再決定要不要修正。
 
 ## **Step 44：使用 Git 比較程式碼**
 
@@ -4781,37 +3987,30 @@ Codex 生成程式碼之後，不代表你應該直接接受它的所有修改�
 可以使用 `git diff --no-index`，將原始題目和工作複本直接比較。
 
 在 Terminal 3（目前位於 Workspace 題目根目錄）：
-
 ```
 git diff --no-index "../../problems/03_inventory_packer/src/inventory.py" "src/inventory.py"
 ```
 
 比較 Solver：
-
 ```
 git diff --no-index "../../problems/03_inventory_packer/src/solver.py" "src/solver.py"
 ```
 
 比較 Inventory Tests：
-
 ```
 git diff --no-index "../../problems/03_inventory_packer/src/test_inventory.py" "src/test_inventory.py"
 ```
 
 比較 Solver Tests：
-
 ```
 git diff --no-index "../../problems/03_inventory_packer/src/test_solver.py" "src/test_solver.py"
 ```
-
 注意 `git diff --no-index` 在發現差異時會回傳 Exit Code 1，這不代表執行失敗。
 
 也可以使用 VS Code 的圖形化 Diff Tool：
-
 ```
 code --diff "../../problems/03_inventory_packer/src/solver.py" "src/solver.py"
 ```
-
 檢查完畢後，你應該只看到四個有預期修改的檔案：
 
 |File|預期修改|
@@ -4853,7 +4052,6 @@ Do not modify any files.
 ```
 
 最後這句很重要：
-
 ```
 Do not claim a test passed unless it was executed.
 ```
@@ -4910,72 +4108,29 @@ Do not claim a test passed unless it was executed.
 # **Part 11. 如何讓 Codex 自動評估你的面試表現？**
 
 Repository 根目錄有：
-
 ```
 RUBRIC.md
 ```
-
 當 50 分鐘結束後，請停止修改程式。
 
 在 Terminal 3 執行：
-
 ```
 type ..\..\RUBRIC.md
 ```
 
-找到檔案下半部的評分 Prompt，複製到**原本與你協作的同一個 Codex Session**。
-
-不要另外開一個新的 Codex Session 評分，因為新的 Session 不一定知道你在前 50 分鐘如何分析、決策和使用 AI。
-
-Repository 的評估主要包含六個維度，每項最高四分。
-
-GitHub
+找到檔案下半部的評分 Prompt，複製到**原本與你協作的同一個 Codex Session**。不要另外開一個新的 Codex Session 評分，因為新的 Session 不一定知道你在前 50 分鐘如何分析、決策和使用 AI。Repository 的評估主要包含六個維度，每項最高四分。
 
 **AI Coding Interview 自我評分表**
 
-Total Score
+Total Score:  **6** **/ 24**
+Average:   **1.0** **/ 4**
 
-# **6** **/ 24**
-
-Average
-
-# **1.0** **/ 4**
-
-Code Comprehension
-
-能否理解現有架構
-
-1234
-
-Debugging
-
-能否定位 Root Cause
-
-1234
-
-Implementation
-
-能否實作正確功能
-
-1234
-
-Optimization
-
-能否改善演算法複雜度
-
-1234
-
-AI Usage
-
-能否有效使用並驗證 AI
-
-1234
-
-Communication
-
-能否說明自己的技術決策
-
-1234
+Code Comprehension能否理解現有架構:   1
+Debugging能否定位 Root Cause:   1
+Implementation能否實作正確功能:   1
+Optimization能否改善演算法複雜度:   1
+AI Usage能否有效使用並驗證 AI:  1
+Communication能否說明自己的技術決策:   1
 
 複製評分結果可以在 Codex 評分後填入六項結果。這是練習用評分，不是 Google、Meta 或 DoorDash 的正式錄取標準。
 
@@ -4996,98 +4151,55 @@ Communication
 ## **12.1 AI Coding Agent 的標準工作循環**
 
 你負責需求、技術決策與最終驗證，Codex 負責加速分析與實作。
-
+![[Pasted image 20261210124743.png]]
 這套流程其實和你未來在科技公司使用 AI Agent 開發 Production Software 非常相似，只是正式面試把時間壓縮成 50–60 分鐘。
 
 # **Part 13. 完整 50 分鐘 Interview Checklist**
 
 你可以將下面的 Checklist 當成未來練習其他九道題目的通用 Template。
 
-**Interview Progress**
-
-## **0** **/ 25**
+**Interview Progress**   **0** **/ 25**
 
 Comprehension
-
 00–08 min
-
-0/5
-
-閱讀 README 與 Requirements
-
-請 Codex 說明 Codebase
-
-執行 Demo
-
-執行 Baseline Tests
-
-說明目前已知問題
+	閱讀 README 與 Requirements
+	請 Codex 說明 Codebase
+	執行 Demo
+	執行 Baseline Tests
+	說明目前已知問題
 
 Debugging
-
 08–18 min
-
-0/5
-
-自己推導 Expected Values
-
-啟用相關 Unit Tests
-
-重現 Bug
-
-分析 Root Causes
-
-執行 Minimal Fix 並驗證
+	自己推導 Expected Values
+	啟用相關 Unit Tests
+	重現 Bug
+	分析 Root Causes
+	執行 Minimal Fix 並驗證
 
 Implementation
-
 18–30 min
-
-0/5
-
-比較可能的演算法
-
-提出自己的 Implementation Plan
-
-使用 Codex 實作 Baseline
-
-Review 產生的程式碼
-
-通過所有 Correctness Tests
+	比較可能的演算法
+	提出自己的 Implementation Plan
+	使用 Codex 實作 Baseline
+	Review 產生的程式碼
+	通過所有 Correctness Tests
 
 Optimization
-
 30–45 min
-
-0/5
-
-逐一啟用 Timed Tests
-
-定位 Performance Bottleneck
-
-選擇適當的 Data Structure
-
-實作並驗證最佳化演算法
-
-通過全部 Performance Tests
+	逐一啟用 Timed Tests
+	定位 Performance Bottleneck
+	選擇適當的 Data Structure
+	實作並驗證最佳化演算法
+	通過全部 Performance Tests
 
 Final Review
-
 45–50 min
-
-0/5
-
-執行完整 Test Suite
-
-使用 Git Diff 檢查修改
-
-確認 Complexity Analysis
-
-向面試官說明成果
-
-停止修改並取得評分
-
-重置 Checklist
+	執行完整 Test Suite
+	使用 Git Diff 檢查修改
+	確認 Complexity Analysis
+	向面試官說明成果
+	停止修改並取得評分
+	重置 Checklist
 
 # **Part 14. 完整 Windows CMD Command Cheat Sheet**
 
@@ -5112,7 +4224,6 @@ Final Review
 如果想重新練習這道題，先結束原本的 Session、關閉該 Workspace 的 Codex，並備份想保留的程式碼和 Session Log。
 
 回到 Repository 根目錄：
-
 ```
 cd /d "D:\others\[ AI coding ]\ai-coding-interview-practice"
 
@@ -5122,7 +4233,6 @@ python tools/session.py reset 03
 這個指令會在確認後刪除工作複本，所以要先保留自己需要的資料。
 
 再開始新的 Session：
-
 ```
 python tools/session.py start 03 --minutes 50
 ```
@@ -5155,38 +4265,7 @@ python tools/session.py start 03 --minutes 50
 ## **最後總結**
 
 這一題你不只學到如何使用 Codex 完成一道 Bin Packing Problem，而是同時練習了：
-
-**Code Comprehension**
-
-理解陌生 Repository
-
-**Debugging**
-
-透過測試定位 Root Cause
-
-**Algorithm Design**
-
-Greedy / FFD / BFD
-
-**Data Structures**
-
-Segment Tree / Buckets / Bitset
-
-**AI Collaboration**
-
-Prompt、ASK、EDIT Mode
-
-**Optimization**
-
-O(n²) → O(n log n)
-
-**Testing**
-
-Correctness / Performance
-
-**Code Review**
-
-Git Diff / Verification
+![[Pasted image 20261210125023.png]]
 
 以你原本正在準備 Blind 75、NeetCode 150，以及 Senior Software Engineer、AI Engineer、Computer Vision Engineer 面試的方向來說，這個 Repository 很適合補足傳統 LeetCode 沒有涵蓋的工程實作能力。
 
