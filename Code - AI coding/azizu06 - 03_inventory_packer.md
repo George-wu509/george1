@@ -718,6 +718,7 @@ Harness 是 2026 年 AI Engineering 很重要的觀念，而且容易和 Agent �
 |Engineering Harness|專案提供給 Agent 的可操作、可驗證環境|測試、Scripts、CI、Logs、規格|
 
 單純 LLM 本身不一定能直接開啟你電腦上的檔案或執行 Python。Coding Agent 的 Harness 負責將模型的決策轉換成實際的工具操作，並將結果回傳給模型，形成下一次決策的依據。
+![[Pasted image 20261210054117.png|511]]
 
 例如 Codex 接到 Inventory Packer 的任務後，可以自動執行：
 
@@ -751,8 +752,6 @@ OpenAI 在 2026 年公開的 [Harness Engineering 技術文章](https://openai.c
 
 這是具體的工程實驗與經驗，不代表所有科技公司都採用完全相同的模式。
 
-OpenAI
-
 ### **你的 Inventory Packer 其實已經有部分 Harness**
 
 |現有檔案或工具|Harness 功能|
@@ -773,15 +772,10 @@ OpenAI
 如果要將它提升成 Production Engineering Harness，則可以再加入：
 
 - 自動執行的完整測試與 Benchmark。
-    
 - Static Analysis、Security Scans。
-    
 - 可版本控制的 Requirement 與 Design Documents。
-    
 - GitHub CI Checks、Branch Protection。
-    
 - Agent Execution Logs、測試報告及失敗回饋。
-    
 - 隔離的 Git Worktree、開發及部署環境。
     
 
