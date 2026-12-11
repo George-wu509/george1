@@ -6,6 +6,10 @@
 | [[#### 現代 AI 開發環境的操作細節(gemini)]]            |     |
 | [[#### 現代 AI 開發環境的操作細節(chatgpt)]]           |     |
 | [[#### 03_inventory_packer用Codex求解]]        |     |
+| [[#### readme.md等也都算是hardness的一部分?]]        |     |
+| [[#### 甚麼叫做建立完整的 Code RAG System]]          |     |
+| [[#### AI Code Review：讓另一個 Agent 檢查實作?]]    |     |
+| [[#### 四個 AI Coding 成熟度等級]]                 |     |
 |                                             |     |
 |                                             |     |
 #### 03_inventory_packer code structure
@@ -4272,3 +4276,539 @@ python tools/session.py start 03 --minutes 50
 我建議你將這次 `03_inventory_packer` 視為建立 AI-assisted Coding Workflow 的第一個完整練習。之後用同樣的方法練習 Task Scheduler（Graph / Topological Sort）、Route Planner（Graph / Pathfinding）、Log Analyzer 等其他題目。
 
 **最終目標不是記住這十二個 Prompt，而是培養一種能力：當面試官交給你任何陌生的 Codebase，你都能在有限時間內，有系統地利用 AI 工具理解、實作、最佳化、驗證並交付可靠的程式碼。**
+
+
+
+
+#### readme.md等也都算是hardness的一部分?
+```
+所以假設我現在就是AI coding interview的受試者, 而AI coding interview的題目就是ai-coding-interview-practice github(https://github.com/azizu06/ai-coding-interview-practice)的03_inventory_packer題目. 
+
+請看以下的說法是否正確並更具體的解釋(先以介紹給初學者的方式, 並具體舉三個例子說明, 再以介紹給senior engineer的方式講解細節)以下概念: 
+
+所以當user輸入prompt之後由harness負責搭建執行任務的環境選擇工具等(譬如python environment, 調用library, 讀取檔案..), 所以像readme.md, test_solver.py等也都算是hardness的一部分? 或者說除了user輸入的prompt之外, 有哪些不是hardness? 
+
+"當 Agent 一再犯同類型錯誤時，不應只是不斷修改 Prompt，也應思考是否缺少能自動發現或阻止這種錯誤的 Harness"例如，Codex 如果經常忘記測試 Overweight Item，最好的改善不只是提醒它，而是新增永久性的 Regression Test。這講法是否正確, 所以看起來harness像是一個plan可以決定要做哪些test, 但我看之前的skill.md的example更像是plan, 所以我還是不清楚skills跟harness的差別: 
+---
+name: bug-fix
+description: >
+  Reproduce and fix confirmed bugs with
+  regression tests and minimal code changes.
+---
+
+# Bug Fix Workflow
+
+## Step 1: Understand
+Read the requirement and relevant source files.
+Identify the expected and actual behavior.
+
+## Step 2: Reproduce
+Create or enable a regression test.
+Run the test and confirm that it fails
+for the expected reason.
+
+## Step 3: Diagnose
+Identify the root cause.
+Do not edit unrelated code.
+
+## Step 4: Fix
+Apply the smallest reasonable fix.
+Do not weaken existing tests.
+
+## Step 5: Verify
+Run the targeted regression tests.
+Run the relevant unit test suite.
+
+## Step 6: Review
+Inspect the code diff.
+
+Report:
+- Root cause
+- Modified files
+- Test commands
+- Actual test results
+- Remaining risks
+```
+你對「Agent 一再犯錯時，應該加 Harness 而不是改 Prompt」的理解是**完全正確且非常進階的**！這正是 AI 軟體工程（AI-Assisted Software Engineering）的核心精神：**用確定性的機制（Harness/Tests）來防堵 AI 的不確定性（幻覺）**。
+
+不過，你對 Harness、Skill 以及它們與 `README.md`、`test_solver.py` 之間的邊界有一點混淆。我們將這套概念拆解，先用白話與三個具體例子說明，再切換到 Senior Engineer 的底層視角。
+
+### 一、 給初學者的白話解析與具體例子
+
+你可以把 AI 想像成一個**聰明但容易分心的新手廚師**，而你（Developer）是餐廳經理。
+
+- **Prompt（提示詞）**：你口頭對廚師說的指示（「今天做牛肉麵，不要太鹹」）。
+    
+- **Context（上下文）**：食譜、菜單、食材清單。`**README.md**` **和原始碼** `**inventory.py**` **屬於這裡。** 它們只是「文字資訊」，不會自己動起來。
+    
+- **Skill（技能/SOP）**：餐廳的標準作業流程。例如你貼的那個 YAML 檔案，它規定廚師必須「1. 讀菜單 → 2. 試做 → 3. 找問題 → 4. 修正」。它是一份**寫給 AI 看的工作計畫表**。
+    
+- **Harness（測試線束/執行環境）**：廚房裡的**烤箱定時器、溫度計、毒物檢測儀**。它是會「執行並給出絕對結果（Pass/Fail）」的自動化設施。`**tools/run.py**`**、**`**test_solver.py**`**、Python 執行環境屬於這裡。**
+    
+
+**什麼不是 Harness？** 只要是「純文字、不能執行、單純給 AI 讀取理解」的東西，就不是 Harness（如 `README.md`、你的 Prompt、`AGENTS.md`、Skill 定義檔）。 只要是「負責跑程式、檢查對錯、量測時間、回傳紅綠燈結果」的基礎設施，就是 Harness。
+
+#### 三個具體例子（以 `03_inventory_packer` 為例）
+
+**例子 1：修復預設 Bug（區分 Skill 與 Harness）**
+
+- **情境**：`inventory.py` 裡算總重量的邏輯寫錯了。
+    
+- **Skill 的作用**：AI 依照你定義的 `Bug Fix Workflow`，執行到 Step 2，知道自己應該先去跑測試。
+    
+- **Harness 的作用**：AI 呼叫了 `python -m unittest`。這個**測試引擎（Harness）** 跑完後，無情地噴出紅字 `AssertionError: Total weight is 15, expected 10`。
+    
+- **結論**：Skill 告訴 AI「該做什麼」，Harness 給 AI「客觀的對錯回饋」。
+    
+
+**例子 2：解決 AI 忘記檢查「物品超重」的問題（加 Harness，不改 Prompt）**
+
+- **情境**：你讓 AI 寫 `pack()`，但 AI 老是忘記判斷「單一物品重量是否大於箱子容量」，導致塞爆。
+    
+- **錯誤的做法（狂改 Prompt）**：你在 Prompt 裡加上「請務必、絕對、千萬要記得檢查超重物品！如果沒檢查我會生氣！」（AI 下次還是可能會忘記）。
+    
+- **正確的做法（加 Harness）**：你在 `test_solver.py` 裡加一個 `def test_overweight_item_should_be_rejected()`。這就是你說的**增加永久性的 Regression Test**。現在，測試環境（Harness）多了這道關卡，AI 只要寫錯，Harness 就會直接賞它一個 Error，逼它修到過為止。
+    
+
+**例子 3：效能優化（Harness 作為防護網）**
+
+- **情境**：你請 AI 把 `solver.py` 的時間複雜度從 $O(N^2)$ 優化到 $O(N \log N)$。
+    
+- **現象**：AI 寫出了一個超快但邏輯全錯的演算法（把高價值物品丟掉了）。
+    
+- **Harness 的防護**：因為你有 `tools/run.py timed` 這個 Harness 罩著，它不僅測時間，還會檢查打包結果是否合法。Harness 攔截了這個錯誤，把 AI 擋在門外，確保「優化不能犧牲正確性」。
+    
+
+### 二、 給 Senior Engineer 的底層架構解析
+
+對於 Senior Engineer 來說，理解這些名詞要從 **Agentic Workflow（代理工作流）** 與 **Evaluation-Driven Development（評估驅動開發）** 的底層邏輯切入。
+
+**1. Skill (Cognitive Architecture / 狀態機)** 你貼的那個 YAML 格式的 `# Bug Fix Workflow`，本質上是一個 **State Machine（狀態機）** 或是 **Chain-of-Thought (CoT) 的約束框架**。
+
+- **作用**：LLM 本身是自迴歸模型（Auto-regressive），它只會預測下一個字，沒有規劃能力。Skill 的作用是把複雜任務（修 Bug）強制切分成 Step 1 到 Step 6。
+    
+- **與 Harness 的關係**：Skill 負責「發號施令」（Control Flow）。當 Skill 走到 "Step 2: Run the test" 時，它會透過 Tool Calling / MCP 向外呼叫，把執行權交給 Harness。
+    
+
+**2. Harness (Execution & Evaluation Environment)** Harness 在 AI 系統工程中（例如 Google 的 Harness2 架構），指的是 **Sandbox Execution + Evaluation Loop（沙盒執行與評估迴圈）**。
+
+- **組成要件**：
+    
+    - **Runtime**：隔離的 Python 環境、`tools/session.py`。
+        
+    - **Test Runner**：`unittest`、`pytest`、`tools/run.py`。
+        
+    - **Oracles (判定機)**：`test_solver.py` 裡面定義的 `assert` 邏輯。
+        
+    
+- **Propose-Probe-Compose 模式**：AI 提出程式碼（Propose），丟進 Harness 進行探測運行（Probe），Harness 將 STDOUT/STDERR 與 Pass/Fail 狀態回傳，AI 根據回饋重新組合修正（Compose）。
+    
+
+**3. 為什麼「加 Harness 遠勝於修改 Prompt」是真理？** 這涉及到 LLM 的 **Stochasticity（隨機性）與 Context Window Degradation（上下文衰退）**。
+
+- **Prompt 的極限**：人類工程師常犯的錯，是把邊界條件（Edge cases）全寫進 Prompt（例如「注意重量、注意空陣列、注意型別」）。這會導致 Attention 機制失焦，Instruction 越長，LLM 越容易出現「Lost in the middle」現象，依然會犯錯。
+    
+- **Harness 的優勢（Deterministic Guardrails）**：Regression Test（回歸測試）是確定性的（Deterministic）。把約束條件從 Prompt 轉移到 Test Code（Harness）中，我們就不需要依賴 LLM 不穩定的注意力。我們依賴的是**編譯器和測試框架的鐵律**。
+    
+- **總結流程**：
+    
+    - 你的 YAML `Bug Fix Workflow`（Skill）告訴 AI：「你去跑測試，失敗了就修」。
+        
+    - 你的 `test_solver.py`（Harness）告訴 AI：「你具體在哪裡失敗了」。
+        
+    - 因此，當 AI 犯錯，我們不是去修改 Skill 叫它「想清楚再寫」，而是去 Harness 裡加一條 `test_edge_case()`，讓 Harness 用紅字強迫 AI 面對問題。
+
+
+
+#### 甚麼叫做建立完整的 Code RAG System
+```
+所以假設我現在就是AI coding interview的受試者, 而AI coding interview的題目就是ai-coding-interview-practice github(https://github.com/azizu06/ai-coding-interview-practice)的03_inventory_packer題目. 
+
+請看以下的說法是否正確並更具體的解釋(先以介紹給初學者的方式, 並具體舉三個例子說明, 再以介紹給senior engineer的方式講解細節)以下概念: 
+
+甚麼叫做建立完整的 Code RAG System? 是指增加某些code file? or md file? or 步驟? 完整的 Code RAG System通常包括哪些部分? 所以是類似電腦內repo搜索引擎? 是否包括聯網找資料? 請多詳細解釋細節或具體技術
+
+FAISS, Vector Database, Symbol Search, Code Index、Dependency Graph、Hybrid Retrieval各是甚麼?
+```
+關於「建立完整的 Code RAG System（程式碼檢索增強生成系統）」的想像，你的直覺「類似電腦內 repo 搜索引擎」是非常精準的！
+
+但在具體實作上，它**絕對不是**單純新增幾個 `.md` 或 `.py` 檔案就能完成。它是一套獨立運作的**資料管線與檢索基礎設施**。在像 `03_inventory_packer` 這種只有不到 10 個檔案、總共幾百行程式碼的 50 分鐘面試題中，你**完全不需要** Code RAG（因為你可以把所有程式碼直接貼給 AI，不會超出 Token 限制）。
+
+但如果是你在真實世界開發的數十萬行大型專案（例如涉及影像處理、UI 介面、演算法的複雜系統），你就無法把整個專案塞給 AI。這時就需要 Code RAG。
+
+### 一、 什麼是完整的 Code RAG System？
+
+#### 👶 給初學者的白話解析
+
+你可以把 AI 當作一個記憶力極短暫、但非常聰明的外包工程師。如果你要他幫忙改程式，你不可能把整間公司的程式碼印成一座山丟給他。
+
+Code RAG 系統就是這個外包工程師的**專屬超級秘書（智慧搜尋引擎）**。當 AI 說「我需要知道怎麼算重量」時，秘書會去程式碼山裡面，精準抽出那 2 頁相關的規則，遞給 AI 看。 它通常**不包含聯網找資料**（那是 Web RAG 或 Web Search Tool 的工作），Code RAG 專注於讓 AI 讀懂你們家**私有的 Repo**。
+
+**具體 3 個運作例子（以** `**03_inventory_packer**` **擴充為大型專案來想像）：**
+
+1. **AI 尋找模糊概念（語義搜尋）**： 你問 AI：「幫我寫一個檢查箱子是否裝滿的函數。」AI 不知道你原本寫的變數叫什麼，秘書（RAG）會去尋找跟「滿、容量、極限」意思相近的程式碼，並把 `inventory.py` 裡的 `bin.current_weight >= bin.max_capacity` 這段邏輯抽出來給 AI 參考。
+    
+2. **AI 順藤摸瓜（依賴圖搜尋）**： 你問 AI：「幫我優化 `solver.py` 裡的 `pack()`。」秘書發現 `pack()` 裡面呼叫了 `Item` 類別，秘書會自動把 `Item` 類別的定義也一起抽出來遞給 AI。如果沒這個動作，AI 就會瞎猜 `Item` 有哪些屬性而寫出 bug。
+    
+3. **AI 尋找確切函數（符號搜尋）**： 你問 AI：「為什麼 `test_medium_2000_items` 跑不過？」秘書會直接鎖定這個「確切的名字」，精準把這個測試函數的 10 行程式碼抓出來給 AI，一字不差。
+    
+
+#### 🧙‍♂️ 給 Senior Engineer 的底層架構解析
+
+建立完整的 Code RAG System，實際上是建立一組 **Data Ingestion Pipeline (資料攝取管線)** 與 **Query Routing (查詢路由)** 系統。這正是目前 Cursor 或 GitHub Copilot 讀取 `@Codebase` 的底層機制。
+
+一個完整的架構包含四個模組，而不是幾個檔案：
+
+1. **Parsing & Chunking (解析與切塊)**：不能像純文字一樣按字數切斷（會切壞 function）。必須用 Tree-sitter 等工具，把程式碼解析成 AST（抽象語法樹），以 Class 或 Function 為單位進行切塊。
+    
+2. **Embedding & Indexing (向量化與索引)**：把切好的程式碼區塊送進 Embedding Model（如 OpenAI `text-embedding-3-small`）轉成高維度向量，並存入 Vector Database。
+    
+3. **Context Retrieval (上下文檢索)**：當 User 下達 Prompt 時，系統同時使用 Hybrid Retrieval（混合檢索）找出關聯的 Code Chunks。
+    
+4. **Prompt Injection (提示詞注入)**：把找出的 Code Chunks 依照重要性排序，安插到隱藏的 System Prompt 中，最後才把這包完整的 Context 送給 LLM（Codex/Claude 等）。
+    
+
+### 二、 核心技術名詞解釋
+
+這六個名詞，就是構成上述「超級秘書」大腦與骨幹的技術元件。
+
+#### 1. Vector Database (向量資料庫)
+
+- **初學者**：一個專門存「感覺」跟「含義」的資料庫。一般的資料庫找「蘋果」，只會找到字面上有「蘋果」的資料；向量資料庫會連「香蕉」、「水果」都一起找出來，因為它們意思相近。
+    
+- **Senior**：專為儲存、管理和查詢高維度向量（Embeddings）最佳化的資料庫系統（例如 Milvus, Pinecone, ChromaDB）。它支援 KNN（K-Nearest Neighbors）或 ANN（Approximate Nearest Neighbors）演算法，用於計算 Query 向量與文檔向量之間的餘弦相似度（Cosine Similarity）。
+    
+
+#### 2. FAISS (Facebook AI Similarity Search)
+
+- **初學者**：向量資料庫的「終極渦輪引擎」。它是臉書發明的一種極速搜尋技術，讓你在幾百萬筆資料中找相似意思時，不用一秒就能找到。
+    
+- **Senior**：這是一個由 Meta AI 開源的 C++ 函式庫（帶有 Python 綁定）。它不是一個完整的資料庫，而是一個極致優化的**底層索引與搜尋演算法庫**。它提供 HNSW、IVF 等索引結構，讓你在十億級別的向量空間中實現毫秒級的相似度比對。許多向量資料庫底層就是包裝 FAISS。
+    
+
+#### 3. Symbol Search (符號搜尋)
+
+- **初學者**：就像書本後面的「專有名詞索引」。它只找程式碼裡具體被命名的東西（例如某個變數名稱、函數名稱、類別名稱），不找註解或一般文字。
+    
+- **Senior**：基於編譯器理論的精確檢索。透過 LSP（Language Server Protocol）或 ctags，精確定位變數宣告、函數定義（Definitions）與引用（References）。當 Query 明確提及 `calculateTotal()` 時，Symbol Search 能做到 $O(1)$ 或極低時間複雜度的精確命中，彌補語義搜尋容易失焦的缺點。
+    
+
+#### 4. Code Index (程式碼索引)
+
+- **初學者**：整個軟體專案的地圖。地圖上標示了「客廳在哪裡（主程式）」、「廁所在哪裡（工具庫）」。
+    
+- **Senior**：專案靜態分析的元資料集合。它不只包含原始碼文字，還記錄了檔案結構、依賴關係、AST 節點位置、以及符號表。這通常在 RAG 的 Ingestion 階段由系統在背景預先建立，讓檢索階段有地圖可查。
+    
+
+#### 5. Dependency Graph (依賴圖)
+
+- **初學者**：描述「誰需要誰」的人際關係網。例如：要執行「啟動車子」這個動作，依賴圖會告訴你它需要「鑰匙」、「引擎」和「汽油」。AI 如果要改「啟動車子」，RAG 就會看依賴圖，把這三個相關零件一起拿給 AI 參考。
+    
+- **Senior**：一個有向無環圖（DAG），節點是模組/類別/函數，邊（Edges）代表 `import` 或 `call` 的關係。在 Code RAG 中極為關鍵：當檢索命中 Node A 時，系統會透過 Dependency Graph 自動展開並拉取 Node B 與 Node C（即 A 的依賴項），確保 LLM 獲得的是一個能成功編譯的完整邏輯閉環。
+    
+
+#### 6. Hybrid Retrieval (混合檢索)
+
+- **初學者**：雙管齊下的找法。同時派兩個人去找資料：一個人用「精確的關鍵字」找（字面對不對），另一個人用「語意感覺」找（意思近不近）。然後把兩人的結果綜合起來，給出最準確的答案。
+    
+- **Senior**：結合 **Keyword-based Search（如 BM25，基於 TF-IDF 的稀疏向量）** 與 **Semantic Search（基於 Embedding 的密集向量）** 的檢索策略。
+    
+    - _為什麼需要？_ 向量搜尋不擅長精確比對（例如搜尋特定的 UUID 或報錯的變數名稱 `tmp_idx_01`）；關鍵字搜尋不擅長概念匹配（如搜尋 "authentication"，但程式碼裡全寫 `login`）。
+        
+    - _作法_：兩邊各自跑檢索，最後利用 RRF (Reciprocal Rank Fusion) 演算法將兩邊的排名權重重新計算並融合，產生最終 Context，這是目前業界 Code RAG 準確率最高的標準做法。
+
+
+
+
+#### AI Code Review：讓另一個 Agent 檢查實作?
+```
+所以假設我現在就是AI coding interview的受試者, 而AI coding interview的題目就是ai-coding-interview-practice github(https://github.com/azizu06/ai-coding-interview-practice)的03_inventory_packer題目. 
+
+甚麼叫做AI Code Review：讓另一個 Agent 檢查實作? 如果我是使用Codex協助幫我修改03_inventory_packer的code內容, 那另外一個agent是指另外開一個Codex or claude? 或者要怎麼具體實作你說的讓另一個 Agent 檢查實作? 
+
+在figure裡有看到將 Implementation 與 Review 分離, 然後Implementation Agent是用Codex：實作 FFD + Segment Tree, 接著是Git Diff / Test Results有分成AI Reviewer(Correctness、Edge Cases、Complexity)跟另一邊Automated Checks(Tests、Security、Static Analysis). 再接下來才是Human Review / Approval. 請詳細解釋Git Diff / Test Results部分
+
+目前 Codex 已經有專門的 Code Review 功能，也可以將 Repository-specific Review Rules 記錄在 `AGENTS.md` 中. 請解釋如何開啟"Codex 已經有專門的 Code Review 功能"
+```
+在 AI 軟體工程中，「實作」與「審查」的分離是確保程式碼品質的黃金法則。這源自於 LLM（大型語言模型）一個致命的弱點：**確認偏誤（Confirmation Bias）**。如果同一個對話視窗裡的 AI 剛寫完一段 Code，你接著問它「這段 Code 有問題嗎？」，它幾乎總是會回答「這段程式碼非常完美」。
+
+以下針對你提出的三個概念，詳細拆解實作細節與架構原理：
+
+### 一、 什麼是「讓另一個 Agent 檢查實作」？具體怎麼做？
+
+「另一個 Agent」在工程實踐中，指的是「另一個獨立的上下文（Context）與系統角色（System Prompt）」，而不是非得換一套 AI 模型。這稱為 **Actor-Critic（執行者-評論者）模式**。
+
+在 `03_inventory_packer` 的解題情境中，具體實作有兩種常見方式：
+
+1. **跨模型審查（最強力）**：
+    
+    - **實作方式**：你用 GitHub Copilot (Codex) 在 IDE 裡把 `solver.py` 寫完。接著，你打開 Claude (網頁版或 Claude Desktop)，把 `README.md`、`AGENTS.md` 以及你寫好的 `solver.py` 貼給 Claude。
+        
+    - **Prompt**：「你現在是嚴格的 Senior Staff Engineer。這是我用 Codex 寫的庫存打包邏輯。請不要重新寫一份，而是指出這份實作在邊界條件與時間複雜度上有什麼盲點。」
+        
+    - **為什麼有效**：不同模型的訓練資料與權重不同，Claude 通常在邏輯糾錯與安全審查上表現極佳，能抓出 Codex 瞎掰的細節。
+        
+    
+2. **同模型、不同 Session（最常見）**：
+    
+    - **實作方式**：如果你只用 Codex（例如 GitHub Copilot Chat），你必須**開一個全新的 Chat 視窗（Clear Context）**。
+        
+    - **為什麼要開新視窗**：切斷 AI 「這是我剛剛寫的，所以我必須為它辯護」的上下文記憶。在新視窗中賦予它 Reviewer 的角色。
+        
+    
+
+### 二、 架構圖解析：Git Diff / Test Results 的分流處理
+
+你提到的這個架構（Implementation → Git Diff / Test Results → 分流為 AI Reviewer 與 Automated Checks → Human Review），正是目前矽谷科技巨頭實作 **AI CI/CD 管線**的標準設計。
+
+當 Implementation Agent（Codex）寫完 FFD（First Fit Decreasing，降冪首適演算法）或 Segment Tree（線段樹優化）後，程式碼會被轉換為 **Git Diff（修改差異）**。接著進入兩條平行的檢查軌道：
+
+#### 1. 右軌：Automated Checks（自動化檢查 / 確定性防線）
+
+這就是我們前面提過的 Harness。它不具備「智慧」，但絕對精準。
+
+- **Tests (測試)**：執行 `python tools/run.py 03` 裡的 `unittest` 與 `timed` 計時測試。它只告訴你：過（Pass）、不過（Fail）或超時（Timeout）。
+    
+- **Static Analysis (靜態分析)**：執行 Flake8 (抓語法錯誤)、MyPy (檢查 Type Hint 型別是否正確，例如 `Item` 物件有沒有被錯當成 `int` 操作)。
+    
+- **Security (資安)**：掃描有沒有把密碼寫死在 code 裡（如 Bandit 掃描器）。
+    
+
+#### 2. 左軌：AI Reviewer（AI 審查員 / 啟發式防線）
+
+這是一個擁有獨立 System Prompt 的 AI Agent。**它的輸入是：Git Diff + Automated Checks 的執行報告**。它負責找出「雖然測試綠燈，但依然是爛扣」的問題：
+
+- **Correctness (正確性)**：AI 會看 Diff 發現：「測試過了，但你的排序沒有寫 `reverse=True`。它變成 First Fit 而不是 First Fit Decreasing，這在隱藏測資中會導致使用過多箱子。」
+    
+- **Edge Cases (邊界條件)**：AI 會指出：「如果傳入的 `items` 陣列是空的，或者 `bin_capacity` 是 0，這段迴圈會噴 `ZeroDivisionError`，雖然現有測試沒測到這個。」
+    
+- **Complexity (複雜度)**：AI 會抓出隱藏效能殺手：「雖然你用了 Segment Tree，但你在每次更新節點時都做了一次 `list.copy()`，這讓你的時間複雜度退化回 $O(N^2)$。」
+    
+
+**交會點 (Human Review)**： 兩邊的報告會彙整成一份 Markdown，丟給人類（你）。你不需要一行一行看 Code，只需看 AI Reviewer 抓出的風險，決定要 Approve (通過) 還是 Reject (退回給 Codex 重寫)。
+
+### 三、 如何開啟 Codex (Copilot) 的專門 Code Review 功能？
+
+如果你在本地 IDE（如 VS Code）使用 GitHub Copilot（底層是 Codex 模型家族），它的「Review 功能」並不是一個神祕的按鈕，而是透過**指令（Slash Commands）與 Context 注入**來觸發的。
+
+#### 步驟 1：定義 Repository-specific Review Rules (在 `AGENTS.md` 裡設定)
+
+為了讓 Codex 知道怎麼審查，你需要在 `AGENTS.md`（或 GitHub Copilot 支援的 `.github/copilot-instructions.md` 或 工作區 `.cursorrules`）中加入專屬的審查條款。例如：
+
+```
+# Code Review Guidelines for 03_inventory_packer
+When performing a code review using `/review`, you MUST check for the following:
+1. **Time Complexity**: The `pack()` function must not exceed O(N log N). Warn if O(N^2) nested loops are detected over the items list.
+2. **Immutability**: Ensure the domain classes (`Item`, `Bin`) in `inventory.py` are not mutated directly by the solver.
+3. **Memory Allocation**: Warn against unnecessary large array allocations or deep copies during the bin packing loop.
+```
+
+#### 步驟 2：在 IDE 中觸發 Review
+
+1. **選取差異（Git Diff）**：在 VS Code 的 Source Control 面板中，點擊你修改過的 `solver.py`，開啟 Diff 檢視（左邊舊扣、右邊新扣）。
+    
+2. **呼叫 Review Agent**：打開 Copilot Chat 面板。
+    
+3. **輸入 Review 指令**： 打上 `@workspace /review`（在某些版本中是直接輸入 `/review` 或 `/explain`）。
+    
+4. **發生了什麼事？**
+    
+    - Copilot 會把當前選取的 Git Diff 打包。
+        
+    - Copilot 會去搜尋並讀取你寫的 `AGENTS.md` 裡的 Review Guidelines。
+        
+    - 它會在 Chat 視窗中產出一份**沒有確認偏誤**的審查報告，條列你的演算法是否符合 $O(N \log N)$ 限制，並建議修改。
+
+
+
+
+#### 四個 AI Coding 成熟度等級
+```
+所以假設我現在就是AI coding interview的受試者, 而AI coding interview的題目就是ai-coding-interview-practice github(https://github.com/azizu06/ai-coding-interview-practice)的03_inventory_packer題目. 
+
+請具體描述以下面四個 AI Coding 成熟度等級: Level 1 — Prompt-based Coding, Level 2 — Human-led Agentic Coding, Level 3 — Systematic Agentic Engineering, Level 4 — Multi-Agent / Agent-first Engineering如果在工程上要解決或完成這需求03_inventory_packer題目, 要怎麼從頭建立及每個步驟並詳細解釋?
+```
+針對 `03_inventory_packer`（庫存打包問題），解決同一個需求時，AI Coding 成熟度的四個等級代表了從「純手工複製貼上」到「全自動軟體工廠」的演進。以下為你具體拆解在各個等級下，工程師與 AI 如何合作，以及從頭建立與執行的詳細步驟。
+
+### Level 1 — Prompt-based Coding (對話驅動 / 複製貼上工程)
+
+**核心概念**：AI 只是一個隔離的網頁大腦（如 ChatGPT/Claude Web UI）。人類是搬運工，負責複製程式碼、貼給 AI、再把結果貼回本地 IDE，人類負責啟動所有的測試。
+
+**執行步驟**：
+
+1. **讀取上下文**：你手動打開 `problems/03_inventory_packer/README.md`，複製所有文字，貼到網頁端對話框，說：「我要解這題」。
+    
+2. **尋找 Bug**：你打開 `src/inventory.py`（Domain class），複製整個檔案內容貼上：「這裡面有兩個 Bug，幫我找出來」。AI 回覆後，你手動在 IDE 裡修改。
+    
+3. **實作 Solver**：你複製 `src/solver.py` 貼給 AI，要求實作 `pack()` 函數（例如要求寫 First Fit Decreasing 演算法）。
+    
+4. **人工驗證與搬運錯誤**：你把 AI 寫好的 code 貼回 IDE。你在本地終端機手動輸入 `python tools/run.py 03`。如果噴出 `AssertionError` 或是 `TimeoutError`，你必須把 Terminal 的錯誤紅字複製起來，再貼回網頁給 AI：「它報錯了，請修復」。反覆此循環直到綠燈。
+    
+**痛點**：沒有 Context 記憶，AI 無法看見整個 repo，複製貼上極度耗時且容易貼錯位置。
+
+![[Pasted image 20261210105618.png]]
+
+### Level 2 — Human-led Agentic Coding (人類主導的代理輔助)
+
+**核心概念**：AI 已經整合進你的 IDE（例如 Cursor、GitHub Copilot Chat）。AI 具備 `@workspace` 讀取專案目錄的能力，並能直接在編輯器中產生 Diff 供你一鍵 Apply。**你是主控大腦，決定何時讀題、何時寫扣、何時測試。**
+
+**執行步驟**：
+
+1. **建立專案規則**：確保目錄下有 `AGENTS.md` 或 `.cursorrules`，裡面寫明：「解題時不可偷看 `/solutions`，必須考慮時間複雜度」。
+    
+2. **IDE 內對話（Context Injection）**：你在 Cursor Chat 中輸入：`@problems/03_inventory_packer/README.md @src/inventory.py 請找出 inventory 裡面的 2 個 Bug 並直接套用修復。`
+    
+3. **人類把關 Diff**：AI 直接在你的 `inventory.py` 顯示 Git Diff。你檢視邏輯（例如確認它修正了總重量計算錯誤），點擊 "Accept"。
+    
+4. **推進下一步**：你手動在終端機跑 `python -m unittest`。確認綠燈後，你在 Chat 中下令：`@src/solver.py 請實作 pack()，使用降冪首適演算法 (FFD)。`
+    
+5. **人類主導效能調優**：你手動跑 `python tools/run.py 03 timed`，發現 2,000 筆資料超時。你再對 AI 說：「超時了，幫我引入 Segment Tree 或 Binary Search 來優化搜尋合適箱子的時間複雜度。」
+    
+
+**痛點**：你依然需要親自下達每一個指令（Propose）、親自按鈕跑測試（Probe），AI 不會自己糾錯。
+
+### Level 3 — Systematic Agentic Engineering (系統化代理工程)
+
+![[Pasted image 20261210105701.png]]
+
+**核心概念**：引入 Harness（測試線束）與自主 Agent（如 Aider、Cline/Roo Code）。**測試框架取代人類成為 AI 的裁判。** AI 會自己修改程式碼、自己跑測試、自己看 Error Log、自己再修改，直到測試全過才叫人類來看。
+
+**執行步驟**：
+
+1. **設定 Harness 與邊界**：你確保 `tools/run.py` 是一個穩定的進入點。
+    
+2. **啟動自主迴圈**：你在 Terminal 啟動 CLI Agent（例如輸入 `aider` 或使用 Cline），給出單一高階指令：
+    
+    > "請解決 03_inventory_packer 的需求。先修復 `inventory.py` 的 Bug，再實作 `solver.py`。修改後請自行執行 `python tools/run.py 03 timed`。如果遇到錯誤或超時，請自動分析錯誤訊息並修正，直到該指令輸出完全成功為止。請遵守 `AGENTS.md` 的規範。"
+    
+1. **Agent 自治執行 (The Loop)**：
+    - Agent 自動讀取 `README.md`。
+    - Agent 發現 `inventory.py` 的 Bug 並發出修改指令（File Edit）。
+    - Agent **自己下指令**執行 `python tools/run.py 03`。
+    - 如果噴錯，Agent 會自己攔截 STDERR，對自己說：「啊，重量計算錯了」，然後發動第二次 File Edit。
+    - Agent 實作 `solver.py`。跑效能測試發現 Timeout，Agent 自動發動重構，優化時間複雜度。
+    
+2. **Human Approval**：系統完全綠燈後，停止迴圈。你只需打開 Git Diff 進行最後的 Code Review，確認演算法沒有用作弊手段（例如直接回傳假結果）來騙過測試。
+    
+**優勢**：徹底解放工程師的雙手，從「寫 Code」變成「定義測試與驗收標準」。
+
+### Level 4 — Multi-Agent / Agent-first Engineering (多代理 / 代理優先工程)
+![[Pasted image 20261210105723.png]]
+
+**核心概念**：這是一個微型的軟體公司。不再是單一 AI 處理所有事，而是將 Implementation（實作）、Review（審查）、Testing（測試）拆分成具備不同 System Prompt 的多個 Agent 進行協作。這通常在 CI/CD Pipeline 或高階 Agent 框架（如 LangGraph, AutoGen）中實作。
+
+**執行步驟**：
+
+1. **建立任務與路由 (Issue Tracker)**：你在系統中建立一個 Ticket：「實作 03_inventory_packer」。
+    
+2. **規劃 Agent (PM)**：
+    - 讀取 `README.md`，將任務拆解為：Task 1: Fix Inventory Bugs. Task 2: Implement Base FFD. Task 3: Optimize to $O(N \log N)$.
+    
+3. **實作 Agent (Coder - Codex 驅動)**：
+    - 專注於 Task 1 與 Task 2，生成 `solver.py` 的程式碼並提交 Git Commit。它不去管測試，只負責極速產出。
+        
+4. **自動化 Harness (CI Pipeline)**：
+    - 系統背景自動觸發 `python tools/run.py 03`，記錄測試覆蓋率、效能耗時，並產出 JSON 報告。
+    
+5. **審查 Agent (Reviewer - Claude 驅動)**：
+    - 接收 Coder 的 Git Diff 與 CI 的 JSON 報告。
+    - 進行**靜態代碼與邏輯審查**。如果它發現 Coder 寫的 FFD 演算法用了兩層巢狀迴圈（$O(N^2)$），即使目前的測試資料碰巧沒超時，Reviewer Agent 依然會發出 Reject 報告：「Reject: The bin search loop is $O(N)$. For 2000 items, this degrades to $O(N^2)$. Refactor using `bisect` or a Segment Tree.」
+    
+6. **協作與修正**：
+    - Coder Agent 收到 Reject 報告，針對 Reviewer 的意見重構程式碼，並再次推播。
+    
+7. **人類最終決策 (Production Ready)**：
+    - 當 Coder、Reviewer 與 CI/CD 全部達成共識（綠燈），你會收到一則通知：「03_inventory_packer 開發與審查完畢，是否合併 PR？」
+
+**總結與面試應用**：在 50 分鐘的 AI Coding 面試中，考官通常期望你展現出 **Level 2** 的熟練度（能在 IDE 中精準操控 AI），同時具備 **Level 3 的思維**（知道要先寫好單元測試作為 Harness，再讓 AI 去迭代），並能口頭與考官討論 **Level 4 的架構**（如何在公司內部部署 AI CI/CD Review Pipeline）。
+### Level 2 — Human-led Agentic Coding (人類主導的代理輔助)
+
+**核心概念**：AI 已經整合進你的 IDE（例如 Cursor、GitHub Copilot Chat）。AI 具備 `@workspace` 讀取專案目錄的能力，並能直接在編輯器中產生 Diff 供你一鍵 Apply。**你是主控大腦，決定何時讀題、何時寫扣、何時測試。**
+
+**執行步驟**：
+
+1. **建立專案規則**：確保目錄下有 `AGENTS.md` 或 `.cursorrules`，裡面寫明：「解題時不可偷看 `/solutions`，必須考慮時間複雜度」。
+    
+2. **IDE 內對話（Context Injection）**：你在 Cursor Chat 中輸入：`@problems/03_inventory_packer/README.md @src/inventory.py 請找出 inventory 裡面的 2 個 Bug 並直接套用修復。`
+    
+3. **人類把關 Diff**：AI 直接在你的 `inventory.py` 顯示 Git Diff。你檢視邏輯（例如確認它修正了總重量計算錯誤），點擊 "Accept"。
+    
+4. **推進下一步**：你手動在終端機跑 `python -m unittest`。確認綠燈後，你在 Chat 中下令：`@src/solver.py 請實作 pack()，使用降冪首適演算法 (FFD)。`
+    
+5. **人類主導效能調優**：你手動跑 `python tools/run.py 03 timed`，發現 2,000 筆資料超時。你再對 AI 說：「超時了，幫我引入 Segment Tree 或 Binary Search 來優化搜尋合適箱子的時間複雜度。」
+    
+
+**痛點**：你依然需要親自下達每一個指令（Propose）、親自按鈕跑測試（Probe），AI 不會自己糾錯。
+
+### Level 3 — Systematic Agentic Engineering (系統化代理工程)
+
+**核心概念**：引入 Harness（測試線束）與自主 Agent（如 Aider、Cline/Roo Code）。**測試框架取代人類成為 AI 的裁判。** AI 會自己修改程式碼、自己跑測試、自己看 Error Log、自己再修改，直到測試全過才叫人類來看。
+
+**執行步驟**：
+
+1. **設定 Harness 與邊界**：你確保 `tools/run.py` 是一個穩定的進入點。
+    
+2. **啟動自主迴圈**：你在 Terminal 啟動 CLI Agent（例如輸入 `aider` 或使用 Cline），給出單一高階指令：
+    
+    > "請解決 03_inventory_packer 的需求。先修復 `inventory.py` 的 Bug，再實作 `solver.py`。修改後請自行執行 `python tools/run.py 03 timed`。如果遇到錯誤或超時，請自動分析錯誤訊息並修正，直到該指令輸出完全成功為止。請遵守 `AGENTS.md` 的規範。"
+    
+3. **Agent 自治執行 (The Loop)**：
+    
+    - Agent 自動讀取 `README.md`。
+        
+    - Agent 發現 `inventory.py` 的 Bug 並發出修改指令（File Edit）。
+        
+    - Agent **自己下指令**執行 `python tools/run.py 03`。
+        
+    - 如果噴錯，Agent 會自己攔截 STDERR，對自己說：「啊，重量計算錯了」，然後發動第二次 File Edit。
+        
+    - Agent 實作 `solver.py`。跑效能測試發現 Timeout，Agent 自動發動重構，優化時間複雜度。
+        
+    
+4. **Human Approval**：系統完全綠燈後，停止迴圈。你只需打開 Git Diff 進行最後的 Code Review，確認演算法沒有用作弊手段（例如直接回傳假結果）來騙過測試。
+    
+
+**優勢**：徹底解放工程師的雙手，從「寫 Code」變成「定義測試與驗收標準」。
+
+### Level 4 — Multi-Agent / Agent-first Engineering (多代理 / 代理優先工程)
+
+**核心概念**：這是一個微型的軟體公司。不再是單一 AI 處理所有事，而是將 Implementation（實作）、Review（審查）、Testing（測試）拆分成具備不同 System Prompt 的多個 Agent 進行協作。這通常在 CI/CD Pipeline 或高階 Agent 框架（如 LangGraph, AutoGen）中實作。
+
+**執行步驟**：
+
+1. **建立任務與路由 (Issue Tracker)**：你在系統中建立一個 Ticket：「實作 03_inventory_packer」。
+    
+2. **規劃 Agent (PM)**：
+    
+    - 讀取 `README.md`，將任務拆解為：Task 1: Fix Inventory Bugs. Task 2: Implement Base FFD. Task 3: Optimize to $O(N \log N)$.
+        
+    
+3. **實作 Agent (Coder - Codex 驅動)**：
+    
+    - 專注於 Task 1 與 Task 2，生成 `solver.py` 的程式碼並提交 Git Commit。它不去管測試，只負責極速產出。
+        
+    
+4. **自動化 Harness (CI Pipeline)**：
+    
+    - 系統背景自動觸發 `python tools/run.py 03`，記錄測試覆蓋率、效能耗時，並產出 JSON 報告。
+        
+    
+5. **審查 Agent (Reviewer - Claude 驅動)**：
+    
+    - 接收 Coder 的 Git Diff 與 CI 的 JSON 報告。
+        
+    - 進行**靜態代碼與邏輯審查**。如果它發現 Coder 寫的 FFD 演算法用了兩層巢狀迴圈（$O(N^2)$），即使目前的測試資料碰巧沒超時，Reviewer Agent 依然會發出 Reject 報告：「Reject: The bin search loop is $O(N)$. For 2000 items, this degrades to $O(N^2)$. Refactor using `bisect` or a Segment Tree.」
+        
+    
+6. **協作與修正**：
+    
+    - Coder Agent 收到 Reject 報告，針對 Reviewer 的意見重構程式碼，並再次推播。
+        
+    
+7. **人類最終決策 (Production Ready)**：
+    
+    - 當 Coder、Reviewer 與 CI/CD 全部達成共識（綠燈），你會收到一則通知：「03_inventory_packer 開發與審查完畢，是否合併 PR？」
+        
+    
+
+**總結與面試應用**：在 50 分鐘的 AI Coding 面試中，考官通常期望你展現出 **Level 2** 的熟練度（能在 IDE 中精準操控 AI），同時具備 **Level 3 的思維**（知道要先寫好單元測試作為 Harness，再讓 AI 去迭代），並能口頭與考官討論 **Level 4 的架構**（如何在公司內部部署 AI CI/CD Review Pipeline）。
