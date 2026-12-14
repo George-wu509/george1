@@ -284,31 +284,73 @@ D:\others\[ AI coding ]\ai-coding-interview-practice\
 我建議最終建立以下結構。這是我們要規劃的新增架構，不代表你的 Repository 目前已經有這些檔案。
 
 ```
-ai-coding-interview-practice/
+D:\others\[ AI coding ]\ai-coding-interview-practice\
 │
 ├── AGENTS.md
-├── CLAUDE.md
 ├── README.md
-├── .gitignore
-├── pyproject.toml
-├── requirements-dev.txt
+├── RUBRIC.md
+├── INTERVIEWER_PROMPT.md
 │
-├── .codex/
-│   ├── config.toml
+├── .github/
+│   └── workflows/
+│
+├── problems/
+│   └── 04_task_scheduler/
+│       │
+│       ├── README.md
+│       ├── data/
+│       │   ├── tasks_small.txt
+│       │   ├── tasks_medium.txt
+│       │   └── gen_data.py
+│       └── src/
+│           ├── main.py
+│           ├── task_graph.py
+│           ├── task_data.py
+│           ├── solver.py
+│           ├── test_task_graph.py
+│           └── test_solver.py
+│
+├── tools/
+│   ├── session.py
+│   ├── run.py
+│   └── verify.py
+│
+├── solutions/
+│
+│
+│
+│
+├──(add) CLAUDE.md
+├──(add) .gitignore
+├──(add) pyproject.toml
+├──(add) requirements-dev.txt
+│
+├──(add) scripts/
+│   └── ci/
+│       ├── check_test_inventory.py
+│       └── benchmark.py
+│
+├──(modify) .github/
+│   ├── CODEOWNERS
+│   ├── pull_request_template.md
+│   ├── ISSUE_TEMPLATE/
 │   │
-│   └── agents/
-│       ├── planner.toml
-│       ├── implementer.toml
-│       ├── reviewer.toml
-│       ├── tester.toml
-│       ├── verifier.toml
-│       └── release-engineer.toml
+│   └── workflows/
+│       ├── task-scheduler-ci.yml
+│       ├── task-scheduler-release.yml
+│       └── ai-review.yml
 │
-├── .claude/
-│   └── agents/
-│       └── independent-reviewer.md
+├──(add) docs/
+│   └── task_scheduler/
+│       ├── REQUIREMENTS.md
+│       ├── DESIGN.md
+│       ├── IMPLEMENTATION_PLAN.md
+│       ├── TEST_PLAN.md
+│       ├── REVIEW_REPORT.md
+│       ├── PERFORMANCE_REPORT.md
+│       └── RELEASE_NOTES.md
 │
-├── .agents/
+├──(add) .agents/
 │   └── skills/
 │       ├── development-workflow/
 │       │   └── SKILL.md
@@ -321,38 +363,20 @@ ai-coding-interview-practice/
 │       └── release-workflow/
 │           └── SKILL.md
 │
-├── docs/
-│   └── task_scheduler/
-│       ├── REQUIREMENTS.md
-│       ├── DESIGN.md
-│       ├── IMPLEMENTATION_PLAN.md
-│       ├── TEST_PLAN.md
-│       ├── REVIEW_REPORT.md
-│       ├── PERFORMANCE_REPORT.md
-│       └── RELEASE_NOTES.md
+├──(add) .claude/
+│   └── agents/
+│       └── independent-reviewer.md
 │
-├── .github/
-│   ├── CODEOWNERS
-│   ├── pull_request_template.md
-│   ├── ISSUE_TEMPLATE/
+├──(add) .codex/
+│   ├── config.toml
 │   │
-│   └── workflows/
-│       ├── task-scheduler-ci.yml
-│       ├── task-scheduler-release.yml
-│       └── ai-review.yml
-│
-├── scripts/
-│   └── ci/
-│       ├── check_test_inventory.py
-│       └── benchmark.py
-│
-├── problems/
-│   └── 04_task_scheduler/
-│       ├── README.md
-│       ├── data/
-│       └── src/
-│
-└── solutions/
+│   └── agents/
+│       ├── planner.toml
+│       ├── implementer.toml
+│       ├── reviewer.toml
+│       ├── tester.toml
+│       ├── verifier.toml
+│       └── release-engineer.toml
 ```
 
 ## 4.1 各種設定檔的差別
