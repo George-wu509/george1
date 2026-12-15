@@ -2,7 +2,7 @@
 |                                                       |     |
 | ----------------------------------------------------- | --- |
 | [[#### 實作Level4 Multi-Agent CI/CD在04_Task Scheduler]] |     |
-|                                                       |     |
+| [[#### summary利用Codex建立Level 4多代理工程]]                 |     |
 |                                                       |     |
 |                                                       |     |
 #### 實作Level4 Multi-Agent CI/CD在04_Task Scheduler
@@ -413,14 +413,12 @@ cd /d "D:\others\[ AI coding ]\ai-coding-interview-practice"
 因為你的目錄名稱包含空格及中括號，所以應該使用雙引號。
 
 確認目前位置：
-
 ```
 cd
 dir /a
 ```
 
 確認 Git Repository：
-
 ```
 git status
 git branch --show-current
@@ -3234,3 +3232,234 @@ OpenAI 官方也有類似的 Multi-Agent 範例，使用 Agents SDK 進行角色
 |GitHub CI|[Building and Testing Python](https://docs.github.com/en/actions/tutorials/build-and-test-code/python?learn=continuous_integration&utm_source=chatgpt.com)|
 |GitHub Branch Protection|[GitHub Rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets?utm_source=chatgpt.com)|
 |Advanced Multi-Agent|[Codex MCP and Agents SDK](https://developers.openai.com/cookbook/examples/codex/codex_mcp_agents_sdk/building_consistent_workflows_codex_cli_agents_sdk?utm_source=chatgpt.com)|
+
+
+
+
+#### summary利用Codex建立Level 4多代理工程
+```
+請幫我summary你說的利用Codex(我已經有coldex, claude, github帳號)以及一系列AI工具及相關工具建立Level 4 — Multi-Agent / Agent-first Engineering (多代理 / 代理優先工程), 簡要總結project各個重要步驟不需要細節.
+```
+# **Level 4 — Multi-Agent / Agent-first Engineering Project 開發流程總結**
+
+以 `ai-coding-interview-practice` 的 `04_Task Scheduler` 作為公司正式開發的 Project，使用 **Codex + Claude Code + Git + GitHub Actions**，建立具備獨立 Agent 分工、工程品質控制、團隊協作與完整 CI/CD 的開發系統。
+
+核心理念是：**AI 負責分析、實作、測試與審查，傳統程式負責客觀驗證與品質控制，人類負責重要決策與最終核准。**
+
+## **一、完整 Project Workflow**
+![[Pasted image 20261215112310.png]]
+
+## **二、Project 各階段重要步驟**
+
+### **Phase 1 — Environment Setup（開發環境建置）**
+
+|Step|重要步驟|工具／產出|
+|---|---|---|
+|1|確認開發工具與執行環境|Codex、Claude Code、Python、Git、GitHub CLI|
+|2|建立獨立 Python Environment|venv、requirements-dev.txt|
+|3|建立自己的 GitHub Repository|GitHub、Git Remote|
+|4|建立開發基礎設施 Branch|`chore/agent-engineering-setup`|
+
+### **Phase 2 — Agent Harness Engineering（AI 工程框架建置）**
+
+|Step|重要步驟|工具／產出|
+|---|---|---|
+|5|建立所有 Agents 共用的專案規則|`AGENTS.md`、`CLAUDE.md`|
+|6|定義不同 Agents 的角色與責任|`.codex/agents/*.toml`|
+|7|建立可重複使用的工作流程 Skills|`.agents/skills/*/SKILL.md`|
+|8|設定 Agent 權限與工作範圍|Sandbox、Permissions、Git Worktree|
+|9|建立 Multi-Agent 協調機制|Codex Orchestrator|
+
+### **Phase 3 — Requirements & Planning（需求分析與規劃）**
+
+|Step|重要步驟|工具／產出|
+|---|---|---|
+|10|建立正式的 Project Requirement|GitHub Issue|
+|11|分析既有 Code、API 與系統架構|Planning Agent|
+|12|拆解任務、設計解法與驗收標準|Implementation Plan、Design、Acceptance Criteria|
+|13|執行原始測試並建立 Baseline|Verification Agent、unittest|
+|14|人工核准開發計畫並建立 Feature Branch|Human Approval、Git|
+
+### **Phase 4 — Multi-Agent Development（多代理協作開發）**
+
+|Step|重要步驟|工具／產出|
+|---|---|---|
+|15|獨立設計 Regression Tests，重現 Bugs|Testing Agent|
+|16|修正 Bugs 並實作功能|Implementation Agent|
+|17|獨立建立 Unit、Edge Case、Integration、Performance Tests|Testing Agent|
+|18|整合不同 Agents 的程式碼變更|Orchestrator、Git Worktree|
+|19|執行本地測試與效能分析|unittest、Coverage.py、Benchmark|
+
+### **Phase 5 — Multi-layer Code Review & Verification（多層審查與驗證）**
+
+|Step|重要步驟|工具／產出|
+|---|---|---|
+|20|靜態分析、程式碼格式與安全檢查|Ruff、Bandit|
+|21|獨立 AI Code Review|Codex Review Agent|
+|22|使用不同 AI Model 進行第二次審查|Claude Code Review Agent|
+|23|根據 Review Findings 修正程式碼|Implementation Agent|
+|24|重新測試、審查與驗證|Review-Fix-Verify Loop|
+|25|確認所有 Acceptance Criteria 達標|Verification Agent、Quality Gate|
+
+### **Phase 6 — GitHub Collaboration & CI（團隊協作與持續整合）**
+
+|Step|重要步驟|工具／產出|
+|---|---|---|
+|26|建立有意義且可追蹤的 Commits|Git Commit|
+|27|上傳 Feature Branch|Git Push|
+|28|建立 Pull Request|GitHub PR|
+|29|自動執行 Lint、Tests、Coverage、Security、Performance Checks|GitHub Actions CI|
+|30|選擇性執行雲端 AI Code Review|Codex GitHub Action|
+|31|強制所有必要 Quality Gates 通過|GitHub Rulesets、Branch Protection|
+|32|人工最終審查與合併|Human Approval、Merge to main|
+
+### **Phase 7 — CD & Maintenance（持續交付與維護）**
+
+|Step|重要步驟|工具／產出|
+|---|---|---|
+|33|自動建立 Release Artifact|GitHub Actions CD|
+|34|驗證實際交付的軟體|Smoke Test|
+|35|版本管理與正式發布|Git Tag、GitHub Release|
+|36|監控軟體品質與 Agent 效率|Monitoring、Metrics|
+|37|處理新 Bugs、事故與版本復原|Git Revert、Rollback、Hotfix|
+|38|持續改善 Agent Instructions、Skills 與 Harness|Feedback Loop|
+
+## **三、Multi-Agent 角色分工**
+
+![371](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(13%2C%2013%2C%2013\)%22%20viewBox%3D%220%200%20340%20365%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20x%3D%2285%22%20y%3D%225%22%20width%3D%22170%22%20height%3D%2240%22%20rx%3D%227%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.13%22%20stroke%3D%22%2364748b%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%2222%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3EHuman%20Engineer%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%2236%22%20font-size%3D%2210%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%3E%E9%9C%80%E6%B1%82%E3%80%81%E6%B1%BA%E7%AD%96%E3%80%81%E6%A0%B8%E5%87%86%3C%2Ftext%3E%3Cpath%20d%3D%22M170%2045%20V64%22%20stroke%3D%22currentColor%22%20opacity%3D%22.5%22%2F%3E%3Crect%20x%3D%2265%22%20y%3D%2264%22%20width%3D%22210%22%20height%3D%2244%22%20rx%3D%227%22%20fill%3D%22%237c3aed%22%20fill-opacity%3D%22.12%22%20stroke%3D%22%237c3aed%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%2282%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20fill%3D%22%237c3aed%22%3ECodex%20Orchestrator%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%2297%22%20text-anchor%3D%22middle%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%3E%E4%BB%BB%E5%8B%99%E5%88%86%E9%85%8D%E3%80%81%E5%8D%94%E8%AA%BF%E3%80%81%E6%B5%81%E7%A8%8B%E7%AE%A1%E7%90%86%3C%2Ftext%3E%3Cpath%20d%3D%22M170%20108%20V123%20M85%20123%20H255%20M85%20123%20V138%20M255%20123%20V138%20M170%20123%20V306%20M170%20217%20H85%20V223%20M170%20217%20H255%20V223%20M170%20302%20H85%20V308%20M170%20302%20H255%20V308%22%20stroke%3D%22currentColor%22%20stroke-opacity%3D%22.35%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%22138%22%20width%3D%22160%22%20height%3D%2248%22%20rx%3D%226%22%20fill%3D%22%232563eb%22%20fill-opacity%3D%22.09%22%20stroke%3D%22%232563eb%22%20stroke-opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%2285%22%20y%3D%22157%22%20text-anchor%3D%22middle%22%20font-size%3D%2211.5%22%20font-weight%3D%22bold%22%20fill%3D%22%232563eb%22%3EPlanning%20Agent%3C%2Ftext%3E%3Ctext%20x%3D%2285%22%20y%3D%22173%22%20text-anchor%3D%22middle%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%3E%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E8%88%87%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88%3C%2Ftext%3E%3Crect%20x%3D%22175%22%20y%3D%22138%22%20width%3D%22160%22%20height%3D%2248%22%20rx%3D%226%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.09%22%20stroke%3D%22%230891b2%22%20stroke-opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%22255%22%20y%3D%22157%22%20text-anchor%3D%22middle%22%20font-size%3D%2211.5%22%20font-weight%3D%22bold%22%20fill%3D%22%230891b2%22%3EImplementation%20Agent%3C%2Ftext%3E%3Ctext%20x%3D%22255%22%20y%3D%22173%22%20text-anchor%3D%22middle%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%3E%E7%A8%8B%E5%BC%8F%E5%AF%A6%E4%BD%9C%E8%88%87%20Debug%3C%2Ftext%3E%3Crect%20x%3D%225%22%20y%3D%22223%22%20width%3D%22160%22%20height%3D%2248%22%20rx%3D%226%22%20fill%3D%22%230891b2%22%20fill-opacity%3D%22.09%22%20stroke%3D%22%230891b2%22%20stroke-opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%2285%22%20y%3D%22242%22%20text-anchor%3D%22middle%22%20font-size%3D%2211.5%22%20font-weight%3D%22bold%22%20fill%3D%22%230891b2%22%3ETesting%20Agent%3C%2Ftext%3E%3Ctext%20x%3D%2285%22%20y%3D%22258%22%20text-anchor%3D%22middle%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%3E%E7%8D%A8%E7%AB%8B%E6%B8%AC%E8%A9%A6%E8%A8%AD%E8%A8%88%3C%2Ftext%3E%3Crect%20x%3D%22175%22%20y%3D%22223%22%20width%3D%22160%22%20height%3D%2248%22%20rx%3D%226%22%20fill%3D%22%23d97706%22%20fill-opacity%3D%22.09%22%20stroke%3D%22%23d97706%22%20stroke-opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%22255%22%20y%3D%22242%22%20text-anchor%3D%22middle%22%20font-size%3D%2211.5%22%20font-weight%3D%22bold%22%20fill%3D%22%23d97706%22%3EReview%20Agent%3C%2Ftext%3E%3Ctext%20x%3D%22255%22%20y%3D%22258%22%20text-anchor%3D%22middle%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%3ECodex%20%2F%20Claude%20%E5%AF%A9%E6%9F%A5%3C%2Ftext%3E%3Crect%20x%3D%225%22%20y%3D%22308%22%20width%3D%22160%22%20height%3D%2248%22%20rx%3D%226%22%20fill%3D%22%2316a34a%22%20fill-opacity%3D%22.09%22%20stroke%3D%22%2316a34a%22%20stroke-opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%2285%22%20y%3D%22327%22%20text-anchor%3D%22middle%22%20font-size%3D%2211.5%22%20font-weight%3D%22bold%22%20fill%3D%22%2316a34a%22%3EVerification%20Agent%3C%2Ftext%3E%3Ctext%20x%3D%2285%22%20y%3D%22343%22%20text-anchor%3D%22middle%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%3E%E5%AE%A2%E8%A7%80%E6%B8%AC%E8%A9%A6%E8%88%87%E5%93%81%E8%B3%AA%E9%A9%97%E8%AD%89%3C%2Ftext%3E%3Crect%20x%3D%22175%22%20y%3D%22308%22%20width%3D%22160%22%20height%3D%2248%22%20rx%3D%226%22%20fill%3D%22%2316a34a%22%20fill-opacity%3D%22.09%22%20stroke%3D%22%2316a34a%22%20stroke-opacity%3D%22.7%22%2F%3E%3Ctext%20x%3D%22255%22%20y%3D%22327%22%20text-anchor%3D%22middle%22%20font-size%3D%2211.5%22%20font-weight%3D%22bold%22%20fill%3D%22%2316a34a%22%3ERelease%20Agent%3C%2Ftext%3E%3Ctext%20x%3D%22255%22%20y%3D%22343%22%20text-anchor%3D%22middle%22%20font-size%3D%2210%22%20fill%3D%22currentColor%22%3E%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86%E8%88%87%E4%BA%A4%E4%BB%98%3C%2Ftext%3E%3C%2Fsvg%3E)
+
+|Agent|模擬公司角色|主要責任|
+|---|---|---|
+|Orchestrator|Tech Lead|任務分配、Agent 協作、流程控制|
+|Planner|Software Architect|需求分析、架構設計、Implementation Plan|
+|Implementer|Software Engineer|Coding、Debug、Optimization|
+|Tester|SDET / QA Engineer|獨立設計與撰寫 Tests|
+|Reviewer|Senior Engineer|Correctness、Architecture、Security Review|
+|Verifier|QA / Build Engineer|執行測試、效能分析、品質驗證|
+|Release Engineer|DevOps Engineer|Build、Release、Deployment、Rollback|
+|Human|Project Owner|技術決策、審查、最終核准|
+
+其中 Implementation、Testing、Review 必須保持責任獨立，避免同一個 Agent 自己寫 Code、自己定義正確答案、自己審查並批准自己的結果。
+
+## **四、最終需要建立的 Repository 架構**
+
+```
+ai-coding-interview-practice/
+│
+├── AGENTS.md
+├── CLAUDE.md
+├── pyproject.toml
+├── requirements-dev.txt
+│
+├── .codex/
+│   ├── config.toml
+│   └── agents/
+│       ├── planner.toml
+│       ├── implementer.toml
+│       ├── tester.toml
+│       ├── reviewer.toml
+│       ├── verifier.toml
+│       └── release-engineer.toml
+│
+├── .claude/
+│   └── agents/
+│       └── independent-reviewer.md
+│
+├── .agents/
+│   └── skills/
+│       ├── development-workflow/
+│       ├── debug-workflow/
+│       ├── testing-workflow/
+│       ├── code-review/
+│       └── release-workflow/
+│
+├── .github/
+│   ├── CODEOWNERS
+│   ├── pull_request_template.md
+│   └── workflows/
+│       ├── task-scheduler-ci.yml
+│       ├── task-scheduler-release.yml
+│       └── ai-review.yml
+│
+├── docs/
+│   └── task_scheduler/
+│       ├── REQUIREMENTS.md
+│       ├── DESIGN.md
+│       ├── IMPLEMENTATION_PLAN.md
+│       ├── TEST_PLAN.md
+│       ├── REVIEW_REPORT.md
+│       └── RELEASE_NOTES.md
+│
+├── scripts/
+│   └── ci/
+│
+└── problems/
+    └── 04_task_scheduler/
+        ├── README.md
+        ├── data/
+        └── src/
+```
+
+這是預計建立的目標架構，並非目前已經完成的 Repository 結構。
+
+## **五、完整 CI/CD Pipeline**
+
+![[Pasted image 20261215113759.png]]
+![[Pasted image 20261215113822.png]]
+由於 Task Scheduler 目前不是雲端服務，因此 CD 先採用 Continuous Delivery，自動建置、驗證及發布軟體，不需要額外部署到 AWS。
+
+## **六、所有相關 AI 工具與技術總結**
+
+|技術分類|工具／技術|主要用途|建議程度|
+|---|---|---|---|
+|AI Coding|Codex CLI|主要程式開發|必須|
+|Multi-Agent|Codex Subagents|多 Agent 分工協作|必須|
+|Agent Orchestration|Codex Main Session|協調 Agents|必須|
+|Cross-model Review|Claude Code|獨立 AI 審查|推薦|
+|Context Engineering|AGENTS.md、CLAUDE.md|共用專案規則|必須|
+|Agent Configuration|TOML、Markdown|個別 Agent Instructions|必須|
+|Agent Skills|SKILL.md|標準工作流程|推薦|
+|Harness Engineering|Permissions、Sandbox、Skills、Logs|Agent 執行與管理框架|必須|
+|Version Control|Git|版本管理|必須|
+|Workspace Isolation|Git Worktree|隔離 Agent 工作目錄|推薦|
+|Project Management|GitHub Issues|需求與任務管理|推薦|
+|Team Collaboration|GitHub PR|團隊協作與審查|必須|
+|Automated Testing|unittest|功能驗證|必須|
+|Test Coverage|Coverage.py|測試覆蓋率|推薦|
+|Static Analysis|Ruff|Code Quality|推薦|
+|Security Analysis|Bandit|安全檢查|推薦|
+|CI/CD|GitHub Actions|自動化測試與交付|必須|
+|Quality Gates|GitHub Rulesets|控制合併品質|推薦|
+|Release Management|GitHub Releases|軟體發布與版本管理|推薦|
+|Cloud AI Review|Codex GitHub Action|自動 AI Code Review|進階|
+|MCP|Model Context Protocol|連接外部工具|選用|
+|RAG|Retrieval-Augmented Generation|大型知識庫檢索|選用|
+|Advanced Orchestration|Python、Codex exec|程式化 Agent 協作|進階|
+|Agent Framework|OpenAI Agents SDK、LangGraph|自建 Agent 系統|進階|
+|Agent Evals|Evaluation、Tracing|評估 Agent 品質及成本|進階|
+
+## **七、建議實際學習與實作順序（Checklist）**
+
+你不需要一次完成所有 38 個步驟，可以分成以下四個 Milestones。
+![[Pasted image 20261215113951.png]]
+![[Pasted image 20261215114024.png]]
+
+
+## **八、最終目標**
+
+這個 Project 最終需要展示的不是單純的 AI Coding，而是以下八項完整的工程能力：
+
+|核心能力|英文名稱|
+|---|---|
+|AI 輔助程式開發|AI-assisted Software Development|
+|多代理分工與協作|Multi-Agent Engineering|
+|Agent 執行環境與規則設計|Agent Harness Engineering|
+|上下文與工作流程設計|Context & Workflow Engineering|
+|獨立測試與多層程式碼審查|Automated Testing & AI Code Review|
+|團隊版本控制與協作|Git-based Software Collaboration|
+|自動化整合與交付|CI/CD & DevSecOps|
+|人工監督與工程品質管理|Human-in-the-loop Engineering|
+
+**建議先完成 Milestone 1～3，就能建立一套相當完整的 Level 4 Agent-first Engineering Workflow。** Milestone 4 則是進一步提高自動化、可靠性與可擴展性的階段，不是初期的必要條件。
+
+未來你可以把這套 Workflow 套用到 Computer Vision、Deep Learning、LLM、AI Agent、Hardware-Software Integration 等更大型的 Project，而不需要每次重新設計整個 AI 協作開發流程。
