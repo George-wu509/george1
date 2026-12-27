@@ -1,10 +1,26 @@
 
-|                                               |     |
-| --------------------------------------------- | --- |
-| [[#### Add multi-agent AI to 2026.10 resume]] |     |
-|                                               |     |
-|                                               |     |
+|                                                                                         |     |
+| --------------------------------------------------------------------------------------- | --- |
+| [[#### Add multi-agent AI to 2026.10 resume]]                                           |     |
+| [[#### 1. OpenAI — Harness engineering: leveraging Codex in an agent-first world]]      |     |
+| [[#### 2. OpenAI — Symphony: An open-source spec for Codex orchestration]]              |     |
+| [[#### 3. Anthropic — Effective harnesses for long-running agents]]                     |     |
+| [[#### 4. GitHub — AI is changing developer work. Here are three skills to strengthen]] |     |
+| [[#### 5. DORA — State of AI-assisted Software Development]]                            |     |
+|                                                                                         |     |
+**1. OpenAI — Harness engineering: leveraging Codex in an agent-first world**工程師的工作逐漸擴展到建立 Agent 可以理解、操作、驗證的工程環境，並設計相應的架構規範與回饋機制
 
+**2. OpenAI — Symphony: An open-source spec for Codex orchestration**
+將工程師手動管理多個 Coding Agent 的過程系統化，包括任務分配、執行環境和自動化驗證
+
+**4. Anthropic — Effective harnesses for long-running agents**
+探討長時間執行的 Coding Agent，以及使用專門的 Testing、Quality Assurance、Code Cleanup Agent 分工的可能性。也指出 Multi-Agent 不一定在所有情況下都優於 Single-Agent
+
+**4. GitHub — AI is changing developer work. Here are three skills to strengthen.**
+強調工程師管理 AI Agents、評估 AI 產生的程式碼，以及保持技術判斷力的重要性
+
+**5. DORA — State of AI-assisted Software Development**
+研究指出 AI 會放大既有工程組織的優勢與弱點。因此有良好的 Testing、Architecture、CI/CD 及品質控制機制，才能更有效地利用 AI
 
 
 #### Add multi-agent AI to 2026.10 resume
@@ -74,34 +90,24 @@
 
 相關的官方技術文章：
 
-**OpenAI — Harness engineering: leveraging Codex in an agent-first world**
-
+**1. OpenAI — Harness engineering: leveraging Codex in an agent-first world**
 工程師的工作逐漸擴展到建立 Agent 可以理解、操作、驗證的工程環境，並設計相應的架構規範與回饋機制。
-
 [閱讀原文](https://openai.com/index/harness-engineering/?utm_source=chatgpt.com) · 2026 年 2 月
 
-**OpenAI — Symphony: An open-source spec for Codex orchestration**
-
+**2. OpenAI — Symphony: An open-source spec for Codex orchestration**
 將工程師手動管理多個 Coding Agent 的過程系統化，包括任務分配、執行環境和自動化驗證。
-
 [閱讀原文](https://openai.com/index/open-source-codex-orchestration-symphony/?utm_source=chatgpt.com)
 
-**Anthropic — Effective harnesses for long-running agents**
-
+**3. Anthropic — Effective harnesses for long-running agents**
 探討長時間執行的 Coding Agent，以及使用專門的 Testing、Quality Assurance、Code Cleanup Agent 分工的可能性。也指出 Multi-Agent 不一定在所有情況下都優於 Single-Agent。
-
 [閱讀原文](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents?utm_source=chatgpt.com)
 
-**GitHub — AI is changing developer work. Here are three skills to strengthen.**
-
+**4. GitHub — AI is changing developer work. Here are three skills to strengthen.**
 強調工程師管理 AI Agents、評估 AI 產生的程式碼，以及保持技術判斷力的重要性。
-
 [閱讀原文](https://github.blog/ai-and-ml/ai-is-rewriting-the-developer-career-ladder-heres-how-to-stand-out/?utm_source=chatgpt.com) · 2026 年 10 月 2 日
 
-**DORA — State of AI-assisted Software Development**
-
+**5. DORA — State of AI-assisted Software Development**
 研究指出 AI 會放大既有工程組織的優勢與弱點。因此有良好的 Testing、Architecture、CI/CD 及品質控制機制，才能更有效地利用 AI。
-
 [閱讀原文](https://dora.dev/research/2025/dora-report/?utm_source=chatgpt.com)
 
 ## **2.2 這些能力已經出現在實際職缺中嗎？**
@@ -123,33 +129,13 @@
 
 ### **Agentic Engineering 對不同職位的重要性**
 
-AI Agent Engineer / Agentic AI Engineer
-
-5/5
-
-Senior / Staff Applied AI Engineer
-
-5/5
-
-Senior / Staff Software Engineer
-
-4.5/5
-
-AI Infrastructure / Developer Productivity
-
-4.5/5
-
-ML Engineer / MLOps Engineer
-
-4/5
-
-Senior Computer Vision Engineer
-
-3.5/5
-
-Computer Vision Research Scientist
-
-2.5/5
+AI Agent Engineer / Agentic AI Engineer 5/5
+Senior / Staff Applied AI Engineer 5/5
+Senior / Staff Software Engineer 4.5/5
+AI Infrastructure / Developer Productivity 4.5/5
+ML Engineer / MLOps Engineer 4/5
+Senior Computer Vision Engineer 3.5/5
+Computer Vision Research Scientist 2.5/5
 
 ## **2.3 你應該強調的不是 AI Coding，而是 Agentic Engineering**
 
@@ -186,46 +172,23 @@ Computer Vision Research Scientist
 
 ## **3.1 五種推薦版本**
 
-**版本 A — 綜合型（最推薦）**
 
-Lead Software Engineer | Computer Vision & Applied AI | AI Systems & Agentic Engineering
+|                                                                                                                                                                                                                                                       |     |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
+| **版本 A — 綜合型（最推薦）**<br>Lead Software Engineer \| Computer Vision & Applied AI \| AI Systems & Agentic Engineering<br><br>兼顧既有 Computer Vision 優勢、完整 AI 系統設計及 Agentic Engineering，適合大部分目標職缺。                                                           |     |
+| **版本 B — Computer Vision / Imaging 職缺**<br>Lead Software Engineer \| Computer Vision & Applied AI \| Vision Foundation Models \| AI Systems Design<br><br>適合 NVIDIA、Apple、Robotics、Autonomous Driving、Imaging、Machine Vision 相關職位。                    |     |
+| **版本 C — Applied AI 職缺**<br>Lead Software Engineer \| Applied AI & Multimodal AI \| Foundation Models \| Agentic Engineering<br><br>適合 Applied AI、Multimodal AI、AI Product Development 相關職位。                                                          |     |
+| **版本 D — Software Engineer / Staff Engineer 職缺**<br>Lead Software Engineer \| AI System Architecture \| Agentic Software Engineering \| CI/CD & MLOps<br><br>強調 Architecture、Engineering Infrastructure、Product Delivery 和 Technical Ownership        |     |
+| **版本 E — Agentic Engineering 職缺**<br>Lead Software Engineer \| Agentic Software Engineering \| Multi-Agent Orchestration \| Applied AI Systems<br><br>適合 Coding Agent Infrastructure、Developer Productivity、Agentic Development 等職位；前提是有實際系統可以證明這些能力。 |     |
 
-兼顧既有 Computer Vision 優勢、完整 AI 系統設計及 Agentic Engineering，適合大部分目標職缺。
-
-**版本 B — Computer Vision / Imaging 職缺**
-
-Lead Software Engineer | Computer Vision & Applied AI | Vision Foundation Models | AI Systems Design
-
-適合 NVIDIA、Apple、Robotics、Autonomous Driving、Imaging、Machine Vision 相關職位。
-
-**版本 C — Applied AI 職缺**
-
-Lead Software Engineer | Applied AI & Multimodal AI | Foundation Models | Agentic Engineering
-
-適合 Applied AI、Multimodal AI、AI Product Development 相關職位。
-
-**版本 D — Software Engineer / Staff Engineer 職缺**
-
-Lead Software Engineer | AI System Architecture | Agentic Software Engineering | CI/CD & MLOps
-
-強調 Architecture、Engineering Infrastructure、Product Delivery 和 Technical Ownership。
-
-**版本 E — Agentic Engineering 職缺**
-
-Lead Software Engineer | Agentic Software Engineering | Multi-Agent Orchestration | Applied AI Systems
-
-適合 Coding Agent Infrastructure、Developer Productivity、Agentic Development 等職位；前提是有實際系統可以證明這些能力。
 
 ## **3.2 建議 Resume 最上方的排版**
 
 # **Tzu-Ching Wu (George), Ph.D.**
 
 Lead Software Engineer | Computer Vision & Applied AI
-
 AI Systems & Agentic Engineering
-
 Ann Arbor, MI | Email | Phone | LinkedIn | GitHub
-
 U.S. Permanent Resident – No Sponsorship Required
 
 **PROFESSIONAL SUMMARY**
@@ -349,13 +312,8 @@ Lead Software Engineer specializing in applied AI, multimodal foundation models,
 我認為真正能夠證明你具有這項能力的，不是 Headline 或 Technical Skills，而是 **Professional Experience 中的具體成果**。
 
 假設你希望將 Implementation、Review、Testing 拆分成三個不同 Agent，並結合 CI/CD，你的設計可以用以下工程架構描述。
+![](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system-body%2C%20ui-sans-serif%2C%20-apple-system%2C%20system-ui%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20Helvetica%2C%20%26quot%3BApple%20Color%20Emoji%26quot%3B%2C%20Arial%2C%20sans-serif%2C%20%26quot%3BSegoe%20UI%20Emoji%26quot%3B%2C%20%26quot%3BSegoe%20UI%20Symbol%26quot%3B%22%20font-weight%3D%22400%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(13%2C%2013%2C%2013\)%22%20viewBox%3D%220%200%20340%20627%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cdefs%3E%3Cmarker%20id%3D%22arr%22%20markerWidth%3D%227%22%20markerHeight%3D%227%22%20refX%3D%226%22%20refY%3D%223.5%22%20orient%3D%22auto%22%3E%3Cpath%20d%3D%22M0%200%20L7%203.5%20L0%207%20Z%22%20fill%3D%22%238793a3%22%2F%3E%3C%2Fmarker%3E%3Cmarker%20id%3D%22ret%22%20markerWidth%3D%227%22%20markerHeight%3D%227%22%20refX%3D%226%22%20refY%3D%223.5%22%20orient%3D%22auto%22%3E%3Cpath%20d%3D%22M0%200%20L7%203.5%20L0%207%20Z%22%20fill%3D%22%23ba833a%22%2F%3E%3C%2Fmarker%3E%3C%2Fdefs%3E%3Crect%20x%3D%2262%22%20y%3D%228%22%20width%3D%22216%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%220.09%22%20stroke%3D%22%2364748b%22%20stroke-opacity%3D%220.8%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%2226%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20font-weight%3D%22600%22%20fill%3D%22currentColor%22%3EHuman%20Engineer%20%2F%20Tech%20Lead%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%2241%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22currentColor%22%20opacity%3D%220.75%22%3ERequirements%20%C2%B7%20Acceptance%20criteria%3C%2Ftext%3E%3Crect%20x%3D%2262%22%20y%3D%2272%22%20width%3D%22216%22%20height%3D%2248%22%20rx%3D%227%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%220.09%22%20stroke%3D%22%2364748b%22%20stroke-opacity%3D%220.8%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%2290%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20font-weight%3D%22600%22%20fill%3D%22currentColor%22%3EAgent%20Orchestrator%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%22105%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22currentColor%22%20opacity%3D%220.75%22%3ETask%20routing%20%C2%B7%20State%20%C2%B7%20Context%3C%2Ftext%3E%3Crect%20x%3D%2262%22%20y%3D%22142%22%20width%3D%22216%22%20height%3D%2255%22%20rx%3D%227%22%20fill%3D%22%233478bc%22%20fill-opacity%3D%220.09%22%20stroke%3D%22%233478bc%22%20stroke-opacity%3D%220.8%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%22160%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20font-weight%3D%22600%22%20fill%3D%22currentColor%22%3EImplementation%20Agent%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%22175%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22currentColor%22%20opacity%3D%220.75%22%3EImplement%20feature%20%C2%B7%20Generate%20patch%3C%2Ftext%3E%3Crect%20x%3D%228%22%20y%3D%22224%22%20width%3D%22156%22%20height%3D%2263%22%20rx%3D%227%22%20fill%3D%22%238661b5%22%20fill-opacity%3D%220.09%22%20stroke%3D%22%238661b5%22%20stroke-opacity%3D%220.8%22%2F%3E%3Ctext%20x%3D%2286%22%20y%3D%22242%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20font-weight%3D%22600%22%20fill%3D%22currentColor%22%3EReview%20Agent%3C%2Ftext%3E%3Ctext%20x%3D%2286%22%20y%3D%22257%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22currentColor%22%20opacity%3D%220.75%22%3ECorrectness%20%C2%B7%20Architecture%3C%2Ftext%3E%3Ctext%20x%3D%2286%22%20y%3D%22271%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22currentColor%22%20opacity%3D%220.75%22%3ESecurity%20%C2%B7%20Maintainability%3C%2Ftext%3E%3Crect%20x%3D%22176%22%20y%3D%22224%22%20width%3D%22156%22%20height%3D%2263%22%20rx%3D%227%22%20fill%3D%22%23218a78%22%20fill-opacity%3D%220.09%22%20stroke%3D%22%23218a78%22%20stroke-opacity%3D%220.8%22%2F%3E%3Ctext%20x%3D%22254%22%20y%3D%22242%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20font-weight%3D%22600%22%20fill%3D%22currentColor%22%3ETesting%20Agent%3C%2Ftext%3E%3Ctext%20x%3D%22254%22%20y%3D%22257%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22currentColor%22%20opacity%3D%220.75%22%3EUnit%20%C2%B7%20Integration%20tests%3C%2Ftext%3E%3Ctext%20x%3D%22254%22%20y%3D%22271%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22currentColor%22%20opacity%3D%220.75%22%3EEdge%20cases%20%C2%B7%20Regression%3C%2Ftext%3E%3Crect%20x%3D%2262%22%20y%3D%22316%22%20width%3D%22216%22%20height%3D%2244%22%20rx%3D%227%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%220.09%22%20stroke%3D%22%2364748b%22%20stroke-opacity%3D%220.8%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%22334%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20font-weight%3D%22600%22%20fill%3D%22currentColor%22%3EReview%20%26amp%3B%20Test%20Feedback%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%22349%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22currentColor%22%20opacity%3D%220.75%22%3EFindings%20%C2%B7%20Reproducible%20evidence%3C%2Ftext%3E%3Crect%20x%3D%2262%22%20y%3D%22387%22%20width%3D%22216%22%20height%3D%2248%22%20rx%3D%227%22%20fill%3D%22%233478bc%22%20fill-opacity%3D%220.09%22%20stroke%3D%22%233478bc%22%20stroke-opacity%3D%220.8%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%22405%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20font-weight%3D%22600%22%20fill%3D%22currentColor%22%3ECI%20Quality%20Gates%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%22420%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22currentColor%22%20opacity%3D%220.75%22%3EBuild%20%C2%B7%20Lint%20%C2%B7%20Test%20%C2%B7%20Security%20checks%3C%2Ftext%3E%3Crect%20x%3D%2262%22%20y%3D%22462%22%20width%3D%22216%22%20height%3D%2243%22%20rx%3D%227%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%220.09%22%20stroke%3D%22%2364748b%22%20stroke-opacity%3D%220.8%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%22480%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20font-weight%3D%22600%22%20fill%3D%22currentColor%22%3EHuman%20Approval%20%2F%20PR%20Merge%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%22495%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22currentColor%22%20opacity%3D%220.75%22%3EFinal%20accountability%3C%2Ftext%3E%3Crect%20x%3D%2262%22%20y%3D%22532%22%20width%3D%22216%22%20height%3D%2242%22%20rx%3D%227%22%20fill%3D%22%23218a78%22%20fill-opacity%3D%220.09%22%20stroke%3D%22%23218a78%22%20stroke-opacity%3D%220.8%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%22550%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20font-weight%3D%22600%22%20fill%3D%22currentColor%22%3ECD%20Pipeline%3C%2Ftext%3E%3Ctext%20x%3D%22170%22%20y%3D%22565%22%20text-anchor%3D%22middle%22%20font-size%3D%229%22%20fill%3D%22currentColor%22%20opacity%3D%220.75%22%3EPackage%20%C2%B7%20Deploy%20%C2%B7%20Rollback%3C%2Ftext%3E%3Crect%20x%3D%2262%22%20y%3D%22595%22%20width%3D%22216%22%20height%3D%2226%22%20rx%3D%227%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%220.09%22%20stroke%3D%22%2364748b%22%20stroke-opacity%3D%220.8%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%22612%22%20text-anchor%3D%22middle%22%20font-size%3D%2211%22%20font-weight%3D%22600%22%20fill%3D%22currentColor%22%3EMonitoring%20%26amp%3B%20Evaluation%3C%2Ftext%3E%3Cpath%20d%3D%22M170%2050%20V72%22%20stroke%3D%22%238793a3%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%20marker-end%3D%22url\(%23arr\)%22%2F%3E%3Cpath%20d%3D%22M170%20120%20V142%22%20stroke%3D%22%238793a3%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%20marker-end%3D%22url\(%23arr\)%22%2F%3E%3Cpath%20d%3D%22M170%20197%20V210%20H86%20V224%22%20stroke%3D%22%238793a3%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%20marker-end%3D%22url\(%23arr\)%22%2F%3E%3Cpath%20d%3D%22M170%20210%20H254%20V224%22%20stroke%3D%22%238793a3%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%20marker-end%3D%22url\(%23arr\)%22%2F%3E%3Cpath%20d%3D%22M86%20287%20V301%20H170%20V316%22%20stroke%3D%22%238793a3%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%20marker-end%3D%22url\(%23arr\)%22%2F%3E%3Cpath%20d%3D%22M254%20287%20V301%20H170%22%20stroke%3D%22%238793a3%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%20marker-end%3D%22url\(%23arr\)%22%2F%3E%3Cpath%20d%3D%22M170%20360%20V387%22%20stroke%3D%22%238793a3%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%20marker-end%3D%22url\(%23arr\)%22%2F%3E%3Cpath%20d%3D%22M170%20435%20V462%22%20stroke%3D%22%238793a3%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%20marker-end%3D%22url\(%23arr\)%22%2F%3E%3Cpath%20d%3D%22M170%20505%20V532%22%20stroke%3D%22%238793a3%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%20marker-end%3D%22url\(%23arr\)%22%2F%3E%3Cpath%20d%3D%22M170%20574%20V595%22%20stroke%3D%22%238793a3%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%20marker-end%3D%22url\(%23arr\)%22%2F%3E%3Cpath%20d%3D%22M278%20338%20H335%20V169%20H278%22%20fill%3D%22none%22%20stroke%3D%22%23ba833a%22%20stroke-dasharray%3D%224%203%22%20stroke-width%3D%221.6%22%20marker-end%3D%22url\(%23ret\)%22%2F%3E%3Ctext%20x%3D%22319%22%20y%3D%22211%22%20font-size%3D%229%22%20fill%3D%22%23ba833a%22%20text-anchor%3D%22end%22%3EFix%20loop%3C%2Ftext%3E%3Cpath%20d%3D%22M62%20411%20H24%20V169%20H62%22%20fill%3D%22none%22%20stroke%3D%22%23ba833a%22%20stroke-width%3D%221.4%22%20stroke-dasharray%3D%224%203%22%20marker-end%3D%22url\(%23ret\)%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%22366%22%20font-size%3D%229%22%20fill%3D%22%23ba833a%22%20transform%3D%22rotate\(-90%2016%20366\)%22%3ECI%20failure%3C%2Ftext%3E%3C%2Fsvg%3E)
 
-### **Multi-Agent Software Engineering Workflow**
-
-建議的完整架構示意，並非已查證的公司實作圖
-Implementation
-Review
-Testing / Release
 
 每個 Agent 應該不只是擁有不同的 System Prompt，還應該具備明確的責任、輸入、輸出、工具與權限。
 
@@ -408,7 +366,6 @@ X、Y 必須替換成你實際測量的結果。
 
 你目前這段經歷有四個 Bullets，分別描述 AI Inspection Platform、GPU Imaging Pipeline、Hardware Automation，以及 AWS Infrastructure。
 
-TzuChingWu_resume(2026.10.16).pdf
 
 我建議保留原本的四項優勢，新增第五項 Agentic Engineering，並對原文做一些精簡。
 
@@ -1018,3 +975,431 @@ LinkedIn：發表 Agentic Engineering 技術文章
 最後，我不建議你為了 Agentic AI 的熱潮而弱化原本的 Computer Vision 與 Production AI 經驗。你的差異化優勢是，你不僅能夠使用 AI Agents 開發軟體，也理解 AI Models、GPU Computing、Hardware Integration、Cloud Infrastructure，以及真正的商業產品需要滿足哪些工程要求。
 
 將這些能力整合起來，比單純定位成 Computer Vision Engineer 或 AI Coding Engineer，更能呈現你具備 Senior / Staff Applied AI Engineer 的潛力。
+
+
+
+#### 1. OpenAI — Harness engineering: leveraging Codex in an agent-first world
+```
+工程師的工作逐漸擴展到建立 Agent 可以理解、操作、驗證的工程環境，並設計相應的架構規範與回饋機制。
+```
+https://openai.com/index/harness-engineering/?utm_source=chatgpt.com
+
+# 駕馭工程：在以代理為先的世界中利用 Codex
+# Harness engineering: leveraging Codex in an agent-first world
+
+
+
+Over the past five months, our team has been running an experiment: building and shipping an internal beta of a software product with **0 lines of manually-written code**.
+在過去的五個月裡，我們的團隊一直在進行一項實驗：建立並發布一個內部測試版的軟體產品，該產品沒有使用**任何手動編寫的程式碼**。
+
+The product has internal daily users and external alpha testers. It ships, deploys, breaks, and gets fixed. What’s different is that every line of code—application logic, tests, CI configuration, documentation, observability, and internal tooling—has been written by Codex. We estimate that we built this in about 1/10th the time it would have taken to write the code by hand.
+該產品擁有內部日常用戶和外部 alpha 測試人員。它會發布、部署、故障並進行修復。不同之處在於，每一行程式碼——應用程式邏輯、測試、CI 配置、文件、可觀測性以及內部工具——都是由 Codex 編寫的。我們估計，建立這款產品所花費的時間大約只有手工編寫相同程式碼所需時間的十分之一
+
+**人類掌舵，智能體執行**
+**Humans steer. Agents execute.**
+
+We intentionally chose this constraint so we would build what was necessary to increase engineering velocity by orders of magnitude. We had weeks to ship what ended up being a million lines of code. To do that, we needed to understand what changes when a software engineering team’s primary job is no longer to write code, but to design environments, specify intent, and build feedback loops that allow Codex agents to do reliable work.
+我們特意選擇了這個限制條件，以便建構必要的元件，從而大幅提升工程速度。我們只有幾週的時間來交付最終達到一百萬行的程式碼。為了實現這一目標，我們需要了解當軟體工程團隊的主要工作不再是編寫程式碼，而是設計環境、明確意圖並建立反饋循環，從而使 Codex 代理能夠可靠地完成工作時，會發生哪些變化
+
+This post is about what we learned by building a brand new product with a team of agents—what broke, what compounded, and how to maximize our one truly scarce resource: human time and attention.
+這篇文章講述了我們與代理商團隊一起打造全新產品所學到的經驗——哪些問題出了差錯，哪些問題愈演愈烈，以及如何最大限度地利用我們唯一真正稀缺的資源：人類的時間和注意力
+
+## We started with an empty git repository
+
+The first commit to an empty repository landed in late August 2025.
+2025 年 8 月下旬，首次向空倉庫提交了代碼
+
+The initial scaffold—repository structure, CI configuration, formatting rules, package manager setup, and application framework—was generated by Codex CLI using GPT‑5, guided by a small set of existing templates. Even the initial AGENTS.md file that directs agents how to work in the repository was itself written by Codex.
+初始框架——包括倉庫結構、CI 配置、格式化規則、套件管理器設定和應用程式框架——由 Codex CLI 使用 GPT-5 生成，並參考了一小部分現有模板。甚至連指導代理如何在倉庫中工作的初始 AGENTS.md 檔案也是由 Codex 編寫的
+
+There was no pre-existing human-written code to anchor the system. From the beginning, the repository was shaped by the agent.
+系統中沒有任何預先存在的、由人編寫的程式碼作為基礎。從一開始，程式碼庫就是由代理程式建構的
+
+Five months later, the repository contains on the order of a million lines of code across application logic, infrastructure, tooling, documentation, and internal developer utilities. Over that period, roughly 1,500 pull requests have been opened and merged with a small team of just three engineers driving Codex. This translates to an average throughput of 3.5 PRs per engineer per day, and surprisingly the throughput has _increased_ as the team has grown to now seven engineers. Importantly, this wasn’t output for output’s sake: the product has been used by hundreds of users internally, including daily internal power users.
+五個月後，程式碼庫已包含近百萬行程式碼，涵蓋應用程式邏輯、基礎設施、工具、文件和內部開發者實用程式。在此期間，僅由三名工程師組成的小團隊營運 Codex，就已提交並合併了約 1500 個拉取請求。這意味著平均每位工程師每天處理 3.5 個拉取請求，而且令人驚訝的是，隨著團隊規模擴大到現在的七名工程師，處理量反而有所_提高_。重要的是，這並非為了產出而產出：該產品已被數百名內部用戶使用，其中包括日常使用的高級內部用戶
+
+Throughout the development process, humans never directly contributed any code. This became a core philosophy for the team: **no manually-written code**.
+在整個開發過程中，人類從未直接編寫過任何程式碼。這成為了團隊的核心理念：**不寫任何人工程式碼**。
+
+## 重新定義工程師的角色
+## Redefining the role of the engineer
+
+The lack of hands-on human coding **introduced a different kind of engineering work, focused on systems, scaffolding, and leverage**.
+由於缺乏實際的人工編碼，**出現了一種不同的工程工作，重點是系統、鷹架和槓桿作用**
+
+Early progress was slower than we expected, not because Codex was incapable, but because the environment was underspecified. The agent lacked the tools, abstractions, and internal structure required to make progress toward high-level goals. The primary job of our engineering team became enabling the agents to do useful work.
+早期進展比我們預期的要慢，並非因為 Codex 能力不足，而是因為環境定義不夠完善。此智能體缺乏實現高層目標所需的工具、抽象概念和內部結構。因此，我們工程團隊的首要任務變成了賦能智能體，使其能夠執行有用的工作
+
+In practice, this meant working depth-first: breaking down larger goals into smaller building blocks (design, code, review, test, etc), prompting the agent to construct those blocks, and using them to unlock more complex tasks. When something failed, the fix was almost never “try harder.” Because the only way to make progress was to get Codex to do the work, human engineers always stepped into the task and asked: “what capability is missing, and how do we make it both legible and enforceable for the agent?”
+在實踐中，這意味著採用深度優先的方式：將更大的目標分解成更小的構建模組（設計、編碼、審查、測試等），引導智能體構建這些模組，並利用它們來解鎖更複雜的任務。當出現問題時，幾乎從不採用「再努力」的解決方法。因為取得進展的唯一途徑是讓 Codex 完成工作，所以人類工程師總是會介入並提出這樣的問題：“缺少什麼能力？我們如何才能讓智能體既能理解又能執行這些能力？
+
+Humans interact with the system almost entirely through prompts: an engineer describes a task, runs the agent, and allows it to open a pull request. To drive a PR to completion, we instruct Codex to review its own changes locally, request additional specific agent reviews both locally and in the cloud, respond to any human or agent given feedback, and iterate in a loop until all agent reviewers are satisfied (effectively this is a [Ralph Wiggum Loop⁠(opens in a new window)](https://ghuntley.com/loop/)). Codex uses our standard development tools directly (gh, local scripts, and repository-embedded skills) to gather context without humans copying and pasting into the CLI.
+人與系統的互動幾乎完全透過提示進行：工程師描述任務，運行代理，並允許其發起拉取請求。為了推動拉取請求的完成，我們指示 Codex 在本地審查自身的更改，請求本地和雲端的其他特定代理進行審查，響應任何人類或代理的反饋，並在循環中迭代，直到所有代理審查者都滿意為止（這實際上就是一個[拉爾夫·維格姆循環）。（在新視窗中開啟）](https://ghuntley.com/loop/)Codex 直接使用我們的標準開發工具（gh、本機腳本和儲存庫嵌入式技能）來收集上下文，而無需人工複製並貼上到 CLI 中
+
+Humans may review pull requests, but aren’t required to. Over time, we’ve pushed almost all review effort towards being handled agent-to-agent.
+人工可以審核拉取請求，但並非必須。隨著時間的推移，我們已將幾乎所有審核工作都轉移到代理之間進行
+
+## 提高應用程式的易讀性
+## Increasing application legibility
+
+As code throughput increased, our bottleneck became human QA capacity. Because the fixed constraint has been human time and attention, we’ve worked to add more capabilities to the agent by making things like the application UI, logs, and app metrics themselves directly legible to Codex.
+隨著程式碼吞吐量的增加，我們的瓶頸變成了人工品質保證能力。由於固定限制因素一直是人力和精力，我們致力於為代理添加更多功能，使應用程式使用者介面、日誌和應用程式指標等內容能夠直接被 Codex 讀取
+
+For example, we made the app bootable per git worktree, so Codex could launch and drive one instance per change. We also wired the Chrome DevTools Protocol into the agent runtime and created skills for working with DOM snapshots, screenshots, and navigation. This enabled Codex to reproduce bugs, validate fixes, and reason about UI behavior directly.
+例如，我們讓應用程式能夠根據 Git 工作樹單獨啟動，以便 Codex 每次變更都可以啟動並執行一個實例。我們還將 Chrome DevTools 協定整合到代理程式運行時中，並創建了用於處理 DOM 快照、螢幕截圖和導航的技能。這使得 Codex 能夠重現錯誤、驗證修復並直接分析 UI 行為
+
+![Diagram titled “Codex drives the app with Chrome DevTools MCP to validate its work.” Codex selects a target, snapshots the state before and after triggering a UI path, observes runtime events via Chrome DevTools, applies fixes, restarts, and loops re-running validation until the app is clean.](https://images.ctfassets.net/kftzwdyauwt9/1Gu58eNlqDEuITmbqJDmq9/1e2e62f7e15fb16d2da0da5407240564/fig_1__codex_drives_the_app_.png?w=3840&q=90&fm=webp)
+
+We did the same for observability tooling. Logs, metrics, and traces are exposed to Codex via a local observability stack that’s ephemeral for any given worktree. Codex works on a fully isolated version of that app—including its logs and metrics, which get torn down once that task is complete. Agents can query logs with LogQL and metrics with PromQL. With this context available, prompts like “ensure service startup completes in under 800ms” or “no span in these four critical user journeys exceeds two seconds” become tractable.
+我們對可觀測性工具也做了同樣的處理。日誌、指標和追蹤資訊透過一個本地可觀測性堆疊暴露給 Codex，該堆疊對於任何給定的工作樹都是臨時的。 Codex 運行在應用程式的完全隔離版本上——包括其日誌和指標，這些日誌和指標會在任務完成後立即被銷毀。代理程式可以使用 LogQL 查詢日誌，使用 PromQL 查詢指標。有了這些上下文訊息，諸如「確保服務啟動在 800 毫秒內完成」或「這四個關鍵用戶旅程中的任何跨度均不超過兩秒」之類的提示就變得易於處理了
+
+![Diagram titled “Giving Codex a full observability stack in local dev.” An app sends logs, metrics, and traces to Vector, which fans out data to an observability stack containing Victoria Logs, Metrics, and Traces, each queried via LogQL, PromQL, or TraceQL APIs. Codex uses these signals to query, correlate, and reason, then implements fixes in the codebase, restarts the app, re-runs workloads, tests UI journeys, and repeats in a feedback loop.](https://images.ctfassets.net/kftzwdyauwt9/4Xr18TZ5G4Bh8zIgsTFIVK/f7ae689ddd8c31664e39d809b0973425/OAI_Harness_engineering_Giving_Codex_a_full_observability_stack_desktop-light__1_.svg?w=3840&q=90)
+
+We regularly see single Codex runs work on a single task for upwards of six hours (often while the humans are sleeping). 
+我們經常看到單一 Codex 程式連續運行一個任務長達六個小時以上（通常是在人類睡覺的時候）
+
+## 我們將儲存庫知識作為記錄系統
+## We made repository knowledge the system of record
+
+Context management is one of the biggest challenges in making agents effective at large and complex tasks. One of the earliest lessons we learned was simple: **give Codex a map, not a 1,000-page instruction manual.**
+情境管理是讓智能體有效率地處理大型複雜任務的最大挑戰之一。我們最早學到的教訓之一很簡單：**給 Codex 一張地圖，而不是一本 1000 頁的使用手冊**
+
+We tried the “one big [`AGENTS.md`⁠(opens in a new window)](https://agents.md/)” approach. It failed in predictable ways:
+我們嘗試了“一個大的[`AGENTS.md`”（在新視窗中開啟）](https://agents.md/)這種方法不出所料地失敗了
+
+- **Context is a scarce resource.** A giant instruction file crowds out the task, the code, and the relevant docs—so the agent either misses key constraints or starts optimizing for the wrong ones. 上下文是一種稀缺資源。龐大的指令檔會擠佔任務、程式碼和相關文件的空間——因此，智能體要嘛會忽略關鍵約束，要嘛會開始針對錯誤的約束進行最佳化
+    
+- **Too much guidance becomes** **_non-guidance_****.** When everything is “important,” nothing is. Agents end up pattern-matching locally instead of navigating intentionally. 過多的指導反而會_適得其反_。當所有事情都「重要」時，實際上什麼都不重要。智能體最終只會進行局部模式匹配，而不是有意識地進行導航
+    
+- **It rots instantly.** A monolithic manual turns into a graveyard of stale rules. Agents can’t tell what’s still true, humans stop maintaining it, and the file quietly becomes an attractive nuisance. 它瞬間腐朽。一本厚重的手冊變成了陳舊規則的墳場。特工們無法分辨哪些規則仍然有效，人們停止維護它，這份文件悄悄變成了一個令人頭痛的累贅
+    
+- **It’s hard to verify.** A single blob doesn’t lend itself to mechanical checks (coverage, freshness, ownership, cross-links), so drift is inevitable. 很難驗證。單一資料區塊不適合進行機械檢查（覆蓋率、新鮮度、所有權、交叉連結），因此漂移是不可避免的
+
+So instead of treating `AGENTS.md` as the encyclopedia, we treat it as **the table of contents**. 
+所以，我們不把它當作百科全書，而是當作**目錄**。`AGENTS.md`
+
+The repository’s knowledge base lives in a structured `docs/` directory treated as the system of record. A short `AGENTS.md` (roughly 100 lines) is injected into context and serves primarily as a map, with pointers to deeper sources of truth elsewhere.
+該儲存庫的知識庫儲存在一個結構化的目錄中，該目錄被視為記錄系統。一個簡短的文檔（大約 100 行）被插入到上下文中，主要用作映射，並提供指向其他更深層權威來源的連結。`docs/``AGENTS.md`
+
+#### Plain text
+
+`   1 AGENTS.md 2 ARCHITECTURE.md 3 docs/ 4 ├── design-docs/ 5 │   ├── index.md 6 │   ├── core-beliefs.md 7 │   └── ... 8 ├── exec-plans/ 9 │   ├── active/ 10 │   ├── completed/ 11 │   └── tech-debt-tracker.md 12 ├── generated/ 13 │   └── db-schema.md 14 ├── product-specs/ 15 │   ├── index.md 16 │   ├── new-user-onboarding.md 17 │   └── ... 18 ├── references/ 19 │   ├── design-system-reference-llms.txt 20 │   ├── nixpacks-llms.txt 21 │   ├── uv-llms.txt 22 │   └── ... 23 ├── DESIGN.md 24 ├── FRONTEND.md 25 ├── PLANS.md 26 ├── PRODUCT_SENSE.md 27 ├── QUALITY_SCORE.md 28 ├── RELIABILITY.md 29 └── SECURITY.md    `
+
+In-repository knowledge store layout.
+
+Design documentation is catalogued and indexed, including verification status and a set of core beliefs that define agent-first operating principles. [Architecture documentation⁠(opens in a new window)](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html) provides a top-level map of domains and package layering. A quality document grades each product domain and architectural layer, tracking gaps over time.
+
+Plans are treated as first-class artifacts. Ephemeral lightweight plans are used for small changes, while complex work is captured in [execution plans⁠(opens in a new window)](https://cookbook.openai.com/articles/codex_exec_plans) with progress and decision logs that are checked into the repository. Active plans, completed plans, and known technical debt are all versioned and co-located, allowing agents to operate without relying on external context.
+
+This enables **progressive disclosure**: agents start with a small, stable entry point and are taught where to look next, rather than being overwhelmed up front.
+
+We enforce this mechanically. Dedicated linters and CI jobs validate that the knowledge base is up to date, cross-linked, and structured correctly. A recurring “doc-gardening” agent scans for stale or obsolete documentation that does not reflect the real code behavior and opens fix-up pull requests.
+
+## Agent legibility is the goal
+
+As the codebase evolved, Codex’s framework for design decisions needed to evolve, too.
+
+Because the repository is entirely agent-generated, it’s optimized first for _Codex’s_ _legibility_. In the same way teams aim to improve navigability of their code for new engineering hires, our human engineers’ goal was making it possible for an agent to reason about the full business domain **directly from the repository itself.**
+
+From the agent’s point of view, anything it can’t access in-context while running effectively doesn’t exist. Knowledge that lives in Google Docs, chat threads, or people’s heads are not accessible to the system. Repository-local, versioned artifacts (e.g., code, markdown, schemas, executable plans) are all it can see.
+
+![Diagram titled “The limits of agent knowledge: What Codex can’t see doesn’t exist.” Codex’s knowledge is shown as a bounded bubble. Below it are examples of unseen knowledge—Google Docs, Slack messages, and tacit human knowledge. Arrows indicate that to make this information visible to Codex, it must be encoded into the codebase as markdown.](https://images.ctfassets.net/kftzwdyauwt9/7uWHsJIC6o3uQPsnQ2Avz9/8be3e321892054bd215afb2b250a176a/OAI_Harness_engineering_The_limits_of_agent_knowledge_desktop-light.png?w=3840&q=90&fm=webp)
+
+We learned that we needed to push more and more context into the repo over time. That Slack discussion that aligned the team on an architectural pattern? If it isn’t discoverable to the agent, it’s illegible in the same way it would be unknown to a new hire joining three months later.
+
+Giving Codex more context means organizing and exposing the right information so the agent can reason over it, rather than overwhelming it with ad-hoc instructions. In the same way you would onboard a new teammate on product principles, engineering norms, and team culture (emoji preferences included), giving the agent this information leads to better-aligned output.
+
+This framing clarified many tradeoffs. We favored dependencies and abstractions that could be fully internalized and reasoned about in-repo. Technologies often described as “boring” tend to be easier for agents to model due to composability, api stability, and representation in the training set. In some cases, it was cheaper to have the agent reimplement subsets of functionality than to work around opaque upstream behavior from public libraries. For example, rather than pulling in a generic `p-limit`-style package, we implemented our own map-with-concurrency helper: it’s tightly integrated with our OpenTelemetry instrumentation, has 100% test coverage, and behaves exactly the way our runtime expects.
+
+Pulling more of the system into a form the agent can inspect, validate, and modify directly increases leverage—not just for Codex, but for other agents (e.g. [Aardvark](https://openai.com/index/introducing-aardvark/)) that are working on the codebase as well.
+
+## Enforcing architecture and taste
+
+Documentation alone doesn’t keep a fully agent-generated codebase coherent. **By enforcing invariants, not micromanaging implementations, we let agents ship fast without undermining the foundation.** For example, we require Codex to [parse data shapes at the boundary⁠(opens in a new window)](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/), but are not prescriptive on how that happens (the model seems to like Zod, but we didn’t specify that specific library).
+
+Agents are most effective in environments with [strict boundaries and predictable structure⁠(opens in a new window)](https://bits.logic.inc/p/ai-is-forcing-us-to-write-good-code), so we built the application around a rigid architectural model. Each business domain is divided into a fixed set of layers, with strictly validated dependency directions and a limited set of permissible edges. These constraints are enforced mechanically via custom linters (Codex-generated, of course!) and structural tests.
+
+The diagram below shows the rule: within each business domain (e.g. App Settings), code can only depend “forward” through a fixed set of layers (Types → Config → Repo → Service → Runtime → UI). Cross-cutting concerns (auth, connectors, telemetry, feature flags) enter through a single explicit interface: Providers. Anything else is disallowed and enforced mechanically.
+
+![Diagram titled “Layered domain architecture with explicit cross-cutting boundaries.” Inside the business logic domain are modules: Types → Config → Repo, and Providers → Service → Runtime → UI, with App Wiring + UI at the bottom. A Utils module sits outside the boundary and feeds into Providers.](https://images.ctfassets.net/kftzwdyauwt9/4Rlip1H3T9apPlSmWs7Wr8/7708c176bfbe11951e06ad8e2b83bf01/OAI_Harness_engineering_Layered_domain_architecture_with_explicit_cross-cutting_boundries_desktop-light.png?w=3840&q=90&fm=webp)
+
+This is the kind of architecture you usually postpone until you have hundreds of engineers. With coding agents, it’s an early prerequisite: the constraints are what allows speed without decay or architectural drift.
+
+In practice, we enforce these rules with custom linters and structural tests, plus a small set of “taste invariants.” For example, we statically enforce structured logging, naming conventions for schemas and types, file size limits, and platform-specific reliability requirements with custom lints. Because the lints are custom, we write the error messages to inject remediation instructions into agent context.
+
+In a human-first workflow, these rules might feel pedantic or constraining. With agents, they become multipliers: once encoded, they apply everywhere at once.
+
+At the same time, we’re explicit about where constraints matter and where they do not. This resembles leading a large engineering platform organization: enforce boundaries centrally, allow autonomy locally. You care deeply about boundaries, correctness, and reproducibility. Within those boundaries, you allow teams—or agents—significant freedom in how solutions are expressed.
+
+The resulting code does not always match human stylistic preferences, and that’s okay. As long as the output is correct, maintainable, and legible to future agent runs, it meets the bar.
+
+Human taste is fed back into the system continuously. Review comments, refactoring pull requests, and user-facing bugs are captured as documentation updates or encoded directly into tooling. When documentation falls short, we promote the rule into code
+
+## Throughput changes the merge philosophy
+
+As Codex’s throughput increased, many conventional engineering norms became counterproductive.
+
+The repository operates with minimal blocking merge gates. Pull requests are short-lived. Test flakes are often addressed with follow-up runs rather than blocking progress indefinitely. In a system where agent throughput far exceeds human attention, corrections are cheap, and waiting is expensive.
+
+This would be irresponsible in a low-throughput environment. Here, it’s often the right tradeoff.
+
+## What “agent-generated” actually means
+
+When we say the codebase is generated by Codex agents, we mean everything in the codebase.
+
+Agents produce:
+
+- Product code and tests
+    
+- CI configuration and release tooling
+    
+- Internal developer tools
+    
+- Documentation and design history
+    
+- Evaluation harnesses
+    
+- Review comments and responses
+    
+- Scripts that manage the repository itself
+    
+- Production dashboard definition files
+
+Humans always remain in the loop, but work at a different layer of abstraction than we used to. We prioritize work, translate user feedback into acceptance criteria, and validate outcomes. When the agent struggles, we treat it as a signal: identify what is missing—tools, guardrails, documentation—and feed it back into the repository, always by having Codex itself write the fix.
+
+Agents use our standard development tools directly. They pull review feedback, respond inline, push updates, and often squash and merge their own pull requests.
+
+## Increasing levels of autonomy
+
+As more of the development loop was encoded directly into the system—testing, validation, review, feedback handling, and recovery—the repository recently crossed a meaningful threshold where Codex can end-to-end drive a new feature.
+
+Given a single prompt, the agent can now:
+
+- Validate the current state of the codebase
+    
+- Reproduce a reported bug
+    
+- Record a video demonstrating the failure
+    
+- Implement a fix
+    
+- Validate the fix by driving the application
+    
+- Record a second video demonstrating the resolution
+    
+- Open a pull request
+    
+- Respond to agent and human feedback
+    
+- Detect and remediate build failures
+    
+- Escalate to a human only when judgment is required
+    
+- Merge the change
+
+This behavior depends heavily on the specific structure and tooling of this repository and should not be assumed to generalize without similar investment—at least, not yet.
+
+## Entropy and garbage collection
+
+**Full agent autonomy also introduces novel problems.** Codex replicates patterns that already exist in the repository—even uneven or suboptimal ones. Over time, this inevitably leads to drift.
+
+Initially, humans addressed this manually. Our team used to spend every Friday (20% of the week) cleaning up “AI slop.” Unsurprisingly, that didn’t scale.
+
+Instead, we started encoding what we call “golden principles” directly into the repository and built a recurring cleanup process. These principles are opinionated, mechanical rules that keep the codebase legible and consistent for future agent runs. For example: (1) we prefer shared utility packages over hand-rolled helpers to keep invariants centralized, and (2) we don’t probe data “YOLO-style”—we validate boundaries or rely on typed SDKs so the agent can’t accidentally build on guessed shapes. On a regular cadence, we have a set of background Codex tasks that scan for deviations, update quality grades, and open targeted refactoring pull requests. Most of these can be reviewed in under a minute and automerged.
+
+This functions like garbage collection. Technical debt is like a high-interest loan: it’s almost always better to pay it down continuously in small increments than to let it compound and tackle it in painful bursts. Human taste is captured once, then enforced continuously on every line of code. This also lets us catch and resolve bad patterns on a daily basis, rather than letting them spread in the code base for days or weeks.
+
+## What we’re still learning
+
+This strategy has so far worked well up through internal launch and adoption at OpenAI. Building a real product for real users helped anchor our investments in reality and guide us towards long-term maintainability.
+
+What we don’t yet know is how architectural coherence evolves over years in a fully agent-generated system. We’re still learning where human judgment adds the most leverage and how to encode that judgment so it compounds. We also don’t know how this system will evolve as models continue to become more capable over time.
+
+What’s become clear: building software still demands discipline, but the discipline shows up more in the scaffolding rather than the code. The tooling, abstractions, and feedback loops that keep the codebase coherent are increasingly important.
+
+**Our most difficult challenges now center on designing environments, feedback loops, and control systems** that help agents accomplish our goal: build and maintain complex, reliable software at scale.
+
+As agents like Codex take on larger portions of the software lifecycle, these questions will matter even more. We hope that sharing some early lessons helps you reason about where to invest your effort so [you can just build things](https://openai.com/codex/).
+
+#### 2. OpenAI — Symphony: An open-source spec for Codex orchestration
+```
+將工程師手動管理多個 Coding Agent 的過程系統化，包括任務分配、執行環境和自動化驗證。
+```
+https://openai.com/index/open-source-codex-orchestration-symphony/?utm_source=chatgpt.com
+
+
+
+
+#### 3. Anthropic — Effective harnesses for long-running agents
+```
+探討長時間執行的 Coding Agent，以及使用專門的 Testing、Quality Assurance、Code Cleanup Agent 分工的可能性。也指出 Multi-Agent 不一定在所有情況下都優於 Single-Agent。
+```
+https://www.anthropic.com/research/effective-harnesses-for-long-running-agents?utm_source=chatgpt.com
+
+As AI agents become more capable, developers are increasingly asking them to take on complex tasks requiring work that spans hours, or even days. However, getting agents to make consistent progress across multiple context windows remains an open problem.
+隨著人工智慧代理能力的不斷提升，開發者們越來越多地要求它們承擔複雜的任務，這些任務可能需要數小時甚至數天才能完成。然而，如何讓代理在多個上下文視窗中持續取得進展仍然是一個尚未解決的問題。
+
+The core challenge of long-running agents is that they must work in discrete sessions, and each new session begins with no memory of what came before. Imagine a software project staffed by engineers working in shifts, where each new engineer arrives with no memory of what happened on the previous shift. Because context windows are limited, and because most complex projects cannot be completed within a single window, agents need a way to bridge the gap between coding sessions.
+長時間運行的智能體面臨的核心挑戰在於，它們必須在離散的會話中工作，每個新會話開始時都對先前的工作一無所知。想像一下，一個軟體專案由工程師輪班工作，每個新工程師都對上一班的工作內容毫無記憶。由於上下文視窗有限，而且大多數複雜項目無法在單一視窗內完成，智能體需要一種方法來彌合編碼會話之間的空白。
+
+We developed a two-fold solution to enable the [Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview) to work effectively across many context windows: an **initializer agent** that sets up the environment on the first run, and a **coding agent** that is tasked with making incremental progress in every session, while leaving clear artifacts for the next session. You can find code examples in the accompanying [quickstart.](https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding)
+我們開發了一套雙重解決方案，使[Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview)能夠在多個上下文視窗中高效運行：一個**初始化代理**，用於在首次運行時設置環境；以及一個**編碼代理**，負責在每個會話中逐步推進，同時為下一個會話留下清晰的痕跡。您可以在隨附的[快速入門指南中找到程式碼範例。](https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding)
+
+## 長期代理問題
+## The long-running agent problem
+
+The Claude Agent SDK is a powerful, general-purpose agent harness adept at coding, as well as other tasks that require the model to use tools to gather context, plan, and execute. It has context management capabilities such as compaction, which enables an agent to work on a task without exhausting the context window. Theoretically, given this setup, it should be possible for an agent to continue to do useful work for an arbitrarily long time.
+Claude Agent SDK 是一款功能強大的通用代理框架，它不僅擅長編碼，還能勝任其他需要模型使用工具來收集上下文、規劃和執行任務的工作。它具備上下文管理功能，例如上下文壓縮，使代理程式能夠在不耗盡上下文視窗的情況下完成任務。理論上，在這種配置下，代理應該能夠持續執行任意長時間的有效工作。
+
+However, compaction isn’t sufficient. Out of the box, even a frontier coding model like Opus 4.5 running on the Claude Agent SDK in a loop across multiple context windows will fall short of building a production-quality web app if it’s only given a high-level prompt, such as “build a clone of [claude.ai](http://claude.ai/redirect/website.v1.44346def-e47e-4a05-8537-0c9a883a6b20).”
+[然而，壓縮是不夠的。即使是像 Opus 4.5 這樣前沿的編碼模型，如果僅僅給出諸如“構建claude.ai](http://claude.ai/redirect/website.v1.44346def-e47e-4a05-8537-0c9a883a6b20)的克隆”之類的高級提示，在多個上下文視窗中循環運行於 Claude Agent SDK 上，也無法構建出生產級的 Web 應用程式。
+
+Claude’s failures manifested in two patterns. First, the agent tended to try to do too much at once—essentially to attempt to one-shot the app. Often, this led to the model running out of context in the middle of its implementation, leaving the next session to start with a feature half-implemented and undocumented. The agent would then have to guess at what had happened, and spend substantial time trying to get the basic app working again. This happens even with compaction, which doesn’t always pass perfectly clear instructions to the next agent.
+克勞德的失敗主要體現在兩個方面。首先，代理傾向於一次執行過多操作——本質上是試圖一次完成整個應用程式。這通常會導致模型在執行過程中失去上下文，使得下一個會話開始時，某個功能只實現了一半，而且沒有文件說明。代理隨後不得不猜測發生了什麼，並花費大量時間試圖讓應用程式的基本功能重新運行。即使使用了壓縮機制，這種情況仍然會發生，因為壓縮機制並非總是能將清晰明確的指令傳遞給下一個代理。
+
+A second failure mode would often occur later in a project. After some features had already been built, a later agent instance would look around, see that progress had been made, and declare the job done.
+第二種故障模式通常會在專案後期出現。在某些功能已經建置完成後，後續的代理實例會檢查專案進展，發現已經取得了一些進展，然後宣布任務完成。
+
+This decomposes the problem into two parts. First, we need to set up an initial environment that lays the foundation for _all_ the features that a given prompt requires, which sets up the agent to work step-by-step and feature-by-feature. Second, we should prompt each agent to make incremental progress towards its goal while also leaving the environment in a clean state at the end of a session. By “clean state” we mean the kind of code that would be appropriate for merging to a main branch: there are no major bugs, the code is orderly and well-documented, and in general, a developer could easily begin work on a new feature without first having to clean up an unrelated mess.
+這會將問題分解為兩個部分。首先，我們需要建構一個初始環境，為給定提示所需的_所有_功能奠定基礎，使代理人能夠逐步、逐一功能地完成任務。其次，我們應該引導每個代理逐步實現其目標，同時在會話結束時將環境清理乾淨。所謂「清理乾淨」的狀態，是指程式碼適合合併到主分支：沒有重大錯誤，程式碼結構清晰、文檔齊全，通常情況下，開發人員可以輕鬆地開始開發新功能，而無需先清理無關的混亂程式碼。
+
+When experimenting internally, we addressed these problems using a two-part solution:
+在內部試驗中，我們採用兩步驟解決方案來解決這些問題：
+
+1. Initializer agent: The very first agent session uses a specialized prompt that asks the model to set up the initial environment: an `init.sh` script, a claude-progress.txt file that keeps a log of what agents have done, and an initial git commit that shows what files were added. 初始化代理：第一個代理會話使用一個特殊的提示，要求模型設定初始環境：一個`init.sh`腳本、一個記錄代理所做工作的 claude-progress.txt 文件，以及一個顯示已新增文件的初始 git 提交。
+2. Coding agent: Every subsequent session asks the model to make incremental progress, then leave structured updates.[1](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents?utm_source=chatgpt.com#footnote-1) 編碼代理：後續每個會話都要求模型取得增量進展，然後留下結構化的更新資訊[。 1](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents?utm_source=chatgpt.com#footnote-1)
+
+The key insight here was finding a way for agents to quickly understand the state of work when starting with a fresh context window, which is accomplished with the claude-progress.txt file alongside the git history. Inspiration for these practices came from knowing what effective software engineers do every day.
+關鍵在於找到一種方法，讓代理程式在開啟一個全新的上下文視窗時能夠快速了解工作狀態，這可以透過 claude-progress.txt 檔案以及 Git 歷史記錄來實現。這些實踐的靈感來自於了解高效軟體工程師的日常工作。
+
+## 環境管理
+## Environment management
+
+In the updated [Claude 4 prompting guide](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#multi-context-window-workflows), we shared some best practices for multi-context window workflows, including a harness structure that uses “a different prompt for the very first context window.” This “different prompt” requests that the initializer agent set up the environment with all the necessary context that future coding agents will need to work effectively. Here, we provide a deeper dive on some of the key components of such an environment.
+在更新後的[Claude 4 提示指南](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#multi-context-window-workflows)中，我們分享了一些多上下文視窗工作流程的最佳實踐，其中包括一種框架結構，該結構使用「針對第一個上下文視窗的不同提示」。這種「不同提示」要求初始化代理設定環境，使其包含後續編碼代理有效工作所需的所有必要上下文。本文將深入探討此類環境的一些關鍵組件。
+
+### 功能列表
+### Feature list
+
+To address the problem of the agent one-shotting an app or prematurely considering the project complete, we prompted the initializer agent to write a comprehensive file of feature requirements expanding on the user’s initial prompt. In the [claude.ai](http://claude.ai/redirect/website.v1.44346def-e47e-4a05-8537-0c9a883a6b20) clone example, this meant over 200 features, such as “a user can open a new chat, type in a query, press enter, and see an AI response.” These features were all initially marked as “failing” so that later coding agents would have a clear outline of what full functionality looked like.
+為了解決代理程式一次完成應用程式或過早認為專案已完成的問題，我們要求初始化代理程式編寫一份全面的功能需求文件，以擴展使用者的初始提示。在[claude.ai](http://claude.ai/redirect/website.v1.44346def-e47e-4a05-8537-0c9a883a6b20)克隆範例中，這意味著超過 200 項功能，例如「用戶可以打開一個新的聊天窗口，輸入查詢內容，按下回車鍵，然後查看 AI 回复」。這些功能最初都被標記為“未完成”，以便後續的編碼代理程式能夠清楚地了解完整功能應有的樣子。
+
+複製
+
+```plaintext
+{
+    "category": "functional",
+    "description": "New chat button creates a fresh conversation",
+    "steps": [
+      "Navigate to main interface",
+      "Click the 'New Chat' button",
+      "Verify a new conversation is created",
+      "Check that chat area shows welcome state",
+      "Verify conversation appears in sidebar"
+    ],
+    "passes": false
+  }
+```
+
+We prompt coding agents to edit this file only by changing the status of a passes field, and we use strongly-worded instructions like “It is unacceptable to remove or edit tests because this could lead to missing or buggy functionality.” After some experimentation, we landed on using JSON for this, as the model is less likely to inappropriately change or overwrite JSON files compared to Markdown files.
+我們僅透過更改 pass 欄位的狀態來引導編碼代理編輯此文件，並使用措辭強烈的指令，例如「刪除或編輯測試是不可接受的，因為這可能會導致功能缺失或出現錯誤」。經過一些實驗，我們最終決定使用 JSON 格式，因為與 Markdown 檔案相比，模型不太可能錯誤地更改或覆寫 JSON 檔案。
+
+### 漸進式進步
+### Incremental progress
+
+Given this initial environment scaffolding, the next iteration of the coding agent was then asked to work on only one feature at a time. This incremental approach turned out to be critical to addressing the agent’s tendency to do too much at once.
+在搭建初始環境框架後，下一輪編碼代理程式被要求每次只處理一個功能。這種增量式方法對於解決代理一次性處理過多任務的傾向至關重要。
+
+Once working incrementally, it’s still essential that the model leaves the environment in a clean state after making a code change. In our experiments, we found that the best way to elicit this behavior was to ask the model to commit its progress to git with descriptive commit messages and to write summaries of its progress in a progress file. This allowed the model to use git to revert bad code changes and recover working states of the code base.
+即使採用增量式開發，模型在每次程式碼變更後保持環境的清潔狀態仍然至關重要。在我們的實驗中，我們發現實現這一目標的最佳方法是要求模型將其開發進度提交到 Git，並附帶描述性的提交信息，同時將進度摘要寫入進度文件。這樣，模型就可以使用 Git 回滾錯誤的程式碼更改，並恢復程式碼庫的正常狀態。
+
+These approaches also increased efficiency, as they eliminated the need for an agent to have to guess at what had happened and spend its time trying to get the basic app working again.
+這些方法也提高了效率，因為它們消除了代理需要猜測發生了什麼事，並花費時間試圖讓基本應用程式重新運行的需要。
+
+### 測試
+### Testing
+
+One final major failure mode that we observed was Claude’s tendency to mark a feature as complete without proper testing. Absent explicit prompting, Claude tended to make code changes, and even do testing with unit tests or `curl` commands against a development server, but would fail recognize that the feature didn’t work end-to-end.
+我們觀察到的最後一個主要故障模式是克勞德傾向於在沒有充分測試的情況下將某個功能標記為完成。在沒有明確提示的情況下，克勞德往往會修改程式碼，甚至使用單元測試或`curl`針對開發伺服器的命令進行測試，但他無法意識到該功能並未全面正常運作。
+
+In the case of building a web app, Claude mostly did well at verifying features end-to-end once explicitly prompted to use browser automation tools and do all testing as a human user would.
+在建立 Web 應用程式的過程中，一旦明確要求 Claude 使用瀏覽器自動化工具並像人類使用者一樣進行所有測試，Claude 在端到端驗證功能方面大多表現良好。
+
+![Claude 透過 Puppeteer MCP 伺服器測試 claude.ai 複製程式時截取的螢幕截圖。](https://assets.claude.com/f94c2257964fb2d623f1e81f874977ebfc0986bc.gif)
+
+Providing Claude with these kinds of testing tools dramatically improved performance, as the agent was able to identify and fix bugs that weren’t obvious from the code alone.
+Claude 透過 Puppeteer MCP 伺服器測試 claude.ai 複製程式時截取的螢幕截圖。
+
+Some issues remain, like limitations to Claude’s vision and to browser automation tools making it difficult to identify every kind of bug. For example, Claude can’t see browser-native alert modals through the Puppeteer MCP, and features relying on these modals tended to be buggier as a result.
+為 Claude 提供這類測試工具顯著提高了效能，因為該代理程式能夠識別並修復僅從程式碼中無法明顯看出的錯誤。
+
+仍然存在一些問題，例如 Claude 的視野和瀏覽器自動化工具的局限性，導致難以識別所有類型的錯誤。例如，Claude 無法透過 Puppeteer MCP 查看瀏覽器原生彈出框，因此依賴這些彈出框的功能往往更容易出現錯誤。
+
+## 迅速進入狀態
+## Getting up to speed
+
+With all of the above in place, every coding agent is prompted to run through a series of steps to get its bearings, some quite basic but still helpful:
+完成以上所有步驟後，每個編碼代理都會被提示執行一系列步驟來熟悉操作，其中一些步驟雖然很基礎，但仍然很有幫助：
+
+1. _Run `pwd` to see the directory you’re working in. You’ll only be able to edit files in this directory._  _執行`pwd`命令查看目前工作目錄。您只能編輯此目錄中的檔案。_
+2. _Read the git logs and progress files to get up to speed on what was recently worked on._  _閱讀 git 日誌和進度文件，以了解最近的工作進度。_
+3. _Read the features list file and choose the highest-priority feature that’s not yet done to work on._   _閱讀功能清單文件，選擇尚未完成的最高優先功能進行開發。_
+
+This approach saves Claude some tokens in every session since it doesn’t have to figure out how to test the code. It also helps to ask the initializer agent to write an init.sh script that can run the development server, and then run through a basic end-to-end test before implementing a new feature.
+這種方法可以節省 Claude 在每個會話中的一些令牌，因為它無需自行計算如何測試程式碼。此外，還可以讓初始化代理程式編寫一個 init.sh 腳本來執行開發伺服器，然後在實作新功能之前執行一個基本的端對端測試。
+
+In the case of the claude.ai clone, this meant that the agent always started the local development server and used the Puppeteer MCP to start a new chat, send a message, and receive a response. This ensured that Claude could quickly identify if the app had been left in a broken state, and immediately fix any existing bugs. If the agent had instead started implementing a new feature, it would likely make the problem worse.
+以 claude.ai 克隆版為例，這表示代理程式始終啟動本機開發伺服器，並使用 Puppeteer MCP 發起新的聊天、傳送訊息並接收回覆。這確保了 Claude 能夠快速識別應用程式是否處於故障狀態，並立即修復任何現有錯誤。如果代理程式轉而開始實現新功能，則很可能會使問題更加嚴重。
+
+Given all this, a typical session starts off with the following assistant messages:
+鑑於以上情況，典型的會話開始時會顯示以下助手訊息：
+
+```plaintext
+[Assistant] I'll start by getting my bearings and understanding the current state of the project.
+[Tool Use] <bash - pwd>
+[Tool Use] <read - claude-progress.txt>
+[Tool Use] <read - feature_list.json>
+[Assistant] Let me check the git log to see recent work.
+[Tool Use] <bash - git log --oneline -20>
+[Assistant] Now let me check if there's an init.sh script to restart the servers.
+<Starts the development server>
+[Assistant] Excellent! Now let me navigate to the application and verify that some fundamental features are still working.
+<Tests basic functionality>
+[Assistant] Based on my verification testing, I can see that the fundamental functionality is working well. The core chat features, theme switching, conversation loading, and error handling are all functioning correctly. Now let me review the tests.json file more comprehensively to understand what needs to be implemented next.
+<Starts work on a new feature>
+```
+
+## 代理故障模式及解決方案
+## Agent failure modes and solutions
+
+![[Pasted image 20261227132625.png]]
+![[Pasted image 20261227132654.png]]
+
+## 未來工作
+## Future work
+
+This research demonstrates one possible set of solutions in a long-running agent harness to enable the model to make incremental progress across many context windows. However, there remain open questions.
+這項研究展示了一種可能的解決方案，該方案適用於長時間運行的智慧體框架，能夠使模型在多個上下文視窗中逐步取得進展。然而，仍有一些問題尚未解決。
+
+Most notably, it’s still unclear whether a single, general-purpose coding agent performs best across contexts, or if better performance can be achieved through a multi-agent architecture. It seems reasonable that specialized agents like a testing agent, a quality assurance agent, or a code cleanup agent, could do an even better job at sub-tasks across the software development lifecycle.
+最值得注意的是，目前尚不清楚單一的通用編碼代理是否在所有場景下都能發揮最佳效能，或者多代理架構是否能帶來更佳的效能。像測試代理、品質保證代理或程式碼清理代理這樣的專用代理，在軟體開發生命週期的各個子任務中表現更出色，這似乎是合理的。
+
+Additionally, this demo is optimized for full-stack web app development. A future direction is to generalize these findings to other fields. It’s likely that some or all of these lessons can be applied to the types of long-running agentic tasks required in, for example, scientific research or financial modeling.
+此外，此演示針對全端 Web 應用開發進行了最佳化。未來的研究方向是將這些發現推廣到其他領域。這些經驗教訓中的部分或全部很可能適用於科學研究或金融建模等需要長時間運行的智能體任務。
+
+
+
+
+#### 4. GitHub — AI is changing developer work. Here are three skills to strengthen
+```
+強調工程師管理 AI Agents、評估 AI 產生的程式碼，以及保持技術判斷力的重要性
+```
+https://blog.github.com/ai-and-ml/ai-is-rewriting-the-developer-career-ladder-heres-how-to-stand-out/?utm_source=chatgpt.com
+
+
+
+#### 5. DORA — State of AI-assisted Software Development
+```
+研究指出 AI 會放大既有工程組織的優勢與弱點。因此有良好的 Testing、Architecture、CI/CD 及品質控制機制，才能更有效地利用 AI
+```
+https://dora.dev/research/2025/dora-report/?utm_source=chatgpt.com
