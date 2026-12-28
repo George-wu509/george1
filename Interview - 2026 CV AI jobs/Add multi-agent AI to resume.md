@@ -1058,6 +1058,7 @@ We did the same for observability tooling. Logs, metrics, and traces are exposed
 We regularly see single Codex runs work on a single task for upwards of six hours (often while the humans are sleeping). 
 我們經常看到單一 Codex 程式連續運行一個任務長達六個小時以上（通常是在人類睡覺的時候）
 
+
 ## 我們將儲存庫知識作為記錄系統
 ## We made repository knowledge the system of record
 
@@ -1082,144 +1083,233 @@ The repository’s knowledge base lives in a structured `docs/` directory treate
 該儲存庫的知識庫儲存在一個結構化的目錄中，該目錄被視為記錄系統。一個簡短的文檔（大約 100 行）被插入到上下文中，主要用作映射，並提供指向其他更深層權威來源的連結。`docs/``AGENTS.md`
 
 #### Plain text
-
-`   1 AGENTS.md 2 ARCHITECTURE.md 3 docs/ 4 ├── design-docs/ 5 │   ├── index.md 6 │   ├── core-beliefs.md 7 │   └── ... 8 ├── exec-plans/ 9 │   ├── active/ 10 │   ├── completed/ 11 │   └── tech-debt-tracker.md 12 ├── generated/ 13 │   └── db-schema.md 14 ├── product-specs/ 15 │   ├── index.md 16 │   ├── new-user-onboarding.md 17 │   └── ... 18 ├── references/ 19 │   ├── design-system-reference-llms.txt 20 │   ├── nixpacks-llms.txt 21 │   ├── uv-llms.txt 22 │   └── ... 23 ├── DESIGN.md 24 ├── FRONTEND.md 25 ├── PLANS.md 26 ├── PRODUCT_SENSE.md 27 ├── QUALITY_SCORE.md 28 ├── RELIABILITY.md 29 └── SECURITY.md    `
-
-In-repository knowledge store layout.
+```
+AGENTS.md
+ARCHITECTURE.md
+docs/
+├── design-docs/
+│   ├── index.md
+│   ├── core-beliefs.md
+│   └── ...
+├── exec-plans/
+│   ├── active/
+│   ├── completed/
+│   └── tech-debt-tracker.md
+├── generated/
+│   └── db-schema.md
+├── product-specs/
+│   ├── index.md
+│   ├── new-user-onboarding.md
+│   └── ...
+├── references/
+│   ├── design-system-reference-llms.txt
+│   ├── nixpacks-llms.txt
+│   ├── uv-llms.txt
+│   └── ...
+├── DESIGN.md
+├── FRONTEND.md
+├── PLANS.md
+├── PRODUCT_SENSE.md
+├── QUALITY_SCORE.md
+├── RELIABILITY.md
+└── SECURITY.md
+```
+In-repository knowledge store layout. 
+儲存庫內知識儲存佈局
 
 Design documentation is catalogued and indexed, including verification status and a set of core beliefs that define agent-first operating principles. [Architecture documentation⁠(opens in a new window)](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html) provides a top-level map of domains and package layering. A quality document grades each product domain and architectural layer, tracking gaps over time.
+設計文件已編入目錄並建立索引，其中包括驗證狀態和一套定義以代理為先的運行原則的核心理念。[架構](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html)[文檔（在新視窗中開啟）](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html)提供領域和軟體包分層的頂層映射圖。品質文件對每個產品領域和架構層進行評級，並追蹤隨時間推移出現的差距。
 
 Plans are treated as first-class artifacts. Ephemeral lightweight plans are used for small changes, while complex work is captured in [execution plans⁠(opens in a new window)](https://cookbook.openai.com/articles/codex_exec_plans) with progress and decision logs that are checked into the repository. Active plans, completed plans, and known technical debt are all versioned and co-located, allowing agents to operate without relying on external context.
+計劃被視為一級文件。輕量級的臨時計劃用於小的變更，而複雜的工作則記錄在[執行計劃中。（在新視窗中開啟）](https://cookbook.openai.com/articles/codex_exec_plans)進度和決策日誌會提交到程式碼庫。所有活動計劃、已完成計劃和已知技術債務都已進行版本控制並集中存儲，這使得代理無需依賴外部環境即可運行。
 
 This enables **progressive disclosure**: agents start with a small, stable entry point and are taught where to look next, rather than being overwhelmed up front.
+這使得**資訊揭露能夠循序漸進**：經紀人從一個較小的、穩定的切入點開始，並被教導下一步該關注什麼，而不是一開始就被資訊淹沒。
 
 We enforce this mechanically. Dedicated linters and CI jobs validate that the knowledge base is up to date, cross-linked, and structured correctly. A recurring “doc-gardening” agent scans for stale or obsolete documentation that does not reflect the real code behavior and opens fix-up pull requests.
+我們透過機制強制執行這項流程。專用的程式碼檢查工具和持續整合 (CI) 作業會驗證知識庫是否保持最新、相互連結且結構正確。一個定期運行的「文檔維護」代理程式會掃描過時或失效的文檔，這些文檔無法反映實際程式碼行為，並會建立修復拉取請求。
 
+
+## 代理人的可讀性是目標
 ## Agent legibility is the goal
 
 As the codebase evolved, Codex’s framework for design decisions needed to evolve, too.
+隨著程式碼庫的演進，Codex 的設計決策架構也需要隨之演進。
 
 Because the repository is entirely agent-generated, it’s optimized first for _Codex’s_ _legibility_. In the same way teams aim to improve navigability of their code for new engineering hires, our human engineers’ goal was making it possible for an agent to reason about the full business domain **directly from the repository itself.**
+由於程式碼庫完全由智能體生成，因此首先針對_Codex 的__可讀性_進行了最佳化。就像團隊致力於提升程式碼對新工程師的易用性一樣，我們的工程師的目標是讓智能體能夠**直接從程式碼庫推斷出完整的業務領域。**
 
 From the agent’s point of view, anything it can’t access in-context while running effectively doesn’t exist. Knowledge that lives in Google Docs, chat threads, or people’s heads are not accessible to the system. Repository-local, versioned artifacts (e.g., code, markdown, schemas, executable plans) are all it can see.
+從代理的角度來看，任何它在運行時無法在上下文中訪問的內容都相當於不存在。存在於 Google 文件、聊天記錄或人們腦海中的知識對系統來說是無法存取的。它只能看到儲存庫本地的、版本化的工件（例如，程式碼、Markdown、模式、可執行計劃）。
 
 ![Diagram titled “The limits of agent knowledge: What Codex can’t see doesn’t exist.” Codex’s knowledge is shown as a bounded bubble. Below it are examples of unseen knowledge—Google Docs, Slack messages, and tacit human knowledge. Arrows indicate that to make this information visible to Codex, it must be encoded into the codebase as markdown.](https://images.ctfassets.net/kftzwdyauwt9/7uWHsJIC6o3uQPsnQ2Avz9/8be3e321892054bd215afb2b250a176a/OAI_Harness_engineering_The_limits_of_agent_knowledge_desktop-light.png?w=3840&q=90&fm=webp)
 
 We learned that we needed to push more and more context into the repo over time. That Slack discussion that aligned the team on an architectural pattern? If it isn’t discoverable to the agent, it’s illegible in the same way it would be unknown to a new hire joining three months later.
+我們意識到，隨著時間的推移，我們需要在程式碼庫中逐步添加更多上下文資訊。例如，團隊在 Slack 上就架構模式達成共識的那次討論？如果代理程式無法找到這些資訊，那麼對於三個月後加入的新員工來說，這些資訊就如同天書一般，毫無意義。
 
 Giving Codex more context means organizing and exposing the right information so the agent can reason over it, rather than overwhelming it with ad-hoc instructions. In the same way you would onboard a new teammate on product principles, engineering norms, and team culture (emoji preferences included), giving the agent this information leads to better-aligned output.
+為 Codex 提供更多上下文資訊意味著組織並呈現正確的訊息，以便智能體能夠進行推理，而不是用臨時指令淹沒它。就像你會向新團隊成員講解產品原則、工程規格和團隊文化（包括表情符號偏好）一樣，向智能體提供這些資訊有助於其輸出更符合實際情況。
 
 This framing clarified many tradeoffs. We favored dependencies and abstractions that could be fully internalized and reasoned about in-repo. Technologies often described as “boring” tend to be easier for agents to model due to composability, api stability, and representation in the training set. In some cases, it was cheaper to have the agent reimplement subsets of functionality than to work around opaque upstream behavior from public libraries. For example, rather than pulling in a generic `p-limit`-style package, we implemented our own map-with-concurrency helper: it’s tightly integrated with our OpenTelemetry instrumentation, has 100% test coverage, and behaves exactly the way our runtime expects.
+這種框架明確了許多權衡取捨。我們傾向於那些可以完全內部化並在程式碼庫中進行推理的依賴項和抽象概念。那些通常被描述為「枯燥乏味」的技術，由於其可組合性、API 穩定性以及在訓練集中的代表性，往往更容易被智能體建模。在某些情況下，讓智能體重新實現部分功能比繞過公共庫中不透明的上游行為更經濟。例如，我們沒有引入通用的類似包，而是實現了我們自己的並發映射輔助函數：它與我們的 OpenTelemetry 檢測系統緊密整合，擁有 100% 的測試覆蓋率，並且其行為完全符合我們運行時的預期。`p-limit`
 
 Pulling more of the system into a form the agent can inspect, validate, and modify directly increases leverage—not just for Codex, but for other agents (e.g. [Aardvark](https://openai.com/index/introducing-aardvark/)) that are working on the codebase as well.
+將更多系統內容提取成代理程式可以直接檢查、驗證和修改的形式，可以提高槓桿作用——不僅對 Codex 如此，對其他也在處理程式碼庫的代理程式（例如[Aardvark ）也是如此。](https://openai.com/index/introducing-aardvark/)
 
+
+## 強化建築與品味
 ## Enforcing architecture and taste
 
 Documentation alone doesn’t keep a fully agent-generated codebase coherent. **By enforcing invariants, not micromanaging implementations, we let agents ship fast without undermining the foundation.** For example, we require Codex to [parse data shapes at the boundary⁠(opens in a new window)](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/), but are not prescriptive on how that happens (the model seems to like Zod, but we didn’t specify that specific library).
+單靠文件無法保證完全由智能體產生的程式碼庫的一致性。**透過強制執行不變式，而不是微觀管理實現，我們可以讓智能體快速發布，同時又不破壞其基礎架構。**例如，我們要求 Codex[解析邊界處的資料形狀。（在新視窗中開啟）](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/)但並沒有規定如何實現這一點（該模型似乎喜歡 Zod，但我們沒有指定該特定庫）。
 
 Agents are most effective in environments with [strict boundaries and predictable structure⁠(opens in a new window)](https://bits.logic.inc/p/ai-is-forcing-us-to-write-good-code), so we built the application around a rigid architectural model. Each business domain is divided into a fixed set of layers, with strictly validated dependency directions and a limited set of permissible edges. These constraints are enforced mechanically via custom linters (Codex-generated, of course!) and structural tests.
+[智能體在邊界清晰、結構可預測的](https://bits.logic.inc/p/ai-is-forcing-us-to-write-good-code)環境中最為有效[。](https://bits.logic.inc/p/ai-is-forcing-us-to-write-good-code)[（在新視窗中開啟）](https://bits.logic.inc/p/ai-is-forcing-us-to-write-good-code)因此，我們圍繞著一個嚴格的架構模型建立了該應用程式。每個業務領域都被劃分為一組固定的層，並嚴格驗證依賴關係的方向和允許的連接數量。這些約束透過自訂程式碼檢查器（當然是由 Codex 產生的！）和結構測試來強制執行。
 
 The diagram below shows the rule: within each business domain (e.g. App Settings), code can only depend “forward” through a fixed set of layers (Types → Config → Repo → Service → Runtime → UI). Cross-cutting concerns (auth, connectors, telemetry, feature flags) enter through a single explicit interface: Providers. Anything else is disallowed and enforced mechanically.
+下圖展示了這條規則：在每個業務領域（例如應用設定）內，程式碼只能透過一組固定的層級（類型 → 配置 → 儲存庫 → 服務 → 執行時間 → 使用者介面）進行「前向」依賴。橫切關注點（驗證、連接器、遙測、功能標誌）透過一個明確的介面－提供者－進入。任何其他方式都被禁止，並且會強制執行。
 
 ![Diagram titled “Layered domain architecture with explicit cross-cutting boundaries.” Inside the business logic domain are modules: Types → Config → Repo, and Providers → Service → Runtime → UI, with App Wiring + UI at the bottom. A Utils module sits outside the boundary and feeds into Providers.](https://images.ctfassets.net/kftzwdyauwt9/4Rlip1H3T9apPlSmWs7Wr8/7708c176bfbe11951e06ad8e2b83bf01/OAI_Harness_engineering_Layered_domain_architecture_with_explicit_cross-cutting_boundries_desktop-light.png?w=3840&q=90&fm=webp)
 
 This is the kind of architecture you usually postpone until you have hundreds of engineers. With coding agents, it’s an early prerequisite: the constraints are what allows speed without decay or architectural drift.
+這種架構通常要等到擁有數百名工程師後才會考慮。但對於程式碼代理來說，這卻是早期必備條件：正是這些約束條件保證了速度，同時避免了效能下降或架構漂移。
 
 In practice, we enforce these rules with custom linters and structural tests, plus a small set of “taste invariants.” For example, we statically enforce structured logging, naming conventions for schemas and types, file size limits, and platform-specific reliability requirements with custom lints. Because the lints are custom, we write the error messages to inject remediation instructions into agent context.
+在實踐中，我們使用自訂程式碼檢查器和結構化測試來強制執行這些規則，此外還加入了一小套「風格不變性」。例如，我們使用自訂程式碼檢查器靜態地強制執行結構化日誌記錄、模式和類型的命名規格、檔案大小限制以及平台特定的可靠性要求。由於這些程式碼檢查器是自訂的，我們會編寫錯誤訊息，將修復指令注入到代理上下文中。
 
 In a human-first workflow, these rules might feel pedantic or constraining. With agents, they become multipliers: once encoded, they apply everywhere at once.
+在以人為本的工作流程中，這些規則可能會顯得繁瑣或束縛。但對於智能體而言，它們卻能發揮倍增作用：一旦編碼，便可同時應用於所有場景。
 
 At the same time, we’re explicit about where constraints matter and where they do not. This resembles leading a large engineering platform organization: enforce boundaries centrally, allow autonomy locally. You care deeply about boundaries, correctness, and reproducibility. Within those boundaries, you allow teams—or agents—significant freedom in how solutions are expressed.
+同時，我們明確規定了哪些情況下需要約束，哪些情況下不需要。這類似於領導一個大型工程平台組織：集中執行邊界，允許本地自主。您非常重視邊界、正確性和可重現性。在這些邊界之內，您允許團隊（或代理商）在解決方案的表達方式上擁有相當大的自由。
 
 The resulting code does not always match human stylistic preferences, and that’s okay. As long as the output is correct, maintainable, and legible to future agent runs, it meets the bar.
+產生的程式碼未必總是符合人類的風格偏好，但這沒關係。只要輸出正確、易於維護，並且便於後續代理運行，就達到了標準。
 
 Human taste is fed back into the system continuously. Review comments, refactoring pull requests, and user-facing bugs are captured as documentation updates or encoded directly into tooling. When documentation falls short, we promote the rule into code
+人類的回饋會持續融入系統。審閱意見、重構請求和使用者回饋的錯誤都會被記錄為文件更新或直接編碼到工具中。當文件不足以滿足需求時，我們會將規則轉化為程式碼。
 
+
+## 吞吐量改變了合併理念
 ## Throughput changes the merge philosophy
 
 As Codex’s throughput increased, many conventional engineering norms became counterproductive.
+隨著 Codex 的吞吐量增加，許多傳統的工程規範反而產生了反效果。
 
 The repository operates with minimal blocking merge gates. Pull requests are short-lived. Test flakes are often addressed with follow-up runs rather than blocking progress indefinitely. In a system where agent throughput far exceeds human attention, corrections are cheap, and waiting is expensive.
+此程式碼庫採用極少的合併阻塞機制。拉取請求的生命週期很短。測試中出現的問題通常會透過後續運行來解決，而不是無限期地阻塞開發進度。在一個代理吞吐量遠超過人類注意力的系統中，修正錯誤成本低廉，而等待成本高昂。
 
 This would be irresponsible in a low-throughput environment. Here, it’s often the right tradeoff.
+在低吞吐量環境下，這樣做是不負責任的。但在這裡，這往往是正確的權衡之舉。
 
+
+## 「代理生成」的真正意義
 ## What “agent-generated” actually means
 
 When we say the codebase is generated by Codex agents, we mean everything in the codebase.
+當我們說程式碼庫是由 Codex 代理程式產生的時，我們指的是程式碼庫中的所有內容。
 
 Agents produce:
+代理商生產：
 
 - Product code and tests
-    
 - CI configuration and release tooling
-    
 - Internal developer tools
-    
 - Documentation and design history
-    
 - Evaluation harnesses
-    
 - Review comments and responses
-    
 - Scripts that manage the repository itself
-    
 - Production dashboard definition files
 
+- 產品程式碼和測試
+- CI配置和發布工具
+- 內部開發者工具
+- 文件和設計歷史
+- 評估工具
+- 審閱評論和回复
+- 管理儲存庫本身的腳本
+- 生產儀錶板定義文件
+
 Humans always remain in the loop, but work at a different layer of abstraction than we used to. We prioritize work, translate user feedback into acceptance criteria, and validate outcomes. When the agent struggles, we treat it as a signal: identify what is missing—tools, guardrails, documentation—and feed it back into the repository, always by having Codex itself write the fix.
+人類始終參與其中，但工作層面與以往有所不同。我們會對工作進行優先排序，將使用者回饋轉化為驗收標準，並驗證結果。當智能體遇到問題時，我們會將其視為訊號：找出缺少的部分——工具、防護措施、文件——並將其回饋到程式碼庫中，始終由 Codex 自行編寫修復程式。
 
 Agents use our standard development tools directly. They pull review feedback, respond inline, push updates, and often squash and merge their own pull requests.
+代理商直接使用我們的標準開發工具。他們獲取評論反饋，在線回复，推送更新，並且經常合併自己的拉取請求。
 
+
+## 自主性水平不斷提高
 ## Increasing levels of autonomy
 
 As more of the development loop was encoded directly into the system—testing, validation, review, feedback handling, and recovery—the repository recently crossed a meaningful threshold where Codex can end-to-end drive a new feature.
+隨著開發循環的更多部分直接編碼到系統中——測試、驗證、審查、反饋處理和恢復——該存儲庫最近跨越了一個重要的閾值，Codex 可以端到端地驅動新功能。
 
 Given a single prompt, the agent can now:
+只需一個提示，代理即可：
 
 - Validate the current state of the codebase
-    
 - Reproduce a reported bug
-    
 - Record a video demonstrating the failure
-    
 - Implement a fix
-    
 - Validate the fix by driving the application
-    
 - Record a second video demonstrating the resolution
-    
 - Open a pull request
-    
 - Respond to agent and human feedback
-    
 - Detect and remediate build failures
-    
 - Escalate to a human only when judgment is required
-    
 - Merge the change
 
-This behavior depends heavily on the specific structure and tooling of this repository and should not be assumed to generalize without similar investment—at least, not yet.
+- 驗證程式碼庫的目前狀態
+- 重現已報告的錯誤
+- 錄製一段影片來示範故障狀況。
+- 實作修復
+- 透過運行應用程式來驗證修復效果。
+- 錄製第二個影片來展示分辨率
+- 提交拉取請求
+- 回應代理商和人工回饋
+- 檢測並修復建置失敗
+- 只有在需要做出判斷時才上報給手動處理。
+- 合併更改
 
+This behavior depends heavily on the specific structure and tooling of this repository and should not be assumed to generalize without similar investment—at least, not yet.
+這種行為很大程度上取決於該儲存庫的特定結構和工具，如果沒有類似的投入，就不應假定其具有普遍性——至少目前還不具有普遍性。
+
+
+## 熵與垃圾回收
 ## Entropy and garbage collection
 
 **Full agent autonomy also introduces novel problems.** Codex replicates patterns that already exist in the repository—even uneven or suboptimal ones. Over time, this inevitably leads to drift.
+**完全的智能體自主性也帶來了新的問題。 Codex**會複製儲存庫中已存在的模式—即使是不均衡或次優的模式。隨著時間的推移，這不可避免地會導致偏差。
 
 Initially, humans addressed this manually. Our team used to spend every Friday (20% of the week) cleaning up “AI slop.” Unsurprisingly, that didn’t scale.
+最初，這項工作由人工完成。我們的團隊過去每週五（佔一週時間的 20%）都要花時間清理「人工智慧遺留問題」。不出所料，這種方式無法持續。
 
 Instead, we started encoding what we call “golden principles” directly into the repository and built a recurring cleanup process. These principles are opinionated, mechanical rules that keep the codebase legible and consistent for future agent runs. For example: (1) we prefer shared utility packages over hand-rolled helpers to keep invariants centralized, and (2) we don’t probe data “YOLO-style”—we validate boundaries or rely on typed SDKs so the agent can’t accidentally build on guessed shapes. On a regular cadence, we have a set of background Codex tasks that scan for deviations, update quality grades, and open targeted refactoring pull requests. Most of these can be reviewed in under a minute and automerged.
+相反，我們開始將我們稱之為「黃金原則」的內容直接編碼到程式碼庫中，並建立​​了一個週期性的清理流程。這些原則是帶有主觀判斷的機械規則，旨在確保程式碼庫的可讀性和一致性，以便後續的智能體運作。例如：(1) 我們優先使用共享的實用程式包，而不是手動編寫的輔助函數，以保持不變性的集中管理；(2) 我們不會像「YOLO」那樣隨意探測資料－我們會驗證邊界或依賴類型化的SDK，以避免智能體意外地基於猜測的形狀進行構建。我們定期執行一系列後台Codex任務，掃描偏差、更新品質等級，並建立針對性的重構拉取請求。大多數請求都可以在一分鐘內完成審查並自動合併。
 
 This functions like garbage collection. Technical debt is like a high-interest loan: it’s almost always better to pay it down continuously in small increments than to let it compound and tackle it in painful bursts. Human taste is captured once, then enforced continuously on every line of code. This also lets us catch and resolve bad patterns on a daily basis, rather than letting them spread in the code base for days or weeks.
+這就像是垃圾回收機制。技術債就像高利貸款：與其讓它不斷累積，然後痛苦地集中精力解決，不如持續小額償還，幾乎總是更好的選擇。人類的美學偏好只需一次捕捉，然後持續應用於每一行程式碼。這也能讓我們每天都能發現並解決不良程式碼模式，而不是讓它們在程式碼庫中蔓延數天甚至數週。
 
+
+## 我們仍在學習
 ## What we’re still learning
 
 This strategy has so far worked well up through internal launch and adoption at OpenAI. Building a real product for real users helped anchor our investments in reality and guide us towards long-term maintainability.
+到目前為止，這項策略在OpenAI內部的發布和推廣中都取得了良好的效果。為真實用戶打造真正的產品，有助於我們將投資腳踏實地，並引導我們實現長期的可維護性。
 
 What we don’t yet know is how architectural coherence evolves over years in a fully agent-generated system. We’re still learning where human judgment adds the most leverage and how to encode that judgment so it compounds. We also don’t know how this system will evolve as models continue to become more capable over time.
+我們目前尚不清楚的是，在一個完全由智能體產生的系統中，架構的連貫性會如何隨著時間的推移而演變。我們仍在探索人類判斷在哪些方面能夠發揮最大作用，以及如何編碼這種判斷以使其發揮疊加效應。此外，隨著模型能力的不斷提升，我們也不知道這個系統會如何發展。
 
 What’s become clear: building software still demands discipline, but the discipline shows up more in the scaffolding rather than the code. The tooling, abstractions, and feedback loops that keep the codebase coherent are increasingly important.
+顯而易見的是：軟體開發仍需要嚴謹的紀律，但這種嚴謹更體現在框架搭建而非程式碼本身。用於保持程式碼庫一致性的工具、抽象概念和回饋循環變得越來越重要。
 
 **Our most difficult challenges now center on designing environments, feedback loops, and control systems** that help agents accomplish our goal: build and maintain complex, reliable software at scale.
+**我們現在面臨的最大挑戰是設計環境、回饋迴路和控制系統，**以幫助代理商實現我們的目標：大規模地建置和維護複雜、可靠的軟體。
 
 As agents like Codex take on larger portions of the software lifecycle, these questions will matter even more. We hope that sharing some early lessons helps you reason about where to invest your effort so [you can just build things](https://openai.com/codex/).
+隨著像 Codex 這樣的代理人承擔軟體生命週期中越來越重要的部分，這些問題將變得更加重要。我們希望分享一些早期經驗能幫助您思考應該把精力投入哪些方面，讓[您能夠專注於產品開發](https://openai.com/codex/)。
+
+
+
 
 #### 2. OpenAI — Symphony: An open-source spec for Codex orchestration
 ```
@@ -1227,6 +1317,150 @@ As agents like Codex take on larger portions of the software lifecycle, these qu
 ```
 https://openai.com/index/open-source-codex-orchestration-symphony/?utm_source=chatgpt.com
 
+# 用於 Codex 編曲的開源規格：Symphony
+# An open-source spec for Codex orchestration: Symphony
+
+
+Six months ago, while working on an internal productivity tool, our team made a controversial (at the time) decision: we’d build our repo with no human-written code. Every line in our project repository had to be generated by Codex.
+六個月前，在開發一款內部生產力工具時，我們的團隊做出了一個（當時）頗具爭議的決定：我們的程式碼庫將完全由程式碼庫生成，不包含任何人工編寫的程式碼。專案程式碼庫中的每一行程式碼都必須由 Codex 產生。
+
+To make that work, we redesigned our engineering workflow from the ground up. We built an agent-friendly repository, invested heavily in automated tests and guardrails, and treated Codex as a full-fledged teammate. We documented that journey in our previous [blog post on harness engineering⁠](https://openai.com/index/harness-engineering/).
+為了實現這一點，我們從頭開始重新設計了工程工作流程。我們建立了一個對代理友好的程式碼庫，在自動化測試和防護機制方面投入巨資，並將 Codex 視為我們團隊的正式成員。我們在先前關於 Harvest Engineering 的部落格文章中記錄了這段[歷程。](https://openai.com/index/harness-engineering/)
+
+And it worked, but then we ran into the next bottleneck: context switching.
+而且它確實奏效了，但隨後我們遇到了下一個瓶頸：上下文切換。
+
+To solve this new problem, we built a system called _Symphony_. [Symphony⁠(opens in a new window)](https://github.com/openai/symphony) is an agent orchestrator that turns a project-management board like Linear into a control plane for coding agents. Every open task gets an agent, agents run continuously, and humans review the results.
+為了解決這個新問題，我們建造了一個名為[Symphony](https://github.com/openai/symphony)_的_[系統](https://github.com/openai/symphony)。 Symphony[（在新視窗中開啟）](https://github.com/openai/symphony)是一個代理編排器，它將類似 Linear 的專案管理看板轉變為用於編寫代理程式碼的控制平台。每個未完成的任務都會指派一個代理，代理持續運行，然後由人工審核結果。
+
+This post explains how we created Symphony—resulting in a 500% increase in landed pull requests on some teams—and how to use it to turn your own issue tracker into an always-on agent orchestrator.
+這篇文章解釋了我們如何建立 Symphony（使某些團隊的合併請求數量增加了 500%），以及如何使用它來將您自己的問題追蹤器變成一個始終在線的代理程式編排器。
+
+
+### 互動式編碼代理的上限
+### The ceiling of interactive coding agents
+
+Even as they get easier to use, coding agents—whether accessed through web apps or CLI—are still interactive tools.
+即使編碼代理變得越來越容易使用，無論是透過 Web 應用程式還是 CLI 訪問，它們仍然是互動式工具。
+
+As the scale of agentic work increased at OpenAI, we found a new kind of burden. Each engineer would open a few Codex sessions, assign tasks, review the output, steer the agent, and repeat. In practice, most people could comfortably manage three to five sessions at a time before context switching became painful. Beyond that, productivity dropped. We’d forget which session was doing what, jump between terminals to nudge agents back on track, and debug long-running tasks that stalled halfway through.
+隨著 OpenAI 智能體工作規模的擴大，我們發現了一種新的負擔。每位工程師都需要打開幾個 Codex 會話，分配任務，審查輸出，引導智能體運行，然後重複這個過程。實際上，大多數人同時管理三到五個會話比較輕鬆，超過這個數量，切換上下文就會變得很麻煩。再多的話，效率就會下降。我們會忘記哪個會話正在執行什麼操作，需要在不同的終端之間來回切換，才能讓智能體回到正軌，還要調試那些運行時間過長、中途停滯的任務。
+
+The agents were fast, but we had a system bottleneck: human attention. We had effectively built a team of extremely capable junior engineers, then assigned our human engineers to micromanaging them. That wasn’t going to scale.
+代理速度很快，但我們的系統有瓶頸：人為因素。我們實際上組建了一支能力極強的初級工程師團隊，然後安排我們的工程師去對他們進行微觀管理。這種模式無法擴充。
+
+
+### 視角轉變
+### A shift in perspective
+
+We realized we were optimizing the wrong thing. We were orienting our system around coding sessions and merged PRs, when PRs and sessions are really a means to an end. Software workflows are largely organized around deliverables: issues, tasks, tickets, milestones.
+我們意識到我們優化錯了方向。我們把系統圍繞著編碼會話和合併的 PR 來構建，但 PR 和會話實際上只是實現目標的手段。軟體工作流程主要圍繞著交付物來組織：問題、任務、工單、里程碑。
+
+So we asked ourselves what would happen if we stopped supervising agents directly and instead let them pull work from our task tracker.
+因此，我們問自己，如果我們停止直接監督代理人，而是讓他們從我們的任務追蹤器中提取工作，會發生什麼情況。
+
+That idea became Symphony, a written spec that functions as a supervisor to orchestrate agentic work.
+這個想法最終演變成了 Symphony，這是一份書面規範，它起到監督和協調代理工作的作用。
+
+
+
+### 將我們的問題追蹤器轉變為代理編排器
+### Turning our issue tracker into an agent orchestrator
+
+Symphony started with a simple concept: any open task should get picked up and completed by an agent. Instead of managing Codex sessions in multiple tabs, we made our issue tracker the control plane.  
+Symphony 的概念很簡單：任何未完成的任務都應該由專員接手並完成。我們沒有使用多個標籤頁來管理 Codex 會話，而是將問題追蹤系統作為控制平台。
+  
+![[Pasted image 20261228121334.png|549]]
+
+
+In this setup, each open Linear issue maps to a dedicated agent workspace. Symphony continuously watches the task board and ensures that every active task has an agent running in the loop until it’s done. If an agent crashes or stalls, Symphony restarts it. If new work appears, Symphony picks it up and starts organizing work.
+在這種架構下，每個待處理的 Linear 問題都對應一個專用的代理程式工作區。 Symphony 會持續監控任務看板，確保每個活躍任務都有代理程式持續運行，直到任務完成。如果代理程式崩潰或停滯，Symphony 會自動重新啟動它。如有新任務出現，Symphony 會立即接手並開始整理工作。
+
+We built our workflow based on ticket statuses, using the task manager Linear as a state machine.
+我們基於工單狀態建立了工作流程，使用任務管理器 Linear 作為狀態機。
+
+![Coding agents use Linear as a state machine to work alongside us.](https://images.ctfassets.net/kftzwdyauwt9/2RXkNLtpHGpak1yDzDzK0q/93d10db4325727ce9aba8a5b8e89274e/Coworking-Desktop-Light-Symphony__6_.svg?w=3840&q=90)
+
+In practice, Symphony decouples work from sessions and from pull requests. Some issues produce multiple PRs across repos; others are pure investigation or analysis that never touch the codebase.
+實際上，Symphony 將工作與會話和拉取請求解耦。有些問題會在多個程式碼庫中產生多個拉取請求；而有些問題則純粹是調查或分析，根本不會觸及程式碼庫。
+
+> Once work is abstracted this way, tickets can represent much larger units of work.
+
+We regularly use Symphony to orchestrate complex features and infrastructure migrations. For example, we might file a task asking the agent to analyze the codebase, Slack, or Notion and produce an implementation plan. Once we’re happy with the plan, the agent generates a tree of tasks, breaking the work into stages and defining dependencies between tasks.
+
+Agents only start working on tasks that aren’t blocked, so execution unfolds naturally and optimally in parallel for this DAG (a sequence of execution steps). For example, we marked the React upgrade as blocked on a migration to Vite. As expected, agents started upgrading React only after the migration to Vite was complete.  
+  
+Agents can also create work themselves. During implementation or review, they often notice improvements that fall outside the scope of the current task: a performance issue, a refactoring opportunity, or a better architecture. When that happens, they simply file a new issue that we can evaluate and schedule later—many of these follow-up tasks also get picked up by agents. While we oversee this process, agents stay organized and keep work moving forward.
+
+This way of working dramatically reduces the cognitive cost of kicking off ambiguous work. If the agent gets something wrong, that’s still useful information, and the cost to us is near zero. We can very cheaply file tickets for the agent to go prototype and explore, and throw away any explorations we don’t like.
+
+Because the orchestrator runs on devboxes and never sleeps, we can add tasks from anywhere and know an agent will pick it up. For instance, one engineer on our team made three significant changes from the Linear app on his phone from a cozy cabin on shoddy wifi.
+
+### An increase in exploration from working this way
+
+When observing the effects of working with Symphony, the most obvious change was output. Among some teams at OpenAI, we saw the number of landed PRs increase by 500% in the first three weeks. Outside of OpenAI, Linear founder Karri Saarinen highlighted a [spike in workspaces created⁠(opens in a new window)](https://x.com/karrisaarinen/status/2031773828284919878) as we released Symphony. However, the deeper shift is how teams think about work.
+
+When our engineers no longer spend time supervising Codex sessions, the economics of code changes completely. The perceived cost of each change drops because we’re no longer investing human effort in driving the implementation itself.
+
+That changed our behavior. It’s become trivial to spin up speculative tasks in Symphony. Try an idea, explore a refactor, test a hypothesis, and only keep the results that look promising.
+
+It also broadens who can initiate work. Our product manager and designer can now file feature requests directly into Symphony. They don’t need to check out the repo or manage a Codex session. They describe the feature and get back a review packet that includes a video walkthrough of the feature working inside the real product.
+
+Symphony also shines in large monorepos (like the one we have at OpenAI) where the last mile of landing a PR is slow and fragile. The system watches CI, rebases when needed, resolves conflicts, retries flaky checks, and generally shepherds changes through the pipeline. By the time a ticket reaches **Merging**, we have high confidence the change will make it into the main branch without human babysitting.
+
+![Before and after grid of Symphony](https://images.ctfassets.net/kftzwdyauwt9/3JqiAwJncbbrd5pkpf29BW/3a326157e27ec43bf9fd821fddab1287/BeforeAndAfter-Desktop-Light-Symphony__2_.svg?w=3840&q=90)
+
+After implementing Symphony, we delegate more work to agents and focus on harder, more exploratory tasks.
+
+### Progress comes with new, different problems
+
+Operating at this level comes with tradeoffs. When we moved from steering agents interactively to assigning them work at the ticket level, we lost the ability to constantly nudge them mid-flight and course-correct when needed. Sometimes the agent produced something that completely missed the mark. That was useful—those failures revealed gaps in the system and helped us make it more robust.
+
+Instead of patching the result manually, we added guardrails and skills so the agents could succeed the next time. Over time, this led us to add new capabilities to our harness, like running end-to-end tests, driving the app through Chrome DevTools, and managing QA smoke tests. We significantly improved our documentation and clarified what good looks like.
+
+Not every task fits the Symphony style of work. Some problems still require engineers working directly with interactive Codex sessions, especially ambiguous problems or work that requires strong judgment and expertise. In practice, these are usually the most interesting and enjoyable tasks for our engineers to spend time on.
+
+The difference is that Symphony can handle the bulk of routine implementation work. That lets engineers focus on a single hard problem at a time instead of constantly context-switching between smaller tasks.
+
+We also learned that treating agents as rigid nodes in a state machine doesn’t work well. Models get smarter and can solve bigger problems than the box we try to fit them in. Our early versions of agentic work was only asking Codex to implement the task. That approach proved too limiting. Codex is perfectly capable of creating multiple PRs as well as reading review feedback and addressing it. So we gave it tools—`gh` CLI, skills to read CI logs, etc.—and now we can ask Codex to do more, like closing old PRs or pulling reports on completed vs. abandoned work. These types of tasks fell way outside the initial feature implementation box.
+
+So we eventually moved toward giving agents _objectives_ instead of strict transitions, much like a good manager would assign a goal to a direct report on their team. The power of models comes from their ability to reason, so give them tools and context and let them cook.
+
+### Using Symphony to build Symphony
+
+When you open the [Symphony repository,⁠(opens in a new window)](https://github.com/openai/symphony) the first thing you’ll notice is that Symphony is technically just a `SPEC.md` file—a definition of the problem and the intended solution. Rather than building a complex supervision system, we defined the problem and intended solutions, giving agents high-level steering.
+
+
+
+The reference implementation is written in Elixir—because when code is effectively free, you can finally pick languages for their strengths, like Elixir's concurrency—but the core idea can be expressed in a simple Markdown document. We encourage you to point your favorite coding agent at the spec and have it implement its own version.
+
+The first version of Symphony was just a Codex session running in `tmux`, polling Linear and spawning sub-agents for new tasks. It worked, but it wasn’t particularly reliable. The second version lived inside our main project repository, which was built with agents in mind. We had already built the agent harness to give agents the skills and context to do high quality work in this repo, so Symphony simply connects it all.
+
+Once the basic functionality existed, we used Symphony to build Symphony.
+
+When we internally demoed the system managing tasks and attaching its proof-of-work video, the reaction was overwhelmingly positive: our Symphony project channel grew, and teams across the organization started using it organically. Internal product market fit is a prerequisite for launching externally at OpenAI. Based on the usage we saw at OpenAI, it became clear we should share Symphony beyond company walls.
+
+So we extracted the idea into a standalone `SPEC.md` and asked Codex to implement it. For the reference implementation, we chose Elixir, a relatively niche language with excellent primitives for orchestrating and supervising concurrent processes. Codex built the Elixir implementation in one shot, and we kept iterating on both spec and implementation from there. To polish the spec, we even asked Codex to implement it in several other languages—TypeScript, Go, Rust, Java, Python—and use the results to identify ambiguities and simplify the system. It succeeded in every language.
+
+Through the process of building Symphony, we removed a lot of incidental complexity, like dependencies on specific repositories or Linear MCP. Symphony no longer depends on our internal repositories or workflows. The core approach became simple:
+
+> For every open task, guarantee that an agent is running in its own workspace.
+
+In addition to helping with the active work, the development workflow is now something agents know and follow. The development workflow—work on an issue, check out a repo, put it in progress so the PM knows it’s being worked on, add the PR, move it to the **Review** status, attach videos, etc.—is now captured in a simple `WORKFLOW.md` file. All of this is a process that humans followed, but it was never documented. Rather than relying on this implicit set of steps, we now document it, and Symphony ensures agents follow it. This lets us build agents that work alongside us. If we decide that agents should also attach self-reflection to finished work, we’ll add that to the `WORKFLOW.md`, and Symphony will guide the agents to that step.
+
+We also got to use Codex in [app server mode⁠(opens in a new window)](https://developers.openai.com/codex/app-server/), a built-in headless mode for Codex. This mode allowed us to run Codex and talk to it programmatically via a well documented JSON-RPC API for things like starting a thread or reacting to turns. It’s more convenient and scalable than trying to interact with Codex via CLI or live `tmux` sessions.
+
+Codex App Server was a perfect fit for our use case: we take advantage of the harness Codex provides while having knobs and hooks to plug into. For example, to avoid exposing the Linear access token to subagents, we use [dynamic tool calls⁠(opens in a new window)](https://developers.openai.com/codex/app-server/#dynamic-tool-calls-experimental) to expose the raw `linear_graphql` function that executes arbitrary requests against Linear, without relying on MCP or exposing the access token to containers.
+
+### What’s next
+
+Symphony is an intentionally minimal orchestration layer. We’re open sourcing it to demonstrate the power of Codex App Server when paired with different workflow tools, like Linear. As such, we don’t plan to maintain Symphony as a standalone product. Think of it as a reference implementation. Similar to how many developers pointed their coding agents at the harness engineering post to scaffold their repositories, we hope you point your favorite coding agent at the Symphony [spec⁠(opens in a new window)](https://github.com/openai/symphony/blob/main/SPEC.md) and [repository⁠(opens in a new window)](https://github.com/openai/symphony) to build your own versions tailored to your environments.
+
+The power comes from Codex and its app server. Symphony was a way to connect Codex to Linear, two things we already used, to solve the work management problem. As coding agents become better at reasoning and following instructions, we suspect the bottleneck at other companies will shift from writing code toward managing agentic work, too. The exciting part is that the barrier to experimenting with these coding agent systems is now surprisingly low. You can just build things with Codex.
+
+### Community shoutouts
+
+We’re thrilled to see the engineering community using Symphony in the weeks since release, garnering over [15K GitHub stars⁠(opens in a new window)](https://github.com/openai/symphony) as of April 23.
 
 
 
