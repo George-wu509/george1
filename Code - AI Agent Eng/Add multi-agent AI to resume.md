@@ -1385,82 +1385,1222 @@ In practice, Symphony decouples work from sessions and from pull requests. Some 
 實際上，Symphony 將工作與會話和拉取請求解耦。有些問題會在多個程式碼庫中產生多個拉取請求；而有些問題則純粹是調查或分析，根本不會觸及程式碼庫。
 
 > Once work is abstracted this way, tickets can represent much larger units of work.
+> 一旦工作以這種方式抽象化，工單就可以代表更大的工作單位。
 
 We regularly use Symphony to orchestrate complex features and infrastructure migrations. For example, we might file a task asking the agent to analyze the codebase, Slack, or Notion and produce an implementation plan. Once we’re happy with the plan, the agent generates a tree of tasks, breaking the work into stages and defining dependencies between tasks.
+我們經常使用 Symphony 來協調複雜的功能開發和基礎設施遷移。例如，我們可能會提交一個任務，要求代理程式分析程式碼庫、Slack 或 Notion，並產生實施計劃。一旦我們對計畫滿意，代理人就會產生一個任務樹，將工作分解成各個階段，並定義任務之間的依賴關係。
 
 Agents only start working on tasks that aren’t blocked, so execution unfolds naturally and optimally in parallel for this DAG (a sequence of execution steps). For example, we marked the React upgrade as blocked on a migration to Vite. As expected, agents started upgrading React only after the migration to Vite was complete.  
+代理程式只會處理未被阻塞的任務，因此，對於這個有向無環圖（DAG，即一系列執行步驟），執行過程能夠自然且有效率地並行展開。例如，我們將 React 升級標記為在遷移到 Vite 的過程中被阻塞。如預期，代理僅在遷移到 Vite 完成後才開始升級 React。
   
 Agents can also create work themselves. During implementation or review, they often notice improvements that fall outside the scope of the current task: a performance issue, a refactoring opportunity, or a better architecture. When that happens, they simply file a new issue that we can evaluate and schedule later—many of these follow-up tasks also get picked up by agents. While we oversee this process, agents stay organized and keep work moving forward.
+代理也可以自行建立工作。在實施或審查過程中，他們經常注意到一些超出當前任務範圍的改進：例如效能問題、重構機會或更優的架構。遇到這種情況，他們會提交一個新的 issue，我們可以稍後進行評估和安排——許多後續任務也會由代理商接手。在我們監督整個流程的同時，代理會保持工作條理清晰，確保工作持續推進。
 
 This way of working dramatically reduces the cognitive cost of kicking off ambiguous work. If the agent gets something wrong, that’s still useful information, and the cost to us is near zero. We can very cheaply file tickets for the agent to go prototype and explore, and throw away any explorations we don’t like.
+這種工作方式顯著降低了啟動模糊任務的認知成本。即使智能體出錯，這些資訊仍然有用，而我們的成本幾乎為零。我們可以非常低成本地提交任務單，讓智能體進行原型設計和探索，並捨棄任何我們不滿意的探索結果。
 
 Because the orchestrator runs on devboxes and never sleeps, we can add tasks from anywhere and know an agent will pick it up. For instance, one engineer on our team made three significant changes from the Linear app on his phone from a cozy cabin on shoddy wifi.
+由於編排器運行在開發伺服器上且永不休眠，我們可以從任何地方新增任務，並確保有代理會執行這些任務。例如，我們團隊的一位工程師在舒適的小屋裡，透過手機上的 Linear 應用，在不太好的 Wi-Fi 環境下，對任務進行了三項重要的更改。
 
+
+### 這種方式帶來的探索增多
 ### An increase in exploration from working this way
 
 When observing the effects of working with Symphony, the most obvious change was output. Among some teams at OpenAI, we saw the number of landed PRs increase by 500% in the first three weeks. Outside of OpenAI, Linear founder Karri Saarinen highlighted a [spike in workspaces created⁠(opens in a new window)](https://x.com/karrisaarinen/status/2031773828284919878) as we released Symphony. However, the deeper shift is how teams think about work.
+在觀察使用 Symphony 的效果時，最明顯的變化是產出。在 OpenAI 的一些團隊中，我們看到提交的 PR 數量在最初三週內增加了 500%。在 OpenAI 之外，Linear 的創始人 Karri Saarinen 也強調了[工作區創建數量的激增。（在新視窗中開啟）](https://x.com/karrisaarinen/status/2031773828284919878)隨著我們發布 Symphony，更深層的轉變在於團隊對工作的思考方式。
 
 When our engineers no longer spend time supervising Codex sessions, the economics of code changes completely. The perceived cost of each change drops because we’re no longer investing human effort in driving the implementation itself.
+當我們的工程師不再花時間監督 Codex 會議時，程式碼的經濟效益就會徹底改變。每次更改的成本都會降低，因為我們不再需要投入人力來推動實施本身。
 
 That changed our behavior. It’s become trivial to spin up speculative tasks in Symphony. Try an idea, explore a refactor, test a hypothesis, and only keep the results that look promising.
+這改變了我們的行為。在 Symfony 中啟動推測性任務變得輕而易舉。試試一個想法，探索一次重構，驗證一個假設，然後只保留那些看起來很有希望的結果。
 
 It also broadens who can initiate work. Our product manager and designer can now file feature requests directly into Symphony. They don’t need to check out the repo or manage a Codex session. They describe the feature and get back a review packet that includes a video walkthrough of the feature working inside the real product.
+它還擴大了可以發起工作的人員範圍。我們的產品經理和設計師現在可以直接在 Symphony 中提交功能請求。他們無需檢出程式碼庫或管理 Codex 會話。他們只需描述功能，即可收到包含功能在實際產品中運行演示影片的審核包。
 
 Symphony also shines in large monorepos (like the one we have at OpenAI) where the last mile of landing a PR is slow and fragile. The system watches CI, rebases when needed, resolves conflicts, retries flaky checks, and generally shepherds changes through the pipeline. By the time a ticket reaches **Merging**, we have high confidence the change will make it into the main branch without human babysitting.
+Symphony 在大型單體程式碼庫（例如 OpenAI 的那種）中也表現出色，因為在這些程式碼庫中，提交 PR 的最後階段往往緩慢且不穩定。該系統會監控持續整合 (CI) 流程，在需要時進行變基，解決衝突，重試不穩定的檢查，並引導變更順利通過整個流程。當一個 issue 到達**合併階段**時，我們完全有信心該變更無需人工幹預即可合併到主分支。
 
 ![Before and after grid of Symphony](https://images.ctfassets.net/kftzwdyauwt9/3JqiAwJncbbrd5pkpf29BW/3a326157e27ec43bf9fd821fddab1287/BeforeAndAfter-Desktop-Light-Symphony__2_.svg?w=3840&q=90)
 
 After implementing Symphony, we delegate more work to agents and focus on harder, more exploratory tasks.
+在實施 Symphony 之後，我們將更多工作委派給代理，並專注於更困難、更具探索性的任務。
 
+
+### 進步會帶來新的、不同的問題。
 ### Progress comes with new, different problems
 
 Operating at this level comes with tradeoffs. When we moved from steering agents interactively to assigning them work at the ticket level, we lost the ability to constantly nudge them mid-flight and course-correct when needed. Sometimes the agent produced something that completely missed the mark. That was useful—those failures revealed gaps in the system and helped us make it more robust.
+在這種層級運作需要權衡取捨。當我們從互動式地指導客服人員轉向在工單層級分配工作時，我們就失去了在他們工作過程中不斷引導並根據需要進行糾正的能力。有時，客服人員會給出完全錯誤的答案。但這並非全然沒有用處——這些錯誤暴露了系統中的漏洞，幫助我們提升了系統的穩健性。
 
 Instead of patching the result manually, we added guardrails and skills so the agents could succeed the next time. Over time, this led us to add new capabilities to our harness, like running end-to-end tests, driving the app through Chrome DevTools, and managing QA smoke tests. We significantly improved our documentation and clarified what good looks like.
+我們沒有手動修補結果，而是添加了防護措施和技能，以確保代理商下次能夠成功。隨著時間的推移，這促使我們為測試框架添加了新的功能，例如運行端到端測試、透過 Chrome 開發者工具驅動應用程式以及管理 QA 冒煙測試。我們顯著改進了文檔，並明確了優秀文檔的標準。
 
 Not every task fits the Symphony style of work. Some problems still require engineers working directly with interactive Codex sessions, especially ambiguous problems or work that requires strong judgment and expertise. In practice, these are usually the most interesting and enjoyable tasks for our engineers to spend time on.
+並非所有任務都適合 Symphony 的工作方式。有些問題仍然需要工程師直接使用互動式 Codex 會話，尤其是一些模糊的問題或需要很強的判斷力和專業知識的工作。實際上，這些通常是我們工程師最感興趣、最樂於投入時間的任務。
 
 The difference is that Symphony can handle the bulk of routine implementation work. That lets engineers focus on a single hard problem at a time instead of constantly context-switching between smaller tasks.
+差別在於，Symphony 可以處理大部分日常實現工作。這使得工程師能夠一次專注於一個難題，而不是在各種小任務之間不斷切換。
 
 We also learned that treating agents as rigid nodes in a state machine doesn’t work well. Models get smarter and can solve bigger problems than the box we try to fit them in. Our early versions of agentic work was only asking Codex to implement the task. That approach proved too limiting. Codex is perfectly capable of creating multiple PRs as well as reading review feedback and addressing it. So we gave it tools—`gh` CLI, skills to read CI logs, etc.—and now we can ask Codex to do more, like closing old PRs or pulling reports on completed vs. abandoned work. These types of tasks fell way outside the initial feature implementation box.
+我們也了解到，將智能體視為狀態機中的固定節點並不可行。模型會變得越來越智能，能夠解決超出我們預設框架的更複雜的問題。我們早期版本的智能體工作只是讓 Codex 來實現任務。事實證明，這種方法過於侷限。 Codex 完全有能力創建多個 PR，並讀取和處理評審回饋。因此，我們為其配備了工具——命令列介面`gh`(CLI)、讀取持續整合 (CI) 日誌的技能等等——現在我們可以讓 Codex 執行更多任務，例如關閉舊的 PR 或產生已完成和已放棄工作的報告。這些類型的任務遠遠超出了最初的功能實現範疇。
 
 So we eventually moved toward giving agents _objectives_ instead of strict transitions, much like a good manager would assign a goal to a direct report on their team. The power of models comes from their ability to reason, so give them tools and context and let them cook.
+因此，我們最終轉向為智能體設定_目標_，而不是嚴格的轉換，就像優秀的管理者會為團隊中的直接下屬設定目標一樣。模型的力量源自於它們的推理能力，所以要給它們提供工具和上下文，讓它們自由發揮。
 
+
+### 使用 Symphony 建構 Symphony
 ### Using Symphony to build Symphony
 
 When you open the [Symphony repository,⁠(opens in a new window)](https://github.com/openai/symphony) the first thing you’ll notice is that Symphony is technically just a `SPEC.md` file—a definition of the problem and the intended solution. Rather than building a complex supervision system, we defined the problem and intended solutions, giving agents high-level steering.
+當你打開[Symphony 儲存庫時，（在新視窗中開啟）](https://github.com/openai/symphony)首先你會注意到，Symphony 從技術上講只是一個`SPEC.md`檔案——它定義了問題和預期解決方案。我們沒有建構複雜的監管系統，而是定義了問題和預期解決方案，從而賦予智能體高層次的控制權。
+
+```
+# Symphony Service Specification
+
+Status: Draft v1 (language-agnostic)
+
+Purpose: Define a service that orchestrates coding agents to get project work done.
+
+## 1. Problem Statement
+
+Symphony is a long-running automation service that continuously reads work from an issue tracker
+(Linear in this specification version), creates an isolated workspace for each issue, and runs a
+coding agent session for that issue inside the workspace.
+
+The service solves four operational problems:
+
+- It turns issue execution into a repeatable daemon workflow instead of manual scripts.
+- It isolates agent execution in per-issue workspaces so agent commands run only inside per-issue
+  workspace directories.
+- It keeps the workflow policy in-repo (`WORKFLOW.md`) so teams version the agent prompt and runtime
+  settings with their code.
+- It provides enough observability to operate and debug multiple concurrent agent runs.
+
+Implementations are expected to document their trust and safety posture explicitly. This
+specification does not require a single approval, sandbox, or operator-confirmation policy; some
+implementations may target trusted environments with a high-trust configuration, while others may
+require stricter approvals or sandboxing.
+
+Important boundary:
+
+- Symphony is a scheduler/runner and tracker reader.
+- Ticket writes (state transitions, comments, PR links) are typically performed by the coding agent
+  using tools available in the workflow/runtime environment.
+- A successful run may end at a workflow-defined handoff state (for example `Human Review`), not
+  necessarily `Done`.
+
+## 2. Goals and Non-Goals
+
+### 2.1 Goals
+
+- Poll the issue tracker on a fixed cadence and dispatch work with bounded concurrency.
+- Maintain a single authoritative orchestrator state for dispatch, retries, and reconciliation.
+- Create deterministic per-issue workspaces and preserve them across runs.
+- Stop active runs when issue state changes make them ineligible.
+- Recover from transient failures with exponential backoff.
+- Load runtime behavior from a repository-owned `WORKFLOW.md` contract.
+- Expose operator-visible observability (at minimum structured logs).
+- Support restart recovery without requiring a persistent database.
+
+### 2.2 Non-Goals
+
+- Rich web UI or multi-tenant control plane.
+- Prescribing a specific dashboard or terminal UI implementation.
+- General-purpose workflow engine or distributed job scheduler.
+- Built-in business logic for how to edit tickets, PRs, or comments. (That logic lives in the
+  workflow prompt and agent tooling.)
+- Mandating strong sandbox controls beyond what the coding agent and host OS provide.
+- Mandating a single default approval, sandbox, or operator-confirmation posture for all
+  implementations.
+
+## 3. System Overview
+
+### 3.1 Main Components
+
+1. `Workflow Loader`
+   - Reads `WORKFLOW.md`.
+   - Parses YAML front matter and prompt body.
+   - Returns `{config, prompt_template}`.
+
+2. `Config Layer`
+   - Exposes typed getters for workflow config values.
+   - Applies defaults and environment variable indirection.
+   - Performs validation used by the orchestrator before dispatch.
+
+3. `Issue Tracker Client`
+   - Fetches candidate issues in active states.
+   - Fetches current states for specific issue IDs (reconciliation).
+   - Fetches terminal-state issues during startup cleanup.
+   - Normalizes tracker payloads into a stable issue model.
+
+4. `Orchestrator`
+   - Owns the poll tick.
+   - Owns the in-memory runtime state.
+   - Decides which issues to dispatch, retry, stop, or release.
+   - Tracks session metrics and retry queue state.
+
+5. `Workspace Manager`
+   - Maps issue identifiers to workspace paths.
+   - Ensures per-issue workspace directories exist.
+   - Runs workspace lifecycle hooks.
+   - Cleans workspaces for terminal issues.
+
+6. `Agent Runner`
+   - Creates workspace.
+   - Builds prompt from issue + workflow template.
+   - Launches the coding agent app-server client.
+   - Streams agent updates back to the orchestrator.
+
+7. `Status Surface` (optional)
+   - Presents human-readable runtime status (for example terminal output, dashboard, or other
+     operator-facing view).
+
+8. `Logging`
+   - Emits structured runtime logs to one or more configured sinks.
+
+### 3.2 Abstraction Levels
+
+Symphony is easiest to port when kept in these layers:
+
+1. `Policy Layer` (repo-defined)
+   - `WORKFLOW.md` prompt body.
+   - Team-specific rules for ticket handling, validation, and handoff.
+
+2. `Configuration Layer` (typed getters)
+   - Parses front matter into typed runtime settings.
+   - Handles defaults, environment tokens, and path normalization.
+
+3. `Coordination Layer` (orchestrator)
+   - Polling loop, issue eligibility, concurrency, retries, reconciliation.
+
+4. `Execution Layer` (workspace + agent subprocess)
+   - Filesystem lifecycle, workspace preparation, coding-agent protocol.
+
+5. `Integration Layer` (Linear adapter)
+   - API calls and normalization for tracker data.
+
+6. `Observability Layer` (logs + optional status surface)
+   - Operator visibility into orchestrator and agent behavior.
+
+### 3.3 External Dependencies
+
+- Issue tracker API (Linear for `tracker.kind: linear` in this specification version).
+- Local filesystem for workspaces and logs.
+- Optional workspace population tooling (for example Git CLI, if used).
+- Coding-agent executable that supports JSON-RPC-like app-server mode over stdio.
+- Host environment authentication for the issue tracker and coding agent.
+
+## 4. Core Domain Model
+
+### 4.1 Entities
+
+#### 4.1.1 Issue
+
+Normalized issue record used by orchestration, prompt rendering, and observability output.
+
+Fields:
+
+- `id` (string)
+  - Stable tracker-internal ID.
+- `identifier` (string)
+  - Human-readable ticket key (example: `ABC-123`).
+- `title` (string)
+- `description` (string or null)
+- `priority` (integer or null)
+  - Lower numbers are higher priority in dispatch sorting.
+- `state` (string)
+  - Current tracker state name.
+- `branch_name` (string or null)
+  - Tracker-provided branch metadata if available.
+- `url` (string or null)
+- `labels` (list of strings)
+  - Normalized to lowercase.
+- `blocked_by` (list of blocker refs)
+  - Each blocker ref contains:
+    - `id` (string or null)
+    - `identifier` (string or null)
+    - `state` (string or null)
+- `created_at` (timestamp or null)
+- `updated_at` (timestamp or null)
+
+#### 4.1.2 Workflow Definition
+
+Parsed `WORKFLOW.md` payload:
+
+- `config` (map)
+  - YAML front matter root object.
+- `prompt_template` (string)
+  - Markdown body after front matter, trimmed.
+
+#### 4.1.3 Service Config (Typed View)
+
+Typed runtime values derived from `WorkflowDefinition.config` plus environment resolution.
+
+Examples:
+
+- poll interval
+- workspace root
+- active and terminal issue states
+- concurrency limits
+- coding-agent executable/args/timeouts
+- workspace hooks
+
+#### 4.1.4 Workspace
+
+Filesystem workspace assigned to one issue identifier.
+
+Fields (logical):
+
+- `path` (workspace path; current runtime typically uses absolute paths, but relative roots are
+  possible if configured without path separators)
+- `workspace_key` (sanitized issue identifier)
+- `created_now` (boolean, used to gate `after_create` hook)
+
+#### 4.1.5 Run Attempt
+
+One execution attempt for one issue.
+
+Fields (logical):
+
+- `issue_id`
+- `issue_identifier`
+- `attempt` (integer or null, `null` for first run, `>=1` for retries/continuation)
+- `workspace_path`
+- `started_at`
+- `status`
+- `error` (optional)
+
+#### 4.1.6 Live Session (Agent Session Metadata)
+
+State tracked while a coding-agent subprocess is running.
+
+Fields:
+
+- `session_id` (string, `<thread_id>-<turn_id>`)
+- `thread_id` (string)
+- `turn_id` (string)
+- `codex_app_server_pid` (string or null)
+- `last_codex_event` (string/enum or null)
+- `last_codex_timestamp` (timestamp or null)
+- `last_codex_message` (summarized payload)
+- `codex_input_tokens` (integer)
+- `codex_output_tokens` (integer)
+- `codex_total_tokens` (integer)
+- `last_reported_input_tokens` (integer)
+- `last_reported_output_tokens` (integer)
+- `last_reported_total_tokens` (integer)
+- `turn_count` (integer)
+  - Number of coding-agent turns started within the current worker lifetime.
+
+#### 4.1.7 Retry Entry
+
+Scheduled retry state for an issue.
+
+Fields:
+
+- `issue_id`
+- `identifier` (best-effort human ID for status surfaces/logs)
+- `attempt` (integer, 1-based for retry queue)
+- `due_at_ms` (monotonic clock timestamp)
+- `timer_handle` (runtime-specific timer reference)
+- `error` (string or null)
+
+#### 4.1.8 Orchestrator Runtime State
+
+Single authoritative in-memory state owned by the orchestrator.
+
+Fields:
+
+- `poll_interval_ms` (current effective poll interval)
+- `max_concurrent_agents` (current effective global concurrency limit)
+- `running` (map `issue_id -> running entry`)
+- `claimed` (set of issue IDs reserved/running/retrying)
+- `retry_attempts` (map `issue_id -> RetryEntry`)
+- `completed` (set of issue IDs; bookkeeping only, not dispatch gating)
+- `codex_totals` (aggregate tokens + runtime seconds)
+- `codex_rate_limits` (latest rate-limit snapshot from agent events)
+
+### 4.2 Stable Identifiers and Normalization Rules
+
+- `Issue ID`
+  - Use for tracker lookups and internal map keys.
+- `Issue Identifier`
+  - Use for human-readable logs and workspace naming.
+- `Workspace Key`
+  - Derive from `issue.identifier` by replacing any character not in `[A-Za-z0-9._-]` with `_`.
+  - Use the sanitized value for the workspace directory name.
+- `Normalized Issue State`
+  - Compare states after `lowercase`.
+- `Session ID`
+  - Compose from coding-agent `thread_id` and `turn_id` as `<thread_id>-<turn_id>`.
+
+## 5. Workflow Specification (Repository Contract)
+
+### 5.1 File Discovery and Path Resolution
+
+Workflow file path precedence:
+
+1. Explicit application/runtime setting (set by CLI startup path).
+2. Default: `WORKFLOW.md` in the current process working directory.
+
+Loader behavior:
+
+- If the file cannot be read, return `missing_workflow_file` error.
+- The workflow file is expected to be repository-owned and version-controlled.
+
+### 5.2 File Format
+
+`WORKFLOW.md` is a Markdown file with optional YAML front matter.
+
+Design note:
+
+- `WORKFLOW.md` should be self-contained enough to describe and run different workflows (prompt,
+  runtime settings, hooks, and tracker selection/config) without requiring out-of-band
+  service-specific configuration.
+
+Parsing rules:
+
+- If file starts with `---`, parse lines until the next `---` as YAML front matter.
+- Remaining lines become the prompt body.
+- If front matter is absent, treat the entire file as prompt body and use an empty config map.
+- YAML front matter must decode to a map/object; non-map YAML is an error.
+- Prompt body is trimmed before use.
+
+Returned workflow object:
+
+- `config`: front matter root object (not nested under a `config` key).
+- `prompt_template`: trimmed Markdown body.
+
+### 5.3 Front Matter Schema
+
+Top-level keys:
+
+- `tracker`
+- `polling`
+- `workspace`
+- `hooks`
+- `agent`
+- `codex`
+
+Unknown keys should be ignored for forward compatibility.
+
+Note:
+
+- The workflow front matter is extensible. Optional extensions may define additional top-level keys
+  (for example `server`) without changing the core schema above.
+- Extensions should document their field schema, defaults, validation rules, and whether changes
+  apply dynamically or require restart.
+- Common extension: `server.port` (integer) enables the optional HTTP server described in Section
+  13.7.
+
+#### 5.3.1 `tracker` (object)
+
+Fields:
+
+- `kind` (string)
+  - Required for dispatch.
+  - Current supported value: `linear`
+- `endpoint` (string)
+  - Default for `tracker.kind == "linear"`: `https://api.linear.app/graphql`
+- `api_key` (string)
+  - May be a literal token or `$VAR_NAME`.
+  - Canonical environment variable for `tracker.kind == "linear"`: `LINEAR_API_KEY`.
+  - If `$VAR_NAME` resolves to an empty string, treat the key as missing.
+- `project_slug` (string)
+  - Required for dispatch when `tracker.kind == "linear"`.
+- `active_states` (list of strings)
+  - Default: `Todo`, `In Progress`
+- `terminal_states` (list of strings)
+  - Default: `Closed`, `Cancelled`, `Canceled`, `Duplicate`, `Done`
+
+#### 5.3.2 `polling` (object)
+
+Fields:
+
+- `interval_ms` (integer or string integer)
+  - Default: `30000`
+  - Changes should be re-applied at runtime and affect future tick scheduling without restart.
+
+#### 5.3.3 `workspace` (object)
+
+Fields:
+
+- `root` (path string or `$VAR`)
+  - Default: `<system-temp>/symphony_workspaces`
+  - `~` and strings containing path separators are expanded.
+  - Bare strings without path separators are preserved as-is (relative roots are allowed but
+    discouraged).
+
+#### 5.3.4 `hooks` (object)
+
+Fields:
+
+- `after_create` (multiline shell script string, optional)
+  - Runs only when a workspace directory is newly created.
+  - Failure aborts workspace creation.
+- `before_run` (multiline shell script string, optional)
+  - Runs before each agent attempt after workspace preparation and before launching the coding
+    agent.
+  - Failure aborts the current attempt.
+- `after_run` (multiline shell script string, optional)
+  - Runs after each agent attempt (success, failure, timeout, or cancellation) once the workspace
+    exists.
+  - Failure is logged but ignored.
+- `before_remove` (multiline shell script string, optional)
+  - Runs before workspace deletion if the directory exists.
+  - Failure is logged but ignored; cleanup still proceeds.
+- `timeout_ms` (integer, optional)
+  - Default: `60000`
+  - Applies to all workspace hooks.
+  - Non-positive values should be treated as invalid and fall back to the default.
+  - Changes should be re-applied at runtime for future hook executions.
+
+#### 5.3.5 `agent` (object)
+
+Fields:
+
+- `max_concurrent_agents` (integer or string integer)
+  - Default: `10`
+  - Changes should be re-applied at runtime and affect subsequent dispatch decisions.
+- `max_retry_backoff_ms` (integer or string integer)
+  - Default: `300000` (5 minutes)
+  - Changes should be re-applied at runtime and affect future retry scheduling.
+- `max_concurrent_agents_by_state` (map `state_name -> positive integer`)
+  - Default: empty map.
+  - State keys are normalized (`lowercase`) for lookup.
+  - Invalid entries (non-positive or non-numeric) are ignored.
+
+#### 5.3.6 `codex` (object)
+
+Fields:
+
+For Codex-owned config values such as `approval_policy`, `thread_sandbox`, and
+`turn_sandbox_policy`, supported values are defined by the targeted Codex app-server version.
+Implementors should treat them as pass-through Codex config values rather than relying on a
+hand-maintained enum in this spec. To inspect the installed Codex schema, run
+`codex app-server generate-json-schema --out <dir>` and inspect the relevant definitions referenced
+by `v2/ThreadStartParams.json` and `v2/TurnStartParams.json`. Implementations may validate these
+fields locally if they want stricter startup checks.
+
+- `command` (string shell command)
+  - Default: `codex app-server`
+  - The runtime launches this command via `bash -lc` in the workspace directory.
+  - The launched process must speak a compatible app-server protocol over stdio.
+- `approval_policy` (Codex `AskForApproval` value)
+  - Default: implementation-defined.
+- `thread_sandbox` (Codex `SandboxMode` value)
+  - Default: implementation-defined.
+- `turn_sandbox_policy` (Codex `SandboxPolicy` value)
+  - Default: implementation-defined.
+- `turn_timeout_ms` (integer)
+  - Default: `3600000` (1 hour)
+- `read_timeout_ms` (integer)
+  - Default: `5000`
+- `stall_timeout_ms` (integer)
+  - Default: `300000` (5 minutes)
+  - If `<= 0`, stall detection is disabled.
+
+### 5.4 Prompt Template Contract
+
+The Markdown body of `WORKFLOW.md` is the per-issue prompt template.
+
+Rendering requirements:
+
+- Use a strict template engine (Liquid-compatible semantics are sufficient).
+- Unknown variables must fail rendering.
+- Unknown filters must fail rendering.
+
+Template input variables:
+
+- `issue` (object)
+  - Includes all normalized issue fields, including labels and blockers.
+- `attempt` (integer or null)
+  - `null`/absent on first attempt.
+  - Integer on retry or continuation run.
+
+Fallback prompt behavior:
+
+- If the workflow prompt body is empty, the runtime may use a minimal default prompt
+  (`You are working on an issue from Linear.`).
+- Workflow file read/parse failures are configuration/validation errors and should not silently fall
+  back to a prompt.
+
+### 5.5 Workflow Validation and Error Surface
+
+Error classes:
+
+- `missing_workflow_file`
+- `workflow_parse_error`
+- `workflow_front_matter_not_a_map`
+- `template_parse_error` (during prompt rendering)
+- `template_render_error` (unknown variable/filter, invalid interpolation)
+
+Dispatch gating behavior:
+
+- Workflow file read/YAML errors block new dispatches until fixed.
+- Template errors fail only the affected run attempt.
+
+## 6. Configuration Specification
+
+### 6.1 Source Precedence and Resolution Semantics
+
+Configuration precedence:
+
+1. Workflow file path selection (runtime setting -> cwd default).
+2. YAML front matter values.
+3. Environment indirection via `$VAR_NAME` inside selected YAML values.
+4. Built-in defaults.
+
+Value coercion semantics:
+
+- Path/command fields support:
+  - `~` home expansion
+  - `$VAR` expansion for env-backed path values
+  - Apply expansion only to values intended to be local filesystem paths; do not rewrite URIs or
+    arbitrary shell command strings.
+
+### 6.2 Dynamic Reload Semantics
+
+Dynamic reload is required:
+
+- The software should watch `WORKFLOW.md` for changes.
+- On change, it should re-read and re-apply workflow config and prompt template without restart.
+- The software should attempt to adjust live behavior to the new config (for example polling
+  cadence, concurrency limits, active/terminal states, codex settings, workspace paths/hooks, and
+  prompt content for future runs).
+- Reloaded config applies to future dispatch, retry scheduling, reconciliation decisions, hook
+  execution, and agent launches.
+- Implementations are not required to restart in-flight agent sessions automatically when config
+  changes.
+- Extensions that manage their own listeners/resources (for example an HTTP server port change) may
+  require restart unless the implementation explicitly supports live rebind.
+- Implementations should also re-validate/reload defensively during runtime operations (for example
+  before dispatch) in case filesystem watch events are missed.
+- Invalid reloads should not crash the service; keep operating with the last known good effective
+  configuration and emit an operator-visible error.
+
+### 6.3 Dispatch Preflight Validation
+
+This validation is a scheduler preflight run before attempting to dispatch new work. It validates
+the workflow/config needed to poll and launch workers, not a full audit of all possible workflow
+behavior.
+
+Startup validation:
+
+- Validate configuration before starting the scheduling loop.
+- If startup validation fails, fail startup and emit an operator-visible error.
+
+Per-tick dispatch validation:
+
+- Re-validate before each dispatch cycle.
+- If validation fails, skip dispatch for that tick, keep reconciliation active, and emit an
+  operator-visible error.
+
+Validation checks:
+
+- Workflow file can be loaded and parsed.
+- `tracker.kind` is present and supported.
+- `tracker.api_key` is present after `$` resolution.
+- `tracker.project_slug` is present when required by the selected tracker kind.
+- `codex.command` is present and non-empty.
+
+### 6.4 Config Fields Summary (Cheat Sheet)
+
+This section is intentionally redundant so a coding agent can implement the config layer quickly.
+
+- `tracker.kind`: string, required, currently `linear`
+- `tracker.endpoint`: string, default `https://api.linear.app/graphql` when `tracker.kind=linear`
+- `tracker.api_key`: string or `$VAR`, canonical env `LINEAR_API_KEY` when `tracker.kind=linear`
+- `tracker.project_slug`: string, required when `tracker.kind=linear`
+- `tracker.active_states`: list of strings, default `["Todo", "In Progress"]`
+- `tracker.terminal_states`: list of strings, default `["Closed", "Cancelled", "Canceled", "Duplicate", "Done"]`
+- `polling.interval_ms`: integer, default `30000`
+- `workspace.root`: path, default `<system-temp>/symphony_workspaces`
+- `worker.ssh_hosts` (extension): list of SSH host strings, optional; when omitted, work runs
+  locally
+- `worker.max_concurrent_agents_per_host` (extension): positive integer, optional; shared per-host
+  cap applied across configured SSH hosts
+- `hooks.after_create`: shell script or null
+- `hooks.before_run`: shell script or null
+- `hooks.after_run`: shell script or null
+- `hooks.before_remove`: shell script or null
+- `hooks.timeout_ms`: integer, default `60000`
+- `agent.max_concurrent_agents`: integer, default `10`
+- `agent.max_turns`: integer, default `20`
+- `agent.max_retry_backoff_ms`: integer, default `300000` (5m)
+- `agent.max_concurrent_agents_by_state`: map of positive integers, default `{}`
+- `codex.command`: shell command string, default `codex app-server`
+- `codex.approval_policy`: Codex `AskForApproval` value, default implementation-defined
+- `codex.thread_sandbox`: Codex `SandboxMode` value, default implementation-defined
+- `codex.turn_sandbox_policy`: Codex `SandboxPolicy` value, default implementation-defined
+- `codex.turn_timeout_ms`: integer, default `3600000`
+- `codex.read_timeout_ms`: integer, default `5000`
+- `codex.stall_timeout_ms`: integer, default `300000`
+- `server.port` (extension): integer, optional; enables the optional HTTP server, `0` may be used
+  for ephemeral local bind, and CLI `--port` overrides it
+
+## 7. Orchestration State Machine
+
+The orchestrator is the only component that mutates scheduling state. All worker outcomes are
+reported back to it and converted into explicit state transitions.
+
+### 7.1 Issue Orchestration States
+
+This is not the same as tracker states (`Todo`, `In Progress`, etc.). This is the service's internal
+claim state.
+
+1. `Unclaimed`
+   - Issue is not running and has no retry scheduled.
+
+2. `Claimed`
+   - Orchestrator has reserved the issue to prevent duplicate dispatch.
+   - In practice, claimed issues are either `Running` or `RetryQueued`.
+
+3. `Running`
+   - Worker task exists and the issue is tracked in `running` map.
+
+4. `RetryQueued`
+   - Worker is not running, but a retry timer exists in `retry_attempts`.
+
+5. `Released`
+   - Claim removed because issue is terminal, non-active, missing, or retry path completed without
+     re-dispatch.
+
+Important nuance:
+
+- A successful worker exit does not mean the issue is done forever.
+- The worker may continue through multiple back-to-back coding-agent turns before it exits.
+- After each normal turn completion, the worker re-checks the tracker issue state.
+- If the issue is still in an active state, the worker should start another turn on the same live
+  coding-agent thread in the same workspace, up to `agent.max_turns`.
+- The first turn should use the full rendered task prompt.
+- Continuation turns should send only continuation guidance to the existing thread, not resend the
+  original task prompt that is already present in thread history.
+- Once the worker exits normally, the orchestrator still schedules a short continuation retry
+  (about 1 second) so it can re-check whether the issue remains active and needs another worker
+  session.
+
+### 7.2 Run Attempt Lifecycle
+
+A run attempt transitions through these phases:
+
+1. `PreparingWorkspace`
+2. `BuildingPrompt`
+3. `LaunchingAgentProcess`
+4. `InitializingSession`
+5. `StreamingTurn`
+6. `Finishing`
+7. `Succeeded`
+8. `Failed`
+9. `TimedOut`
+10. `Stalled`
+11. `CanceledByReconciliation`
+
+Distinct terminal reasons are important because retry logic and logs differ.
+
+### 7.3 Transition Triggers
+
+- `Poll Tick`
+  - Reconcile active runs.
+  - Validate config.
+  - Fetch candidate issues.
+  - Dispatch until slots are exhausted.
+
+- `Worker Exit (normal)`
+  - Remove running entry.
+  - Update aggregate runtime totals.
+  - Schedule continuation retry (attempt `1`) after the worker exhausts or finishes its in-process
+    turn loop.
+
+- `Worker Exit (abnormal)`
+  - Remove running entry.
+  - Update aggregate runtime totals.
+  - Schedule exponential-backoff retry.
+
+- `Codex Update Event`
+  - Update live session fields, token counters, and rate limits.
+
+- `Retry Timer Fired`
+  - Re-fetch active candidates and attempt re-dispatch, or release claim if no longer eligible.
+
+- `Reconciliation State Refresh`
+  - Stop runs whose issue states are terminal or no longer active.
+
+- `Stall Timeout`
+  - Kill worker and schedule retry.
+
+### 7.4 Idempotency and Recovery Rules
+
+- The orchestrator serializes state mutations through one authority to avoid duplicate dispatch.
+- `claimed` and `running` checks are required before launching any worker.
+- Reconciliation runs before dispatch on every tick.
+- Restart recovery is tracker-driven and filesystem-driven (no durable orchestrator DB required).
+- Startup terminal cleanup removes stale workspaces for issues already in terminal states.
+
+## 8. Polling, Scheduling, and Reconciliation
+
+### 8.1 Poll Loop
+
+At startup, the service validates config, performs startup cleanup, schedules an immediate tick, and
+then repeats every `polling.interval_ms`.
+
+The effective poll interval should be updated when workflow config changes are re-applied.
+
+Tick sequence:
+
+1. Reconcile running issues.
+2. Run dispatch preflight validation.
+3. Fetch candidate issues from tracker using active states.
+4. Sort issues by dispatch priority.
+5. Dispatch eligible issues while slots remain.
+6. Notify observability/status consumers of state changes.
+
+If per-tick validation fails, dispatch is skipped for that tick, but reconciliation still happens
+first.
+
+### 8.2 Candidate Selection Rules
+
+An issue is dispatch-eligible only if all are true:
+
+- It has `id`, `identifier`, `title`, and `state`.
+- Its state is in `active_states` and not in `terminal_states`.
+- It is not already in `running`.
+- It is not already in `claimed`.
+- Global concurrency slots are available.
+- Per-state concurrency slots are available.
+- Blocker rule for `Todo` state passes:
+  - If the issue state is `Todo`, do not dispatch when any blocker is non-terminal.
+
+Sorting order (stable intent):
+
+1. `priority` ascending (1..4 are preferred; null/unknown sorts last)
+2. `created_at` oldest first
+3. `identifier` lexicographic tie-breaker
+
+### 8.3 Concurrency Control
+
+Global limit:
+
+- `available_slots = max(max_concurrent_agents - running_count, 0)`
+
+Per-state limit:
+
+- `max_concurrent_agents_by_state[state]` if present (state key normalized)
+- otherwise fallback to global limit
+
+The runtime counts issues by their current tracked state in the `running` map.
+
+Optional SSH host limit:
+
+- When `worker.max_concurrent_agents_per_host` is set, each configured SSH host may run at most
+  that many concurrent agents at once.
+- Hosts at that cap are skipped for new dispatch until capacity frees up.
+
+### 8.4 Retry and Backoff
+
+Retry entry creation:
+
+- Cancel any existing retry timer for the same issue.
+- Store `attempt`, `identifier`, `error`, `due_at_ms`, and new timer handle.
+
+Backoff formula:
+
+- Normal continuation retries after a clean worker exit use a short fixed delay of `1000` ms.
+- Failure-driven retries use `delay = min(10000 * 2^(attempt - 1), agent.max_retry_backoff_ms)`.
+- Power is capped by the configured max retry backoff (default `300000` / 5m).
+
+Retry handling behavior:
+
+1. Fetch active candidate issues (not all issues).
+2. Find the specific issue by `issue_id`.
+3. If not found, release claim.
+4. If found and still candidate-eligible:
+   - Dispatch if slots are available.
+   - Otherwise requeue with error `no available orchestrator slots`.
+5. If found but no longer active, release claim.
+
+Note:
+
+- Terminal-state workspace cleanup is handled by startup cleanup and active-run reconciliation
+  (including terminal transitions for currently running issues).
+- Retry handling mainly operates on active candidates and releases claims when the issue is absent,
+  rather than performing terminal cleanup itself.
+
+### 8.5 Active Run Reconciliation
+
+Reconciliation runs every tick and has two parts.
+
+Part A: Stall detection
+
+- For each running issue, compute `elapsed_ms` since:
+  - `last_codex_timestamp` if any event has been seen, else
+  - `started_at`
+- If `elapsed_ms > codex.stall_timeout_ms`, terminate the worker and queue a retry.
+- If `stall_timeout_ms <= 0`, skip stall detection entirely.
+
+Part B: Tracker state refresh
+
+- Fetch current issue states for all running issue IDs.
+- For each running issue:
+  - If tracker state is terminal: terminate worker and clean workspace.
+  - If tracker state is still active: update the in-memory issue snapshot.
+  - If tracker state is neither active nor terminal: terminate worker without workspace cleanup.
+- If state refresh fails, keep workers running and try again on the next tick.
+
+### 8.6 Startup Terminal Workspace Cleanup
+
+When the service starts:
+
+1. Query tracker for issues in terminal states.
+2. For each returned issue identifier, remove the corresponding workspace directory.
+3. If the terminal-issues fetch fails, log a warning and continue startup.
+
+This prevents stale terminal workspaces from accumulating after restarts.
+
+## 9. Workspace Management and Safety
+
+### 9.1 Workspace Layout
+
+Workspace root:
+
+- `workspace.root` (normalized path; the current config layer expands path-like values and preserves
+  bare relative names)
+
+Per-issue workspace path:
+
+- `<workspace.root>/<sanitized_issue_identifier>`
+
+Workspace persistence:
+
+- Workspaces are reused across runs for the same issue.
+- Successful runs do not auto-delete workspaces.
+
+### 9.2 Workspace Creation and Reuse
+
+Input: `issue.identifier`
+
+Algorithm summary:
+
+1. Sanitize identifier to `workspace_key`.
+2. Compute workspace path under workspace root.
+3. Ensure the workspace path exists as a directory.
+4. Mark `created_now=true` only if the directory was created during this call; otherwise
+   `created_now=false`.
+5. If `created_now=true`, run `after_create` hook if configured.
+
+Notes:
+
+- This section does not assume any specific repository/VCS workflow.
+- Workspace preparation beyond directory creation (for example dependency bootstrap, checkout/sync,
+  code generation) is implementation-defined and is typically handled via hooks.
+
+### 9.3 Optional Workspace Population (Implementation-Defined)
+
+The spec does not require any built-in VCS or repository bootstrap behavior.
+
+Implementations may populate or synchronize the workspace using implementation-defined logic and/or
+hooks (for example `after_create` and/or `before_run`).
+
+Failure handling:
+
+- Workspace population/synchronization failures return an error for the current attempt.
+- If failure happens while creating a brand-new workspace, implementations may remove the partially
+  prepared directory.
+- Reused workspaces should not be destructively reset on population failure unless that policy is
+  explicitly chosen and documented.
+
+### 9.4 Workspace Hooks
+
+Supported hooks:
+
+- `hooks.after_create`
+- `hooks.before_run`
+- `hooks.after_run`
+- `hooks.before_remove`
+
+Execution contract:
+
+- Execute in a local shell context appropriate to the host OS, with the workspace directory as
+  `cwd`.
+- On POSIX systems, `sh -lc <script>` (or a stricter equivalent such as `bash -lc <script>`) is a
+  conforming default.
+- Hook timeout uses `hooks.timeout_ms`; default: `60000 ms`.
+- Log hook start, failures, and timeouts.
+
+Failure semantics:
+
+- `after_create` failure or timeout is fatal to workspace creation.
+- `before_run` failure or timeout is fatal to the current run attempt.
+- `after_run` failure or timeout is logged and ignored.
+- `before_remove` failure or timeout is logged and ignored.
+
+### 9.5 Safety Invariants
+
+This is the most important portability constraint.
+
+Invariant 1: Run the coding agent only in the per-issue workspace path.
+
+- Before launching the coding-agent subprocess, validate:
+  - `cwd == workspace_path`
+
+Invariant 2: Workspace path must stay inside workspace root.
+
+- Normalize both paths to absolute.
+- Require `workspace_path` to have `workspace_root` as a prefix directory.
+- Reject any path outside the workspace root.
+
+Invariant 3: Workspace key is sanitized.
+
+- Only `[A-Za-z0-9._-]` allowed in workspace directory names.
+- Replace all other characters with `_`.
+
+## 10. Agent Runner Protocol (Coding Agent Integration)
+
+This section defines the language-neutral contract for integrating a coding agent app-server.
+
+Compatibility profile:
+
+- The normative contract is message ordering, required behaviors, and the logical fields that must
+  be extracted (for example session IDs, completion state, approval handling, and usage/rate-limit
+  telemetry).
+- Exact JSON field names may vary slightly across compatible app-server versions.
+- Implementations should tolerate equivalent payload shapes when they carry the same logical
+  meaning, especially for nested IDs, approval requests, user-input-required signals, and
+  token/rate-limit metadata.
+
+### 10.1 Launch Contract
+
+Subprocess launch parameters:
+
+- Command: `codex.command`
+- Invocation: `bash -lc <codex.command>`
+- Working directory: workspace path
+- Stdout/stderr: separate streams
+- Framing: line-delimited protocol messages on stdout (JSON-RPC-like JSON per line)
+
+Notes:
+
+- The default command is `codex app-server`.
+- Approval policy, cwd, and prompt are expressed in the protocol messages in Section 10.2.
+
+Recommended additional process settings:
+
+- Max line size: 10 MB (for safe buffering)
+
+### 10.2 Session Startup Handshake
+
+
+1. `initialize` request
+   - Params include:
+     - `clientInfo` object (for example `{name, version}`)
+     - `capabilities` object (may be empty)
+   - If the targeted Codex app-server requires capability negotiation for dynamic tools, include the
+     necessary capability flag(s) here.
+   - Wait for response (`read_timeout_ms`)
+2. `initialized` notification
+3. `thread/start` request
+   - Params include:
+     - `approvalPolicy` = implementation-defined session approval policy value
+     - `sandbox` = implementation-defined session sandbox value
+     - `cwd` = absolute workspace path
+     - If optional client-side tools are implemented, include their advertised tool specs using the
+       protocol mechanism supported by the targeted Codex app-server version.
+4. `turn/start` request
+   - Params include:
+     - `threadId`
+     - `input` = single text item containing rendered prompt for the first turn, or continuation
+       guidance for later turns on the same thread
+     - `cwd`
+     - `title` = `<issue.identifier>: <issue.title>`
+     - `approvalPolicy` = implementation-defined turn approval policy value
+     - `sandboxPolicy` = implementation-defined object-form sandbox policy payload when required by
+       the targeted app-server version
+
+Session identifiers:
+
+- Read `thread_id` from `thread/start` result `result.thread.id`
+- Read `turn_id` from each `turn/start` result `result.turn.id`
+- Emit `session_id = "<thread_id>-<turn_id>"`
+- Reuse the same `thread_id` for all continuation turns inside one worker run
+
+### 10.3 Streaming Turn Processing
+
+The client reads line-delimited messages until the turn terminates.
+
+Completion conditions:
+
+- `turn/completed` -> success
+- `turn/failed` -> failure
+- `turn/cancelled` -> failure
+- turn timeout (`turn_timeout_ms`) -> failure
+- subprocess exit -> failure
+
+Continuation processing:
+
+- If the worker decides to continue after a successful turn, it should issue another `turn/start`
+  on the same live `threadId`.
+- The app-server subprocess should remain alive across those continuation turns and be stopped only
+  when the worker run is ending.
+
+Line handling requirements:
+
+- Read protocol messages from stdout only.
+- Buffer partial stdout lines until newline arrives.
+- Attempt JSON parse on complete stdout lines.
+- Stderr is not part of the protocol stream:
+  - ignore it or log it as diagnostics
+  - do not attempt protocol JSON parsing on stderr
+
+### 10.4 Emitted Runtime Events (Upstream to Orchestrator)
+
+The app-server client emits structured events to the orchestrator callback. Each event should
+include:
+
+- `event` (enum/string)
+- `timestamp` (UTC timestamp)
+- `codex_app_server_pid` (if available)
+- optional `usage` map (token counts)
+- payload fields as needed
+
+Important emitted events may include:
+
+- `session_started`
+- `startup_failed`
+- `turn_completed`
+- `turn_failed`
+- `turn_cancelled`
+- `turn_ended_with_error`
+- `turn_input_required`
+- `approval_auto_approved`
+- `unsupported_tool_call`
+- `notification`
+- `other_message`
+- `malformed`
+
+### 10.5 Approval, Tool Calls, and User Input Policy
+
+Approval, sandbox, and user-input behavior is implementation-defined.
+
+Policy requirements:
+
+- Each implementation should document its chosen approval, sandbox, and operator-confirmation
+  posture.
+- Approval requests and user-input-required events must not leave a run stalled indefinitely. An
+  implementation should either satisfy them, surface them to an operator, auto-resolve them, or
+  fail the run according to its documented policy.
+
+Example high-trust behavior:
+
+- Auto-approve command execution approvals for the session.
+- Auto-approve file-change approvals for the session.
+- Treat user-input-required turns as hard failure.
+
+Unsupported dynamic tool calls:
+
+- Supported dynamic tool calls that are explicitly implemented and advertised by the runtime should
+  be handled according to their extension contract.
+- If the agent requests a dynamic tool call (`item/tool/call`) that is not supported, return a tool
+  failure response and continue the session.
+- This prevents the session from stalling on unsupported tool execution paths.
+
+Optional client-side tool extension:
+
+- An implementation may expose a limited set of client-side tools to the app-server session.
+- Current optional standardized tool: `linear_graphql`.
+- If implemented, supported tools should be advertised to the app-server session during startup
+  using the protocol mechanism supported by the targeted Codex app-server version.
+- Unsupported tool names should still return a failure result and continue the session.
+
+`linear_graphql` extension contract:
+
+- Purpose: execute a raw GraphQL query or mutation against Linear using Symphony's configured
+  tracker auth for the current session.
+- Availability: only meaningful when `tracker.kind == "linear"` and valid Linear auth is configured.
+- Preferred input shape:
+
+  ```json
+  {
+    "query": "single GraphQL query or mutation document",
+    "variables": {
+      "optional": "graphql variables object"
+    }
+  }
+  ```
+
+- `query` must be a non-empty string.
+- `query` must contain exactly one GraphQL operation.
+- `variables` is optional and, when present, must be a JSON object.
+- Implementations may additionally accept a raw GraphQL query string as shorthand input.
+- Execute one GraphQL operation per tool call.
+- If the provided document contains multiple operations, reject the tool call as invalid input.
+- `operationName` selection is intentionally out of scope for this extension.
+- Reuse the configured Linear endpoint and auth from the active Symphony workflow/runtime config; do
+  not require the coding agent to read raw tokens from disk.
+- Tool result semantics:
+  - transport success + no top-level GraphQL `errors` -> `success=true`
+  - top-level GraphQL `errors` present -> `success=false`, but preserve the GraphQL response body
+    for debugging
+  - invalid input, missing auth, or transport failure -> `success=false` with an error payload
+- Return the GraphQL response or error payload as structured tool output that the model can inspect
+  in-session.
+
+Illustrative responses (equivalent payload shapes are acceptable if they preserve the same outcome):
+
+```json
+{"id":"<approval-id>","result":{"approved":true}}
+{"id":"<tool-call-id>","result":{"success":false,"error":"unsupported_tool_call"}}
+
+
+
+(沒有列出所有內容在這....)
+```
+
+
+
 
 
 
 The reference implementation is written in Elixir—because when code is effectively free, you can finally pick languages for their strengths, like Elixir's concurrency—but the core idea can be expressed in a simple Markdown document. We encourage you to point your favorite coding agent at the spec and have it implement its own version.
+參考實作是用 Elixir 寫的——因為當程式碼真正自由時，你終於可以根據語言的優勢來選擇，例如 Elixir 的並發特性——但其核心思想可以用簡單的 Markdown 文件來表達。我們鼓勵你使用你最喜歡的編碼助手來查看規範，並讓它實現自己的版本。
 
 The first version of Symphony was just a Codex session running in `tmux`, polling Linear and spawning sub-agents for new tasks. It worked, but it wasn’t particularly reliable. The second version lived inside our main project repository, which was built with agents in mind. We had already built the agent harness to give agents the skills and context to do high quality work in this repo, so Symphony simply connects it all.
+Symphony 的第一個版本只是一個執行在 Codex 中的會話`tmux`，它輪詢 Linear 並產生子代理程式來執行新任務。雖然它能工作，但穩定性不高。第二個版本則部署在我們主專案倉庫中，該倉庫在設計之初就考慮到了代理程式的使用。我們已經建立了代理框架，為代理提供完成高品質工作所需的技能和上下文，因此 Symphony 的作用只是將所有這些連接起來。
 
 Once the basic functionality existed, we used Symphony to build Symphony.
+基本功能實現後，我們利用 Symphony 建構了 Symphony。
 
 When we internally demoed the system managing tasks and attaching its proof-of-work video, the reaction was overwhelmingly positive: our Symphony project channel grew, and teams across the organization started using it organically. Internal product market fit is a prerequisite for launching externally at OpenAI. Based on the usage we saw at OpenAI, it became clear we should share Symphony beyond company walls.
+當我們內部示範系統如何管理任務並附上工作量證明影片時，反應非常正面：我們的 Symphony 專案頻道迅速發展，公司各團隊也開始自發性地使用它。在 OpenAI，內部產品市場契合度是對外發布的前提條件。基於我們在 OpenAI 內部觀察到的使用情況，我們意識到應該將 Symphony 分享給公司以外的使用者。
 
 So we extracted the idea into a standalone `SPEC.md` and asked Codex to implement it. For the reference implementation, we chose Elixir, a relatively niche language with excellent primitives for orchestrating and supervising concurrent processes. Codex built the Elixir implementation in one shot, and we kept iterating on both spec and implementation from there. To polish the spec, we even asked Codex to implement it in several other languages—TypeScript, Go, Rust, Java, Python—and use the results to identify ambiguities and simplify the system. It succeeded in every language.
+因此，我們將這個想法提煉成一個獨立的程序`SPEC.md`，並委託 Codex 來實現。對於參考實現，我們選擇了 Elixir，這是一種相對小眾的語言，但它擁有出色的並發進程編排和監控原語。 Codex 一次完成了 Elixir 的實現，之後我們不斷迭代完善規範和實現。為了進一步完善規範，我們甚至要求 Codex 用其他幾種語言——TypeScript、Go、Rust、Java 和 Python——進行實現，並利用結果來識別歧義並簡化系統。最終，Codex 在每種語言中都成功實現了該程式。
 
 Through the process of building Symphony, we removed a lot of incidental complexity, like dependencies on specific repositories or Linear MCP. Symphony no longer depends on our internal repositories or workflows. The core approach became simple:
+在建構Symphony的過程中，我們消除了許多不必要的複雜性，例如對特定程式碼庫或 Linear MCP 的依賴。 Symphony 不再依賴我們的內部程式碼庫或工作流程。核心方法變簡單明了：
 
 > For every open task, guarantee that an agent is running in its own workspace.
+> 對於每個未完成的任務，確保代理程式在其自身的工作空間中運作。
 
 In addition to helping with the active work, the development workflow is now something agents know and follow. The development workflow—work on an issue, check out a repo, put it in progress so the PM knows it’s being worked on, add the PR, move it to the **Review** status, attach videos, etc.—is now captured in a simple `WORKFLOW.md` file. All of this is a process that humans followed, but it was never documented. Rather than relying on this implicit set of steps, we now document it, and Symphony ensures agents follow it. This lets us build agents that work alongside us. If we decide that agents should also attach self-reflection to finished work, we’ll add that to the `WORKFLOW.md`, and Symphony will guide the agents to that step.
+除了協助實際工作之外，開發工作流程現在也為智能體所熟知和遵循。開發工作流程——處理問題、檢出程式碼庫、將其標記為進行中以便專案經理了解其進度、添加 PR、將其移至審核**狀態**、附加影片等等——現在都記錄在一個簡單的`WORKFLOW.md`文件中。所有這些流程以前都是人工操作，但從未被記錄下來。現在，我們不再依賴這套隱式的步驟，而是將其記錄下來，Symphony 會確保智能體遵循這些步驟。這使我們能夠建立與我們協同工作的智能體。如果我們決定智能體也應該在完成的工作中添加自我反思，我們會將其添加到文件中，`WORKFLOW.md`Symphony 將引導智能體完成該步驟。
 
 We also got to use Codex in [app server mode⁠(opens in a new window)](https://developers.openai.com/codex/app-server/), a built-in headless mode for Codex. This mode allowed us to run Codex and talk to it programmatically via a well documented JSON-RPC API for things like starting a thread or reacting to turns. It’s more convenient and scalable than trying to interact with Codex via CLI or live `tmux` sessions.
+[我們也得以在應用程式伺服器模式](https://developers.openai.com/codex/app-server/)下使用 Codex [。](https://developers.openai.com/codex/app-server/)[（在新視窗中開啟）](https://developers.openai.com/codex/app-server/)Codex 內建了一個無頭模式。此模式允許我們透過文件完善的 JSON-RPC API 以程式設計方式運行 Codex 並與之交互，例如啟動線程或回應回合。與透過 CLI 或即時`tmux`會話與 Codex 互動相比，這種方式更加便捷且可擴展。
 
 Codex App Server was a perfect fit for our use case: we take advantage of the harness Codex provides while having knobs and hooks to plug into. For example, to avoid exposing the Linear access token to subagents, we use [dynamic tool calls⁠(opens in a new window)](https://developers.openai.com/codex/app-server/#dynamic-tool-calls-experimental) to expose the raw `linear_graphql` function that executes arbitrary requests against Linear, without relying on MCP or exposing the access token to containers.
+Codex App Server 非常適合我們的用例：我們利用了 Codex 提供的框架，同時也擁有可供我們自行整合的各種功能。例如，為了避免將 Linear 存取權令牌暴露給子代理，我們使用了[動態工具呼叫。（在新視窗中開啟）](https://developers.openai.com/codex/app-server/#dynamic-tool-calls-experimental)公開`linear_graphql`對 Linear 執行任意請求的原始函數，而不依賴 MCP 或將存取權杖暴露給容器。
 
+
+### 下一步是什麼？
 ### What’s next
 
 Symphony is an intentionally minimal orchestration layer. We’re open sourcing it to demonstrate the power of Codex App Server when paired with different workflow tools, like Linear. As such, we don’t plan to maintain Symphony as a standalone product. Think of it as a reference implementation. Similar to how many developers pointed their coding agents at the harness engineering post to scaffold their repositories, we hope you point your favorite coding agent at the Symphony [spec⁠(opens in a new window)](https://github.com/openai/symphony/blob/main/SPEC.md) and [repository⁠(opens in a new window)](https://github.com/openai/symphony) to build your own versions tailored to your environments.
+Symphony 是一個刻意簡化的編排層。我們將其開源，旨在展示 Codex App Server 與 Linear 等不同工作流程工具結合使用的強大功能。因此，我們不打算將 Symphony 作為獨立產品進行維護。您可以將其視為一個參考實作。就像許多開發者引導他們的編碼工具參考框架工程文章來建立程式碼庫一樣，我們希望您也能引導您常用的編碼工具參考 Symphony[規格。（在新視窗中開啟）](https://github.com/openai/symphony/blob/main/SPEC.md)和[儲存庫（在新視窗中開啟）](https://github.com/openai/symphony)建立適合您環境的自訂版本。
 
 The power comes from Codex and its app server. Symphony was a way to connect Codex to Linear, two things we already used, to solve the work management problem. As coding agents become better at reasoning and following instructions, we suspect the bottleneck at other companies will shift from writing code toward managing agentic work, too. The exciting part is that the barrier to experimenting with these coding agent systems is now surprisingly low. You can just build things with Codex.
+其強大功能源自 Codex 及其應用程式伺服器。 Symphony 將 Codex 和 Linear（我們之前已在使用的兩款產品）連接起來，從而解決了工作管理問題。隨著編碼代理在推理和指令執行方面不斷進步，我們預計其他公司的瓶頸也將從編寫程式碼轉移到管理代理工作。令人興奮的是，如今嘗試這些程式設計代理系統的門檻出奇地低。您只需使用 Codex 即可輕鬆建立各種應用程式。
 
-### Community shoutouts
-
-We’re thrilled to see the engineering community using Symphony in the weeks since release, garnering over [15K GitHub stars⁠(opens in a new window)](https://github.com/openai/symphony) as of April 23.
 
 
 
@@ -1629,6 +2769,136 @@ Additionally, this demo is optimized for full-stack web app development. A futur
 強調工程師管理 AI Agents、評估 AI 產生的程式碼，以及保持技術判斷力的重要性
 ```
 https://blog.github.com/ai-and-ml/ai-is-rewriting-the-developer-career-ladder-heres-how-to-stand-out/?utm_source=chatgpt.com
+
+# 人工智慧正在改變開發人員的工作。以下三項技能需要加強。
+# AI is changing developer work. Here are three skills to strengthen.
+
+Learn to direct AI agents, critically review their output, and keep technical judgment at the center of your workflow.
+學習如何指導人工智慧代理，批判性地審查其產出，並將技術判斷置於工作流程的核心。
+
+![Decorative header image with a Copilot logo and the phrase 'Branching Out_'](https://blog.github.com/wp-content/uploads/2026/03/branchingout.png)
+
+AI is changing how developers work and apply their skills. Writing code is still essential, but developers increasingly need to know how to direct AI, evaluate its output, communicate tradeoffs, and make sound technical decisions.
+人工智慧正在改變開發者的工作方式和技能運用方式。編寫程式碼仍然至關重要，但開發者越來越需要了解如何指導人工智慧、評估其輸出、溝通權衡取捨並做出合理的技術決策。
+
+The good news? You can start preparing today. Here’s where to focus:
+好消息是？你可以從今天開始準備。以下是需要重點關注的面向：
+
+
+## 技巧一：學會駕馭人工智慧，而不僅僅是使用它。
+## Tip #1: Learn to direct AI, not just use it.
+
+AI is changing what execution looks like. Increasingly, great execution means defining the problem clearly, providing the right context, evaluating AI-generated code, and deciding what’s ready to ship. As AI agents take on more of the implementation, these skills become even more valuable.
+人工智慧正在改變執行的模式。如今，高效率的執行越來越意味著清楚地定義問題、提供適當的背景資訊、評估人工智慧產生的程式碼，並決定哪些內容可以發布。隨著人工智慧代理承擔越來越多的實現工作，這些技能變得越發重要。
+
+For example, imagine you’re asked to add a new authentication flow.
+例如，假設您被要求新增一個新的身份驗證流程。
+
+A traditional workflow might look like this:
+傳統工作流程可能如下圖所示：
+
+```
+Task: Add authentication  
+
+→ Create branch  
+→ Write code  
+→ Run tests  
+→ Open pull request
+```
+
+As AI tools become more capable and more deeply integrated into day-to-day workflows, those same skills can help you coordinate multiple AI agents. Your workflow might look more like this:
+隨著人工智慧工具功能日益強大，並與日常工作流程深度融合，這些技能同樣可以幫助您協調多個人工智慧代理。您的工作流程可能如下所示：
+
+```
+Workspace: Add authentication  
+
+Agent 1 ✓ Authentication ready for review 
+Agent 2 ✓ Documentation draft ready  
+Agent 3 ✓ Test suite ready
+```
+
+Notice what changed. You’re still responsible for the outcome, but you’re spending less time implementing every piece yourself. Instead, you’re defining the work, reviewing outputs, and making the technical decisions that bring everything together.
+注意一下變化。你仍然要對結果負責，但你花在親自執行每個步驟的時間減少了。取而代之的是，你負責定義工作內容、審核成果，並做出將所有環節整合起來的技術決策。
+
+**Takeaway:** Learn to direct AI agents.
+**重點：**學習如何指導人工智慧代理。
+
+[Start your first agent session >](https://docs.github.com/copilot/how-tos/github-copilot-app/getting-started/)
+
+
+## 提示二：不要相信人工智慧的第一個答案
+## Tip #2: Don’t trust AI’s first answer
+
+AI can generate impressive solutions in seconds, but the first answer isn’t always the best. Your experience writing clean, maintainable code can help you evaluate AI’s output.
+人工智慧可以在幾秒鐘內產生令人印象深刻的解決方案，但第一個答案並不總是最佳答案。您編寫簡潔、易於維護的程式碼的經驗可以幫助您評估人工智慧的輸出結果。
+
+Ask a second AI model to critique the first model’s work, then use your own judgment to evaluate both responses.
+請第二個 AI 模型對第一個模型的工作進行評價，然後運用你自己的判斷力來評價這兩個模型的評價結果。
+
+Here’s a prompt that shows what that might look like in practice:
+下面這個例子可以說明它在實務上可能會是什麼樣子：
+
+```
+"Write a SQL query that returns each customer's most recent order." 
+↓ 
+AI Model #1 
+✓ Generates the query 
+↓ 
+AI Model #2 (Critique) 
+⚠ Doesn't handle duplicate timestamps 
+⚠ Missing index recommendation 
+⚠ May perform poorly on large tables
+```
+
+Different AI models have different strengths and blind spots. That’s why GitHub Copilot’s built-in **Rubber Duck agent** uses a second model to critique plans, code, and tests before you move forward. A second perspective often catches issues the first model misses.
+不同的AI模型各有優勢和盲點。因此，GitHub Copilot內建的**Rubber Duck代理**會使用第二個模型來評估計畫、程式碼和測試，然後再繼續推進。第二個模型的視角往往能發現第一個模型遺漏的問題。
+
+**Takeaway:** Trust AI enough to use it but not enough to skip review.
+**重點：**要足夠信任人工智慧並加以利用，但不要信任到可以跳過審查。
+
+
+## 技巧三：利用人工智慧解決更大的問題
+## Tip #3: Use AI to solve bigger problems
+
+When AI saves implementation time, developers can use that time to tackle broader problems: understanding customer needs, evaluating tradeoffs, designing better systems, and making technical decisions that AI can’t make for them.
+人工智慧節省了實施時間，開發人員可以利用這些時間來解決更廣泛的問題：了解客戶需求、評估權衡取捨、設計更好的系統以及做出人工智慧無法為他們做出的技術決策。
+
+For example: 例如：
+
+```
+Issue #4821 
+Title: Add dark mode 
+
+AI 
+
+✓ Build implementation 
+✓ Generate tests 
+✓ Update documentation 
+
+Developer checklist 
+
+☐ Validate customer problem 
+☐ Review architectural tradeoffs 
+☐ Check accessibility 
+☐ Define success metrics 
+☐ Approve solution 
+```
+
+As AI takes on more implementation work, the skills that distinguish great engineers become even more important: exercising sound judgment, balancing tradeoffs, and solving the right problems.
+隨著人工智慧承擔越來越多的實施工作，優秀工程師所具備的技能變得更加重要：做出合理的判斷、權衡利弊、解決正確的問題。
+
+**Takeaway:** Let AI handle more of the implementation so you can spend more time building the judgment that helps teams make better decisions.
+**重點：**讓 AI 處理更多實作工作，這樣你就可以花更多時間培養判斷力，幫助團隊做出更好的決策。
+
+
+## 底線
+## The bottom line 
+
+As developer workflows evolve, learning to work effectively with AI—and strengthening your own technical judgment—can help you adapt.
+隨著開發者工作流程的演變，學習如何有效地與人工智慧合作，並增強自身的技術判斷力，可以幫助你適應變化。
+
+[Put these ideas in practice >](https://docs.github.com/copilot/how-tos/github-copilot-app/getting-started/)
+
 
 
 
