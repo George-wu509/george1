@@ -1082,7 +1082,6 @@ So instead of treating `AGENTS.md` as the encyclopedia, we treat it as **the tab
 ==🟢The repository’s knowledge base lives in a structured `docs/` directory treated as the system of record. A short `AGENTS.md` (roughly 100 lines) is injected into context and serves primarily as a map==, with pointers to deeper sources of truth elsewhere.
 該儲存庫的知識庫儲存在一個結構化的docs/目錄中，該目錄被視為記錄系統。一個簡短的AGENTS.md文檔（大約 100 行）被插入到上下文中，主要用作映射，並提供指向其他更深層權威來源的連結
 
-#### Plain text
 ```
 AGENTS.md
 ARCHITECTURE.md
@@ -1117,16 +1116,16 @@ docs/
 In-repository knowledge store layout. 
 儲存庫內知識儲存佈局
 
-Design documentation is catalogued and indexed, including verification status and a set of core beliefs that define agent-first operating principles. [Architecture documentation⁠(opens in a new window)](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html) provides a top-level map of domains and package layering. A quality document grades each product domain and architectural layer, tracking gaps over time.
+==🟢Design documentation== is catalogued and indexed, including verification status and a set of core beliefs that define agent-first operating principles. ==🟢ARCHITECTURE.md== [Architecture documentation⁠(opens in a new window)](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html) provides a top-level map of domains and package layering. A ==🟢quality document== grades each product domain and architectural layer, tracking gaps over time.
 設計文件已編入目錄並建立索引，其中包括驗證狀態和一套定義以代理為先的運行原則的核心理念。[架構](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html)[文檔（在新視窗中開啟）](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html)提供領域和軟體包分層的頂層映射圖。品質文件對每個產品領域和架構層進行評級，並追蹤隨時間推移出現的差距。
 
-Plans are treated as first-class artifacts. Ephemeral lightweight plans are used for small changes, while complex work is captured in [execution plans⁠(opens in a new window)](https://cookbook.openai.com/articles/codex_exec_plans) with progress and decision logs that are checked into the repository. Active plans, completed plans, and known technical debt are all versioned and co-located, allowing agents to operate without relying on external context.
+==🟢Plans== are treated as first-class artifacts. Ephemeral lightweight plans are used for small changes, while complex work is captured in [execution plans⁠(opens in a new window)](https://cookbook.openai.com/articles/codex_exec_plans) with ==🟢progress and decision logs== that are checked into the repository. Active plans, completed plans, and known technical debt are all versioned and co-located, allowing agents to operate without relying on external context.
 計劃被視為一級文件。輕量級的臨時計劃用於小的變更，而複雜的工作則記錄在[執行計劃中。（在新視窗中開啟）](https://cookbook.openai.com/articles/codex_exec_plans)進度和決策日誌會提交到程式碼庫。所有活動計劃、已完成計劃和已知技術債務都已進行版本控制並集中存儲，這使得代理無需依賴外部環境即可運行。
 
-This enables **progressive disclosure**: agents start with a small, stable entry point and are taught where to look next, rather than being overwhelmed up front.
+This enables **progressive disclosure**: ==🟡agents start with a small, stable entry point and are taught where to look next==, rather than being overwhelmed up front.
 這使得**資訊揭露能夠循序漸進**：經紀人從一個較小的、穩定的切入點開始，並被教導下一步該關注什麼，而不是一開始就被資訊淹沒。
 
-We enforce this mechanically. Dedicated linters and CI jobs validate that the knowledge base is up to date, cross-linked, and structured correctly. A recurring “doc-gardening” agent scans for stale or obsolete documentation that does not reflect the real code behavior and opens fix-up pull requests.
+We enforce this mechanically. ==🟡Dedicated linters and CI jobs validate that the knowledge base is up to date, cross-linked, and structured correctly==. A recurring ==🟢“doc-gardening” agent== scans for stale or obsolete documentation that does not reflect the real code behavior and opens fix-up pull requests.
 我們透過機制強制執行這項流程。專用的程式碼檢查工具和持續整合 (CI) 作業會驗證知識庫是否保持最新、相互連結且結構正確。一個定期運行的「文檔維護」代理程式會掃描過時或失效的文檔，這些文檔無法反映實際程式碼行為，並會建立修復拉取請求。
 
 
@@ -1136,24 +1135,24 @@ We enforce this mechanically. Dedicated linters and CI jobs validate that the kn
 As the codebase evolved, Codex’s framework for design decisions needed to evolve, too.
 隨著程式碼庫的演進，Codex 的設計決策架構也需要隨之演進。
 
-Because the repository is entirely agent-generated, it’s optimized first for _Codex’s_ _legibility_. In the same way teams aim to improve navigability of their code for new engineering hires, our human engineers’ goal was making it possible for an agent to reason about the full business domain **directly from the repository itself.**
-由於程式碼庫完全由智能體生成，因此首先針對_Codex 的__可讀性_進行了最佳化。就像團隊致力於提升程式碼對新工程師的易用性一樣，我們的工程師的目標是讓智能體能夠**直接從程式碼庫推斷出完整的業務領域。**
+Because the repository is entirely agent-generated, it’s optimized first for _Codex’s_ _legibility_. In the same way teams aim to improve navigability of their code for new engineering hires, our human engineers’ goal was ==🟢making it possible for an agent to reason about the full business domain **directly from the repository itself==.**
+由於程式碼庫完全由智能體生成，因此首先針對Codex的可讀性進行了最佳化。就像團隊致力於提升程式碼對新工程師的易用性一樣，我們的工程師的目標是讓智能體能夠**直接從程式碼庫推斷出完整的業務領域。**
 
-From the agent’s point of view, anything it can’t access in-context while running effectively doesn’t exist. Knowledge that lives in Google Docs, chat threads, or people’s heads are not accessible to the system. Repository-local, versioned artifacts (e.g., code, markdown, schemas, executable plans) are all it can see.
+From the agent’s point of view, anything it can’t access in-context while running effectively doesn’t exist. Knowledge that lives in Google Docs, chat threads, or people’s heads are not accessible to the system. ==🟡Repository-local, versioned artifacts== (e.g., code, markdown, schemas, executable plans) are all it can see.
 從代理的角度來看，任何它在運行時無法在上下文中訪問的內容都相當於不存在。存在於 Google 文件、聊天記錄或人們腦海中的知識對系統來說是無法存取的。它只能看到儲存庫本地的、版本化的工件（例如，程式碼、Markdown、模式、可執行計劃）。
 
 ![Diagram titled “The limits of agent knowledge: What Codex can’t see doesn’t exist.” Codex’s knowledge is shown as a bounded bubble. Below it are examples of unseen knowledge—Google Docs, Slack messages, and tacit human knowledge. Arrows indicate that to make this information visible to Codex, it must be encoded into the codebase as markdown.](https://images.ctfassets.net/kftzwdyauwt9/7uWHsJIC6o3uQPsnQ2Avz9/8be3e321892054bd215afb2b250a176a/OAI_Harness_engineering_The_limits_of_agent_knowledge_desktop-light.png?w=3840&q=90&fm=webp)
 
-We learned that we needed to push more and more context into the repo over time. That Slack discussion that aligned the team on an architectural pattern? If it isn’t discoverable to the agent, it’s illegible in the same way it would be unknown to a new hire joining three months later.
+We learned that ==🟡we needed to push more and more context into the repo over time==. That Slack discussion that aligned the team on an architectural pattern? If it isn’t discoverable to the agent, it’s illegible in the same way it would be unknown to a new hire joining three months later.
 我們意識到，隨著時間的推移，我們需要在程式碼庫中逐步添加更多上下文資訊。例如，團隊在 Slack 上就架構模式達成共識的那次討論？如果代理程式無法找到這些資訊，那麼對於三個月後加入的新員工來說，這些資訊就如同天書一般，毫無意義。
 
-Giving Codex more context means organizing and exposing the right information so the agent can reason over it, rather than overwhelming it with ad-hoc instructions. In the same way you would onboard a new teammate on product principles, engineering norms, and team culture (emoji preferences included), giving the agent this information leads to better-aligned output.
+==🟢Giving Codex more context means organizing and exposing the right information so the agent can reason over it==, rather than overwhelming it with ad-hoc instructions. In the same way you would onboard a new teammate on product principles, engineering norms, and team culture (emoji preferences included), giving the agent this information leads to better-aligned output.
 為 Codex 提供更多上下文資訊意味著組織並呈現正確的訊息，以便智能體能夠進行推理，而不是用臨時指令淹沒它。就像你會向新團隊成員講解產品原則、工程規格和團隊文化（包括表情符號偏好）一樣，向智能體提供這些資訊有助於其輸出更符合實際情況。
 
-This framing clarified many tradeoffs. We favored dependencies and abstractions that could be fully internalized and reasoned about in-repo. Technologies often described as “boring” tend to be easier for agents to model due to composability, api stability, and representation in the training set. In some cases, it was cheaper to have the agent reimplement subsets of functionality than to work around opaque upstream behavior from public libraries. For example, rather than pulling in a generic `p-limit`-style package, we implemented our own map-with-concurrency helper: it’s tightly integrated with our OpenTelemetry instrumentation, has 100% test coverage, and behaves exactly the way our runtime expects.
+This framing clarified many tradeoffs. ==🟡We favored dependencies and abstractions that could be fully internalized and reasoned about in-repo==. Technologies often described as “boring” tend to be easier for agents to model due to ==🟢composability, api stability, and representation in the training set==. In some cases, it was cheaper to have the agent reimplement subsets of functionality than to work around opaque upstream behavior from public libraries. For example, rather than pulling in a generic `p-limit`-style package, we implemented our own map-with-concurrency helper: it’s tightly integrated with our OpenTelemetry instrumentation, has 100% test coverage, and behaves exactly the way our runtime expects.
 這種框架明確了許多權衡取捨。我們傾向於那些可以完全內部化並在程式碼庫中進行推理的依賴項和抽象概念。那些通常被描述為「枯燥乏味」的技術，由於其可組合性、API 穩定性以及在訓練集中的代表性，往往更容易被智能體建模。在某些情況下，讓智能體重新實現部分功能比繞過公共庫中不透明的上游行為更經濟。例如，我們沒有引入通用的類似包，而是實現了我們自己的並發映射輔助函數：它與我們的 OpenTelemetry 檢測系統緊密整合，擁有 100% 的測試覆蓋率，並且其行為完全符合我們運行時的預期。`p-limit`
 
-Pulling more of the system into a form the agent can inspect, validate, and modify directly increases leverage—not just for Codex, but for other agents (e.g. [Aardvark](https://openai.com/index/introducing-aardvark/)) that are working on the codebase as well.
+==🟡Pulling more of the system into a form the agent can inspect, validate, and modify directly increases leverage—not just for Codex, but for other agents== (e.g. [Aardvark](https://openai.com/index/introducing-aardvark/)) that are working on the codebase as well.
 將更多系統內容提取成代理程式可以直接檢查、驗證和修改的形式，可以提高槓桿作用——不僅對 Codex 如此，對其他也在處理程式碼庫的代理程式（例如[Aardvark ）也是如此。](https://openai.com/index/introducing-aardvark/)
 
 
