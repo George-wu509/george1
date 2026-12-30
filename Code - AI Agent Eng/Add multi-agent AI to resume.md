@@ -1016,7 +1016,7 @@ There was no pre-existing human-written code to anchor the system. From the begi
 系統中沒有任何預先存在的、由人編寫的程式碼作為基礎。從一開始，程式碼庫就是由代理程式建構的
 
 Five months later, the repository contains on the order of a million lines of code across application logic, infrastructure, tooling, documentation, and internal developer utilities. Over that period, roughly 1,500 pull requests have been opened and merged with a small team of just three engineers driving Codex. This translates to an average throughput of 3.5 PRs per engineer per day, and surprisingly the throughput has _increased_ as the team has grown to now seven engineers. Importantly, this wasn’t output for output’s sake: the product has been used by hundreds of users internally, including daily internal power users.
-五個月後，程式碼庫已包含近百萬行程式碼，涵蓋應用程式邏輯、基礎設施、工具、文件和內部開發者實用程式。在此期間，僅由三名工程師組成的小團隊營運 Codex，就已提交並合併了約 1500 個拉取請求。這意味著平均每位工程師每天處理 3.5 個拉取請求，而且令人驚訝的是，隨著團隊規模擴大到現在的七名工程師，處理量反而有所_提高_。重要的是，這並非為了產出而產出：該產品已被數百名內部用戶使用，其中包括日常使用的高級內部用戶
+五個月後，程式碼庫已包含近百萬行程式碼，涵蓋應用程式邏輯、基礎設施、工具、文件和內部開發者實用程式。在此期間，僅由三名工程師組成的小團隊營運 Codex，就已提交並合併了約 1500 個拉取請求。這意味著平均每位工程師每天處理 3.5 個拉取請求，而且令人驚訝的是，隨著團隊規模擴大到現在的七名工程師，處理量反而有所提高。重要的是，這並非為了產出而產出：該產品已被數百名內部用戶使用，其中包括日常使用的高級內部用戶
 
 Throughout the development process, humans never directly contributed any code. This became a core philosophy for the team: **no manually-written code**.
 在整個開發過程中，人類從未直接編寫過任何程式碼。這成為了團隊的核心理念：**不寫任何人工程式碼**。
